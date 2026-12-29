@@ -1,0 +1,170 @@
+听风说雨.Yodobashi	Spot	1.000	1.000	1.000	8	30	10	0.01
+clus.StationWallLightEffect#03_V2	Spot	1.000	1.000	1.000	1.5	10	179	0.01
+clus.StationWallLightEffect#03	Spot	1.000	1.000	1.000	1	10	179	0.01
+clus.StationWallLightEffect#02	Spot	1.000	0.804	0.522	1	10	179	0.01
+clus.StationWallLightEffect#01	Spot	1.000	0.961	0.961	1	10	179	0.01
+clus.MetroStationGold#08	Spot	1.000	1.000	1.000	8	10	160	0.1
+clus.MetroStationGold#07	Spot	1.000	0.933	0.910	1.5	10	150	0.05
+clus.MetroStationGold#06	Spot	1.000	0.804	0.745	1.2	10	120	0.05
+clus.MetroStationGold#05	Spot	1.000	0.804	0.745	1.5	10	150	0.05
+clus.MetroStationGold#04	Spot	1.000	0.980	0.922	1.2	10	120	0.05
+clus.MetroStationGold#03	Spot	1.000	0.980	0.922	1.5	10	150	0.05
+clus.MetroStationGold#02	Spot	1.000	0.933	0.867	1.2	10	120	0.05
+clus.MetroStationGold#01	Spot	1.000	0.933	0.867	1.5	10	150	0.05
+clus.MetroStationWhite#02	Spot	1.000	1.000	1.000	1.2	10	120	0.05
+clus.MetroStationWhite#01	Spot	1.000	1.000	1.000	1.5	10	150	0.05
+clus.MetroStationGrey#02	Spot	1.000	0.980	0.922	1.2	10	120	0.05
+clus.MetroStationGrey#01	Spot	1.000	0.980	0.922	1.5	10	150	0.05
+monster.My custom effect	Spot	0.455	0.392	0.000	30	5	90	0.3
+KaminogiWorks.PlatformLight	Spot	0.902	0.902	1.000	1	12	150	0.3
+KaminogiWorks.ParkingLight	Spot	0.902	0.902	1.000	7	10	120	1
+Suginoko.LightPole1O	Point	1.000	0.882	0.706	3	2	179	1
+clus.HighwayLightEffect#02	Spot	1.000	0.804	0.522	2.2	10	179	0.01
+clus.HighwayLightEffect#01	Spot	1.000	0.961	0.961	2.2	10	179	0.01
+r69.sfch3	Spot	1.000	0.863	0.588	5	25	30	0.1
+r69.sfch2	Spot	1.000	0.863	0.588	10	12	60	0.03
+r69.sfch	Spot	1.000	1.000	0.863	3	60	35	0.01
+clus.MetroLightEffect#02/150/0.5	Spot	1.000	1.000	1.000	0.5	12	150	0.035
+clus.MetroLightEffect#02/150/1	Spot	1.000	1.000	1.000	1.5	12	150	0.035
+clus.MetroLightEffect#02/150/1.5	Spot	1.000	1.000	1.000	2	12	150	0.035
+clus.MetroLightEffect#01/150/0.5	Spot	1.000	0.824	0.706	1	12	150	0.035
+clus.MetroLightEffect#01/150/1	Spot	1.000	0.824	0.706	1.5	12	150	0.035
+clus.MetroLightEffect#01/150/1.5	Spot	1.000	0.824	0.706	2	12	150	0.035
+Takamon.LED Signboard Lighting 2	Spot	1.000	0.973	0.941	2	5.5	100	0.06
+Takamon.LED Signboard Lighting	Spot	1.000	0.973	0.941	2	6	100	0.06
+Takamon.LED Lighting Fixture	Spot	0.980	0.973	0.973	1	6	160	0.03
+TR-street-lamp	Spot	0.953	0.922	0.745	1	12	150	0.3
+FL-PorchLamp	Spot	1.000	0.773	0.561	4	3	179	0.7
+rsblightfx4	Area	1.000	1.000	1.000	3	12.23724	1	0
+rsblightfx3	Spot	1.000	1.000	1.000	3	15	80	0.4
+rsblightfx2	Spot	1.000	1.000	1.000	1	12	80	0.4
+rsblightfx1	Spot	1.000	1.000	1.000	0.5	50	120	0.3
+Takamon.Wall light 04	Point	0.949	0.929	0.812	4	0.8	120	0.01
+Takamon.Wall light 03	Point	0.980	0.980	1.000	4	0.8	120	0.01
+Takamon.Wall light 02	Spot	0.980	0.980	1.000	5	0.8	120	0.01
+Takamon.Wall light 01	Spot	0.980	0.980	1.000	4	2	60	0.01
+KT.Katsuyalight01	Spot	1.000	0.992	0.925	3	4	80	1
+Takamon.Signboard Light2	Spot	0.902	0.902	1.000	4	2.5	60	0.02
+Takamon.Signboard Light	Spot	0.902	0.902	1.000	3	1.5	60	0.02
+Koma.PlatformLight	Spot	0.937	0.925	0.859	0.7	12	150	0.3
+KaminogiWorks.SupermarketLight	Spot	1.000	1.000	0.902	3	24	150	0.3
+km-streetlight-04	Spot	0.816	0.635	0.200	4.5	7	179	0.3
+km-streetlight-03	Spot	0.384	0.600	0.671	4.5	7	150	0.3
+km-streetlight-02	Spot	0.804	0.804	0.804	4.5	7	150	0.3
+km-streetlight-01	Spot	0.812	0.776	0.498	4.5	7	150	0.3
+kr light_wall	Spot	0.929	0.910	0.753	1.2	3	90	0.2
+kr light_blue	Spot	0.780	0.792	0.851	2	10	120	0.02
+kr light_orange2	Spot	0.902	0.784	0.000	2	10	120	0.02
+kr light_yellow2	Spot	0.929	0.910	0.753	2	10	120	0.02
+kr light_yellow3	Area	0.929	0.910	0.753	2	9.987493	120	0.2
+kr light_white3	Area	1.000	1.000	1.000	2	9.987493	120	0.2
+kr light_white2	Spot	1.000	1.000	1.000	4	12	120	0.01
+kr light_orange	Spot	0.902	0.784	0.000	2.5	12	160	0.02
+kr light_yellow	Spot	0.929	0.910	0.753	2.5	12	160	0.02
+kr light_white	Spot	1.000	1.000	1.000	2.5	12	160	0.02
+kr signboard light yellow	Spot	0.953	0.945	0.686	4	15	160	0.02
+kr signboard lights orange	Spot	0.902	0.784	0.000	5	25	135	0.1
+kr signboard lights white	Spot	1.000	1.000	1.000	5	25	135	0.1
+boformer.My 8400X900_우마이	Spot	0.910	0.792	0.000	1	8	160	0.02
+Takamon.FloodlightLED	Spot	0.922	0.922	1.000	7	20	120	0.05
+Takamon.FloodlightHID	Spot	1.000	1.000	0.922	7	20	120	0.05
+emperor.lantern_yellow	Point	1.000	0.902	0.325	0.5	5	20	0.01
+KaminogiWorks.AirWarningLightHigh	Spot	1.000	0.000	0.000	8	10	179	1
+KaminogiWorks.AirWarningLightLow	Spot	1.000	0.000	0.000	3	10	179	1
+F_Light-A1W	Spot	1.000	1.000	0.980	0.3	6	120	0.35
+听风说雨.Hulic Minatomirai light assembly	Point	0.855	0.875	0.882	5	1.75	150	0.01
+YHRX_Keio_AviationLight	Spot	1.000	0.000	0.000	8	10	179	1
+YHRX_Keio_Uplight	Spot	1.000	0.725	0.353	6.2	5	150	0.02
+Charioteer.downlight_A	Spot	0.992	0.992	0.984	1	10	60	0.1
+Charioteer.fluorescent lamp_B	Spot	0.961	0.980	0.992	1.5	12	179	0.2
+Charioteer.fluorescent lamp_A	Spot	0.961	0.980	0.992	1	12	179	0.2
+Charioteer.Ceiling lamp_A	Spot	1.000	0.992	0.769	1	10	160	0.3
+Flood Light Blue	Spot	0.654	0.871	1.000	8	70	35	0.5
+Flood Light Short White	Spot	0.942	0.942	0.902	8	10	80	0.5
+Flood Light White	Spot	0.942	0.942	0.902	8	70	35	0.5
+Street Lamp Spotlight	Spot	1.000	0.996	0.882	4	30	150	0.5
+Street Lamp	Point	1.000	0.995	0.880	4	20	161	0
+Street Light Eco	Spot	1.000	0.972	0.879	2.5	30	170	0.5
+Street Light Small Road	Spot	1.000	0.972	0.879	5	30	150	0.5
+Fire Light	Spot	0.000	0.000	0.000	0	0	0	0
+Electricity Break Light	Spot	0.000	0.000	0.000	0	0	0	0
+Airport Light	Spot	1.000	0.971	0.934	1	70	90	0.5
+Bus Stop Light	Spot	0.654	0.871	1.000	4	10	80	1
+Fire Light Small	Point	1.000	0.552	0.309	2	25	90	0
+Flood Light Blue2	Spot	0.000	0.297	1.000	8	70	35	0.5
+Flood Light Green	Spot	0.448	1.000	0.000	8	70	35	0.5
+Flood Light Orange	Spot	0.993	0.861	0.547	8	70	35	0.5
+Flood Light Pink	Spot	1.000	0.000	0.766	8	70	35	0.5
+Flood Light Red	Spot	1.000	0.493	0.493	8	70	35	0.5
+Flood Light Short Orange	Spot	0.993	0.861	0.547	8	10	80	0.5
+Flood Light Short Red	Spot	1.000	0.493	0.493	8	10	80	0.5
+Flood Light Turquoise	Spot	0.000	1.000	0.959	8	70	35	0.5
+Light Pole Orange	Point	1.000	0.797	0.316	1	5	10	0.5
+Light Pole Red	Point	1.000	0.316	0.316	1	5	10	0.5
+Park Streetlight	Point	1.000	0.995	0.880	1.5	20	161	0
+Pop Soda Anim Light	Spot	0.809	0.960	1.000	5	25	150	0.5
+Runway Approach Light 02	Spot	0.000	0.000	0.000	0	0	0	0
+Runway Approach Light	Spot	0.000	0.000	0.000	0	0	0	0
+Runway Landing Light	Point	1.000	1.000	0.871	5	8.5	160	0
+Runway Light	Point	1.000	0.999	0.872	7	10	160	0
+Runway Start Light	Spot	0.000	0.000	0.000	0	0	0	0
+Street Light Highway	Spot	1.000	0.867	0.794	5	30	150	0.5
+Street Light Large Road	Spot	0.956	0.991	1.000	5	30	150	0.5
+Street Light Medium Road	Spot	0.978	0.697	0.331	6	30	150	0.5
+Street Light Monorail Pylon Small	Spot	1.000	0.972	0.879	5	13	150	0.5
+Street Light Zoo	Spot	0.868	0.825	0.644	3.6	40	135	0.3
+Taxiway Light	Point	0.699	0.842	1.000	5	7.5	160	0
+Tram Stop Light	Spot	1.000	0.493	0.493	4	10	80	1
+Warning Light Orange	Point	1.000	0.797	0.316	1	5	10	0.5
+Warning Light Red	Point	1.000	0.316	0.316	1	5	10	0.5
+Aircraft Landing	Spot	0.000	0.000	0.000	0	0	0	0.3
+Aircraft Light Back	Spot	0.000	0.000	0.000	0	0	0	1
+Aircraft Light Left Strobe	Spot	0.000	0.000	0.000	0	0	0	1
+Aircraft Light Left	Spot	0.000	0.000	0.000	0	0	0	1
+Aircraft Light Right Strobe	Spot	0.000	0.000	0.000	0	0	0	1
+Aircraft Light Right	Spot	0.000	0.000	0.000	0	0	0	1
+Ambulance Light Left	Spot	0.000	0.000	0.000	0	0	0	1
+Ambulance Light Left2	Spot	0.000	0.000	0.000	0	0	0	1
+Ambulance Light Right	Spot	0.000	0.000	0.000	0	0	0	1
+Ambulance Light Right2	Spot	0.000	0.000	0.000	0	0	0	1
+Bicycle Movement	Spot	0.000	0.000	0.000	0	0	0	0.1
+Fire Truck Light Left	Spot	0.000	0.000	0.000	0	0	0	1
+Fire Truck Light Left2	Spot	0.000	0.000	0.000	0	0	0	1
+Fire Truck Light Right	Spot	0.000	0.000	0.000	0	0	0	1
+Fire Truck Light Right2	Spot	0.000	0.000	0.000	0	0	0	1
+Helicopter Light Back	Spot	0.000	0.000	0.000	0	0	0	1
+Helicopter Light Left Strobe	Spot	0.000	0.000	0.000	0	0	0	1
+Helicopter Light Left	Spot	0.000	0.000	0.000	0	0	0	1
+Helicopter Light Right Strobe	Spot	0.000	0.000	0.000	0	0	0	1
+Helicopter Light Right	Spot	0.000	0.000	0.000	0	0	0	1
+Hot Air Balloon Light	Spot	0.000	0.000	0.000	0	0	0	1
+Large Car Light Left	Spot	0.000	0.000	0.000	0	0	0	0.1
+Large Car Light Left2	Spot	0.000	0.000	0.000	0	0	0	0.5
+Large Car Light Right	Spot	0.000	0.000	0.000	0	0	0	0.1
+Large Car Light Right2	Spot	0.000	0.000	0.000	0	0	0	0.5
+Police Car Light Left	Spot	0.000	0.000	0.000	0	0	0	1
+Police Car Light Right	Spot	0.000	0.000	0.000	0	0	0	1
+Police Copter Search Light	Spot	0.000	0.000	0.000	0	0	0	0.05
+Scooter Light	Spot	0.000	0.000	0.000	0	0	0	0.1
+Ship Light Back	Spot	0.000	0.000	0.000	0	0	0	1
+Ship Light Left	Spot	0.000	0.000	0.000	0	0	0	1
+Ship Light Right	Spot	0.000	0.000	0.000	0	0	0	1
+Ship Light Top	Spot	0.000	0.000	0.000	0	0	0	1
+Small Car Chassis Light	Spot	0.000	0.000	0.000	0	0	0	0.2
+Small Car Light Left	Spot	0.000	0.000	0.000	0	0	0	0.1
+Small Car Light Right	Spot	0.000	0.000	0.000	0	0	0	0.1
+Snowplow Light 1	Spot	0.000	0.000	0.000	0	0	0	0.5
+Snowplow Light 2	Spot	0.000	0.000	0.000	0	0	0	0.5
+Train Light Center	Spot	0.000	0.000	0.000	0	0	0	0.02
+Train Light Left	Spot	0.000	0.000	0.000	0	0	0	0.02
+Train Light Passenger	Spot	0.000	0.000	0.000	0	0	0	0
+Train Light Right	Spot	0.000	0.000	0.000	0	0	0	0.02
+Tram Light Left	Spot	0.000	0.000	0.000	0	0	0	0.1
+Tram Light Right	Spot	0.000	0.000	0.000	0	0	0	0.1
+Huge Explosion Light	Spot	0.000	0.000	0.000	0	0	0	0
+Large Explosion Light	Spot	0.000	0.000	0.000	0	0	0	0
+Meteor Light	Spot	0.000	0.000	0.000	0	0	0	0
+Street Light Nature Reserve	Spot	1.000	0.972	0.879	2.5	30	170	0.2
+Street Lamp Dim	Point	1.000	0.995	0.880	3	8	161	0
+Levelup Light	Spot	0.000	0.000	0.000	0	0	0	0
+Medium Explosion Light	Spot	0.000	0.000	0.000	0	0	0	0

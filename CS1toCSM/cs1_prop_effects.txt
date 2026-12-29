@@ -1,0 +1,1715 @@
+StreetLamp01 1	Street Lamp	0,4,0	0,1,0
+StreetLamp02	Street Lamp	0,3.9,0	0,1,0
+Flood Light White	Flood Light White	0,0.2,0	0,180,-25
+Flood Light Blue	Flood Light Blue	0,0.2,0	0,180,-25
+Light Pole Red	Light Pole Red	0,1,0	0,0,0
+Light Pole Orange	Light Pole Orange	0,1,0	0,0,0
+Warning Light Red	Warning Light Red	0,0.1,0	0,0,0
+Warning Light Orange	Warning Light Orange	0,0.1,0	0,0,0
+Flood Light Down Blue	Flood Light Blue	0,0,-0.15	0,-180,-25
+Flood Light Down Orange	Flood Light Orange	0,0,-0.15	0,-180,-25
+Flood Light Down Red	Flood Light Red	0,0,-0.15	0,-180,-25
+Flood Light Down White	Flood Light White	0,0,-0.15	0,-180,-25
+Flood Light Orange	Flood Light Orange	0,0.2,0	0,180,-25
+Flood Light Red	Flood Light Red	0,0.2,0	0,180,-25
+Flood Light Wall Blue	Flood Light Blue	0,0.1,-0.9	0,180,25
+Flood Light Wall White	Flood Light White	0,0.1,-0.9	0,180,25
+Flood Light Wall Orange	Flood Light Orange	0,0.1,-0.9	0,180,25
+Flood Light Wall Red	Flood Light Red	0,0.1,-0.9	0,180,25
+Flood Light Floor Red	Flood Light Short Red	0,0.1,-0.1	0,0,-90
+Flood Light Floor White	Flood Light Short White	0,0.1,-0.1	0,0,-90
+Wall Light Orange	Flood Light Short Orange	0,0,-0.15	0,-180,-25
+Wall Light White	Flood Light Short White	0,0,-0.15	0,-180,-25
+Fire Camp	Fire Light Small	0,0.5,0	0,1,0
+Eco Street Lamp 01	Street Light Eco	-0.5,4.95,0	0,-1,0
+Eco Street Lamp 01	Street Light Eco	0.5,4.95,0	0,-1,0
+Park Streetlight 01	Park Streetlight	0,3.88,-0.33	0,0,0
+Park Streetlight 01	Park Streetlight	0.3,3.88,0.16	0,0,0
+Park Streetlight 01	Park Streetlight	-0.3,3.88,0.16	0,0,0
+Flood Light Blue2	Flood Light Blue2	0,0.2,0	0,180,-25
+Flood Light Down Blue2	Flood Light Blue2	0,0,-0.15	0,-180,-25
+Flood Light Wall Blue2	Flood Light Blue2	0,0.1,-0.9	0,180,25
+Flood Light Down Green	Flood Light Green	0,0,-0.15	0,-180,-25
+Flood Light Green	Flood Light Green	0,0.2,0	0,180,-25
+Flood Light Wall Green	Flood Light Green	0,0.1,-0.9	0,180,25
+Flood Light Down Pink	Flood Light Pink	0,0,-0.15	0,-180,-25
+Flood Light Pink	Flood Light Pink	0,0.2,0	0,180,-25
+Flood Light Wall Pink	Flood Light Pink	0,0.1,-0.9	0,180,25
+Flood Light Down Turquoise	Flood Light Turquoise	0,0,-0.15	0,-180,-25
+Flood Light Turquoise	Flood Light Turquoise	0,0.2,0	0,180,-25
+Flood Light Wall Turquoise	Flood Light Turquoise	0,0.1,-0.9	0,180,25
+Billboard_pop_soda_anim	Pop Soda Anim Light	0,0.7,0	0,0,-1
+Bus Stop Large	Bus Stop Light	0,2,-0.4	0,-1,1
+New Street Light	Street Light Large Road	3.17,10.6,0	0.174,-0.985,0
+Avenue Light	Street Light Medium Road	-3.17,11,0	-0.174,-0.985,0
+Avenue Light	Street Light Medium Road	3.17,11,0	0.174,-0.985,0
+New Street Light Highway	Street Light Highway	3.17,10.6,0	0.174,-0.985,0
+New Street Light Small Road	Street Light Small Road	3.17,10.6,0	0.174,-0.985,0
+Tunnel Light Small Road	Street Light Small Road	0,0,-0.15	0,-180,-25
+Tunnel Light Medium Road	Street Light Medium Road	0,0,-0.15	0,-180,-25
+Tunnel Light Large Road	Street Light Large Road	0,0,-0.15	0,-180,-25
+Tunnel Light Highway	Street Light Highway	0,0,-0.15	0,-180,-25
+New Street Light Avenue	Street Light Medium Road	3.17,10.6,0	0.174,-0.985,0
+Toll Road Light Double	Street Light Highway	-1.05,11.5,0	-0.4,-0.985,0
+Toll Road Light Double	Street Light Highway	1.05,11.5,0	0.4,-0.985,0
+Toll Road Light Single	Street Light Highway	1.05,11.5,0	0.4,-0.985,0
+Airport Light	Airport Light	2.9,29.5,0	1,-2,0
+Airport Light	Airport Light	-2.9,29.5,0	-1,-2,0
+Airport Light	Airport Light	0,29.5,2.9	0,-2,1
+Airport Light	Airport Light	0,29.5,-2.9	0,-2,-1
+Taxiway Light	Taxiway Light	0,0.6,0	0,1,0
+Runway Light	Runway Light	0,0.6,0	0,1,0
+Tram Stop	Tram Stop Light	0,2,-0.4	0,-1,1
+Monorail Pylon Small 2	Street Light Monorail Pylon Small	-2.95,4.8,0	0,-1,0
+Monorail Pylon Small 2	Street Light Monorail Pylon Small	-7.95,4.8,0	0,-1,0
+Monorail Pylon Small 2 Narrow	Street Light Small Road	-2.45,4.8,0	0,-1,0
+Monorail Pylon Small 2 Narrow	Street Light Small Road	-4.65,4.8,0	0,-1,0
+Monorail Pylon Small 3	Street Light Monorail Pylon Small	2.5,4.8,0	0,-1,0
+Monorail Pylon Small 3	Street Light Monorail Pylon Small	-2.5,4.8,0	0,-1,0
+Monorail Pylon Small 4	Street Light Monorail Pylon Small	2.5,4.8,0	0,-1,0
+Monorail Pylon Small 4	Street Light Monorail Pylon Small	-2.5,4.8,0	0,-1,0
+Monorail Pylon Small 4	Street Light Monorail Pylon Small	6.5,4.8,0	0,-1,0
+Monorail Pylon Small 4	Street Light Monorail Pylon Small	-6.5,4.8,0	0,-1,0
+Nature Reserve Streetlight 01	Street Light Nature Reserve	0,4.5,0.93	0,-90,0
+Zoo Streetlight 01	Street Light Zoo	0,4.15,0.3	0,-1,0
+Amusement Park Streetlight 01	Street Light Nature Reserve	0,3.75,0.58	0,-1,0
+Modern Park Lightpole 01	Street Lamp	0.7,3.23,0	-0.2,1,0
+Modern Park Lightpole 02	Street Lamp Dim	0,1.29,0	0,0,0
+Modern Park Lightpole 02	Street Lamp Dim	0,1.79,0	0,0,0
+Modern Park Lightpole 03	Street Lamp Dim	0,0.818,0	0,1,0
+Modern Park Lightpole Double 01	Street Lamp	0.7,3.3,0	0,0,0
+Modern Park Lightpole Double 01	Street Lamp	-0.7,3.3,0	0,0,0
+Modern Park Lightpole 01 Spotlight	Street Lamp Spotlight	0.7,3.23,0	100,-70,0
+1170058407.Crane v2 part-5_Data	Warning Light Red	-0.32,23.7,-0.21	0,1,0
+1170058407.Crane v2 part-5_Data	Warning Light Red	-0.32,23.7,0.31	0,1,0
+1170058407.Crane v4 part-5_Data	Warning Light Red	-0.32,23.7,-0.21	0,1,0
+1170058407.Crane v4 part-5_Data	Warning Light Red	-0.32,23.7,0.31	0,1,0
+1170058407.Crane v1 part-5_Data	Warning Light Red	-0.32,23.7,-0.21	0,1,0
+1170058407.Crane v1 part-5_Data	Warning Light Red	-0.32,23.7,0.31	0,1,0
+1170058407.Crane v3 part-5_Data	Warning Light Red	-0.32,23.7,-0.21	0,1,0
+1170058407.Crane v3 part-5_Data	Warning Light Red	-0.32,23.7,0.31	0,1,0
+1174722925.whl_Data	Flood Light Short Orange	0.2,-1.7,0	0,-1,0
+1217705012.PAZU(高圧ナトリウム道路灯)_Data	Street Light Medium Road	0.32,10.045,0	0,-0.995,-0.1
+1228724586.R69 Expressway Light_Data	Street Light Medium Road	0.235,6.5,0	0.1,-1,0
+1268222026.Monorail light_Data	Street Light Small Road	-2.45,4.8,0	0,-1,0
+1268222026.Monorail light_Data	Street Light Small Road	-4.65,4.8,0	0,-1,0
+1278181337.Paris Lamp Penta_Data	Street Lamp	0,4.74,0	0,-0.1,0
+1278181337.Paris Lamp Quadra_Data	Street Lamp	0,4.74,0	0,-0.1,0
+1278181337.Paris Lamp Triple_Data	Street Lamp	0,4.74,0	0,-0.1,0
+1278181337.Paris Lamp Single_Data	Street Lamp	0,4.74,0	0,-0.1,0
+1278181337.Paris Lamp 9m_Data	Street Lamp	0,8.8,0	0,-1,0
+1308034267.Morris2	Flood Light Short Orange	0,3.5,0	0,-1,0
+1308034267.Morris3	Flood Light Short Orange	0,3.5,0	0,-1,0
+1308034267.Morris4	Flood Light Short Orange	0,3.5,0	0,-1,0
+1355634745.Sidewalk Inner Support Lighting_Data	Flood Light Short White	0,2.4,-0.55	0,-1,0
+1355634745.Sidewalk Inner Support Lighting_Data	Flood Light Short White	0,2.4,0.55	0,-1,0
+1359508095.Service Platform 01_Data	Tram Stop Light	0,2,-0.4	0,-1,1
+1359508095.Service Platform 04_Data	Tram Stop Light	0,2,-0.4	0,-1,1
+1359508095.Service Platform 05_Data	Tram Stop Light	0,2,-0.4	0,-1,1
+1359508095.Service Platform 03_Data	Tram Stop Light	0,2,-0.4	0,-1,1
+1377126589.Pipeline_Prop_TopMachineDecor01	Flood Light Short Orange	0,1.55,4.1	0,-1,0.3
+1377126589.Pipeline_Prop_TopMachineDecor01	Flood Light Short Orange	0,1.55,-4.1	0,-1,-0.3
+1377126589.Pipeline_Prop_TopMachineDecor01	Flood Light Short Orange	3.3,1.55,-6.35	-0.3,-1,0
+1377126589.Pipeline_Prop_TopMachineDecor02	Flood Light Short Orange	3.1,5.35,3.3	-0.3,-1,0
+1377126589.Pipeline_Prop_TopMachineDecor02	Flood Light Short Orange	3.16,5.35,-5.86	-0.3,-1,0
+1377126589.Pipeline_Prop_TopMachineDecor02	Flood Light Short Orange	-3.16,5.35,-1.97	0.3,-1,0
+1377126589.Pipeline_Prop_TopMachineDecor02	Flood Light Short Orange	-3.32,1.51,5.87	0.3,-1,0
+1377126589.Pipeline_Prop_TopMachineDecor03	Flood Light Short Orange	0,1.5,5.59	0,-1,0.3
+1377126589.Pipeline_Prop_TopMachineDecor03	Flood Light Short Orange	0,1.5,-5.74	0,-1,-0.3
+1377126589.Pipeline_Prop_TopMachineDecor04	Flood Light Short Orange	0,5.38,3.73	0,-1,-0.3
+1377126589.Pipeline_Prop_TopMachineDecor04	Flood Light Short Orange	0,5.38,-3.08	0,-1,-0.3
+1377126589.Pipeline_Prop_TopMachineDecor05	Flood Light Short Orange	0,5.38,3.73	0,-1,-0.3
+1377126589.Pipeline_Prop_TopMachineDecor05	Flood Light Short Orange	0,5.38,-3.08	0,-1,-0.3
+1377126589.Pipeline_Prop_TopMachineDecor06	Flood Light Short Orange	0,5.38,3.73	0,-1,-0.3
+1377126589.Pipeline_Prop_TopMachineDecor06	Flood Light Short Orange	0,5.38,-3.08	0,-1,-0.3
+1377126589.Pipeline Random Top Machine_Data	Flood Light Short Orange	0,5.38,3.73	0,-1,-0.3
+1377126589.Pipeline End 1_Data	Flood Light Short Orange	-0.33,9.92,1.55	-0.3,-1,0
+1377126589.Pipeline End 1_Data	Flood Light Short Orange	-0.33,9.92,9.43	-0.3,-1,0
+1377126589.Pipeline End 1_Data	Flood Light Short Orange	0.33,7.82,5.66	0.3,-1,0
+1377126589.Pipeline End 1_Data	Flood Light Short Orange	0,5.36,0.33	0,-1,0.3
+1377126589.Pipeline End 1_Data	Flood Light Short Orange	-2.07,4.92,10.41	0,-1,-0.3
+1377126589.Pipeline Mounted Light_Data	Flood Light Short Orange	0,-0.175,0.4	0,-1,0.25
+1400688902.Old Platform Lamp Standing_Data	Flood Light Short Orange	0,3.85,0	0,-1,0
+1400688902.Old Platform Lamp Hanging_Data	Flood Light Short Orange	0,-0.15,-0.6	0,-1,0
+1400688902.Old Platform Lamp Hanging_Data	Flood Light Short Orange	0,-0.15,0.6	0,-1,0
+1410700130.P851-3_Data	Street Light Large Road	1.05,10.87,0	0.2,-1,0
+1410700130.P851-3_Data	Street Light Large Road	-0.5,10.87,-0.865	-0.1,-1,-0.1
+1410700130.P851-3_Data	Street Light Large Road	-0.5,10.87,0.865	-0.1,-1,0.1
+1410700130.P851-Top_Data	Street Light Large Road	0.56,10.52,0	0.2,-1,0
+1410700130.P851-Top-14_Data	Street Light Large Road	0.56,14.52,0	0.2,-1,0
+1410700130.P851-Top-5_Data	Street Light Large Road	0.42,5.32,0	0.2,-1,0
+1432709661.Cone light_Data	Warning Light Orange	0,0.475,0	-1,0,0
+1473653986.Golden Gate Streetlight_Data	Street Light Medium Road	1.2,6.1,0	0,-0.5,0
+1489518727.Regis High Lighting_Data	Flood Light Short White	0,-0.05,0.1	0,-1,0.25
+1499723689.Japanese Shopping Arcade_Data	Street Light Highway	-3,6.5,0	0,-1,0
+1499723689.Japanese Shopping Arcade_Data	Street Light Highway	3,6.5,0	0,-1,0
+1499723689.Arcade Entrance1_Updated_Data	Street Light Monorail Pylon Small	0,6.2,9.45	0,4,-0.5
+1499723689.Arcade Entrance1_Updated_Data	Street Light Monorail Pylon Small	2,6.2,9.45	0,4,-0.2
+1499723689.Arcade Entrance1_Updated_Data	Street Light Monorail Pylon Small	4,6.2,9.45	0,4,-0.2
+1499723689.Arcade Entrance1_Updated_Data	Street Light Monorail Pylon Small	-2,6.2,9.45	0,4,-0.2
+1499723689.Arcade Entrance1_Updated_Data	Street Light Monorail Pylon Small	-4,6.2,9.45	0,4,-0.2
+1499723689.Arcade Entrance2_Data	Street Light Monorail Pylon Small	0,6.2,9.45	0,4,-0.5
+1499723689.Arcade Entrance2_Data	Street Light Monorail Pylon Small	2,6.2,9.45	0,4,-0.2
+1499723689.Arcade Entrance2_Data	Street Light Monorail Pylon Small	4,6.2,9.45	0,4,-0.2
+1499723689.Arcade Entrance2_Data	Street Light Monorail Pylon Small	-2,6.2,9.45	0,4,-0.2
+1499723689.Arcade Entrance2_Data	Street Light Monorail Pylon Small	-4,6.2,9.45	0,4,-0.2
+1529827441.shibuya 駅前ビル看板　渋谷 東京_Data	Flood Light Short White	9.95,19.3,8.7	0,-1,0
+1529827441.shibuya 駅前ビル看板　渋谷 東京_Data	Flood Light Short White	7.4,19.3,7.95	0,-1,0
+1529827441.shibuya 駅前ビル看板　渋谷 東京_Data	Flood Light Short White	4.75,19.3,7.15	0,-1,0
+1529827441.shibuya 駅前ビル看板　渋谷 東京_Data	Flood Light Short White	2.15,19.3,6.4	0,-1,0
+1529827441.shibuya 駅前ビル看板　渋谷 東京_Data	Flood Light Short White	-0.5,19.3,5.6	0,-1,0
+1529827441.shibuya 駅前ビル看板　渋谷 東京_Data	Flood Light Short White	-3.15,19.3,4.85	0,-1,0
+1529827441.shibuya 駅前ビル看板　渋谷 東京_Data	Flood Light Short White	-5.65,19.3,4.05	0,-1,0
+1529827441.shibuya 駅前ビル看板　渋谷 東京_Data	Flood Light Short White	-7.45,19.3,2.6	0,-1,0
+1529827441.shibuya 駅前ビル看板　渋谷 東京_Data	Flood Light Short White	-8.55,19.3,0.55	0,-1,0
+1529827441.shibuya 駅前ビル看板　渋谷 東京_Data	Flood Light Short White	-9.65,19.3,-1.55	0,-1,0
+1529827441.shibuya 駅前ビル看板　渋谷 東京_Data	Flood Light Short White	-10.7,19.3,-3.4	0,-1,0
+1529827441.shibuya 駅前ビル看板　渋谷 東京_Data	Flood Light Short White	-9.05,19.3,-7.6	0,-1,0
+1529827441.shibuya 駅前ビル看板　渋谷 東京_Data	Flood Light Short White	-7.25,19.3,-8.15	0,-1,0
+1529827441.shibuya 駅前ビル看板　渋谷 東京_Data	Flood Light Short White	-5.45,19.3,-8.7	0,-1,0
+1529827441.shibuya 駅前ビル看板　渋谷 東京_Data	Flood Light Short White	-5.45,0.8,-8.7	0,1,0
+1529827441.shibuya 駅前ビル看板　渋谷 東京_Data	Flood Light Short White	-7.25,0.8,-8.15	0,1,0
+1529827441.shibuya 駅前ビル看板　渋谷 東京_Data	Flood Light Short White	-9.05,0.8,-7.6	0,1,0
+1529827441.shibuya 駅前ビル看板　渋谷 東京_Data	Flood Light Short White	-10.7,0.8,-3.4	0,1,0
+1529827441.shibuya 駅前ビル看板　渋谷 東京_Data	Flood Light Short White	-9.65,0.8,-1.55	0,1,0
+1529827441.shibuya 駅前ビル看板　渋谷 東京_Data	Flood Light Short White	-8.55,0.8,0.55	0,1,0
+1529827441.shibuya 駅前ビル看板　渋谷 東京_Data	Flood Light Short White	-7.45,0.8,2.6	0,1,0
+1529827441.shibuya 駅前ビル看板　渋谷 東京_Data	Flood Light Short White	-5.65,0.8,4.05	0,1,0
+1529827441.shibuya 駅前ビル看板　渋谷 東京_Data	Flood Light Short White	-3.15,0.8,4.85	0,1,0
+1529827441.shibuya 駅前ビル看板　渋谷 東京_Data	Flood Light Short White	-0.5,0.8,5.6	0,1,0
+1529827441.shibuya 駅前ビル看板　渋谷 東京_Data	Flood Light Short White	2.15,0.8,6.4	0,1,0
+1529827441.shibuya 駅前ビル看板　渋谷 東京_Data	Flood Light Short White	4.75,0.8,7.15	0,1,0
+1529827441.shibuya 駅前ビル看板　渋谷 東京_Data	Flood Light Short White	7.4,0.8,7.95	0,1,0
+1529827441.shibuya 駅前ビル看板　渋谷 東京_Data	Flood Light Short White	9.95,0.8,8.7	0,1,0
+1533190626.GCSV2 Platform Lamp_Data	Flood Light Short Orange	3.8,1.8,-3.9	0,-1,0
+1533190626.GCSV2 Platform Lamp_Data	Flood Light Short Orange	5.75,1.8,-3.9	0,-1,0
+1533190626.GCSV2 Platform Lamp_Data	Flood Light Short Orange	-4.2,1.8,3.8	0,-1,0
+1533190626.GCSV2 Platform Lamp_Data	Flood Light Short Orange	-4.2,1.8,-3.9	0,-1,0
+1533190626.GCSV2 Platform Lamp_Data	Flood Light Short Orange	-6.2,1.8,-3.9	0,-1,0
+1533190626.GCSV2 Platform Lamp_Data	Flood Light Short Orange	-14.2,1.8,-3.9	0,-1,0
+1533190626.GCSV2 Platform Lamp_Data	Flood Light Short Orange	-16.1,1.8,-3.9	0,-1,0
+1533190626.GCSV2 Platform Lamp_Data	Flood Light Short Orange	4,1.8,3.8	0,-1,0
+1533190626.GCSV2 Platform Lamp_Data	Flood Light Short Orange	13.9,1.8,-3.9	0,-1,0
+1533190626.GCSV2 Platform Lamp_Data	Flood Light Short Orange	15.8,1.8,-3.9	0,-1,0
+1533190626.GCSV2 Platform Lamp_Data	Flood Light Short Orange	5.75,1.8,3.8	0,-1,0
+1533190626.GCSV2 Platform Lamp_Data	Flood Light Short Orange	13.9,1.8,3.8	0,-1,0
+1533190626.GCSV2 Platform Lamp_Data	Flood Light Short Orange	15.8,1.8,3.8	0,-1,0
+1533190626.GCSV2 Platform Lamp_Data	Flood Light Short Orange	-6.2,1.8,3.8	0,-1,0
+1533190626.GCSV2 Platform Lamp_Data	Flood Light Short Orange	-14.2,1.8,3.8	0,-1,0
+1533190626.GCSV2 Platform Lamp_Data	Flood Light Short Orange	-16.1,1.8,3.8	0,-1,0
+1533190626.GCSV2 Walkway Lamp_Data	Flood Light Short Orange	3.8,1.8,0	0,-1,0
+1533190626.GCSV2 Walkway Lamp_Data	Flood Light Short Orange	5.75,1.8,0	0,-1,0
+1533190626.GCSV2 Walkway Lamp_Data	Flood Light Short Orange	13.8,1.8,0	0,-1,0
+1533190626.GCSV2 Walkway Lamp_Data	Flood Light Short Orange	-4.2,1.8,0	0,-1,0
+1533190626.GCSV2 Walkway Lamp_Data	Flood Light Short Orange	-6.2,1.8,0	0,-1,0
+1533190626.GCSV2 Walkway Lamp_Data	Flood Light Short Orange	-14.2,1.8,0	0,-1,0
+1533190626.GCSV2 Walkway Lamp_Data	Flood Light Short Orange	-16.1,1.8,0	0,-1,0
+1533190626.GCSV2 Walkway Lamp_Data	Flood Light Short Orange	15.8,1.8,0	0,-1,0
+1546160209.shibuya eki 看板 two_Data	Flood Light Short White	3.08,5.85,5.68	0,-1,0
+1546160209.shibuya eki 看板 two_Data	Flood Light Short White	1.28,5.85,5.08	0,-1,0
+1546160209.shibuya eki 看板 two_Data	Flood Light Short White	-0.48,5.85,4.48	0,-1,0
+1546160209.shibuya eki 看板 two_Data	Flood Light Short White	-2.3,5.85,3.9	0,-1,0
+1546160209.shibuya eki 看板 two_Data	Flood Light Short White	-4.12,5.85,3.32	0,-1,0
+1546160209.shibuya eki 看板 two_Data	Flood Light Short White	-5.91,5.85,2.72	0,-1,0
+1546160209.shibuya eki 看板 two_Data	Flood Light Short White	3.08,0.8,5.68	0,-1,0
+1546160209.shibuya eki 看板 two_Data	Flood Light Short White	1.28,0.8,5.08	0,-1,0
+1546160209.shibuya eki 看板 two_Data	Flood Light Short White	-0.48,0.8,4.48	0,-1,0
+1546160209.shibuya eki 看板 two_Data	Flood Light Short White	-2.3,0.8,3.9	0,-1,0
+1546160209.shibuya eki 看板 two_Data	Flood Light Short White	-4.12,0.8,3.32	0,-1,0
+1546160209.shibuya eki 看板 two_Data	Flood Light Short White	-5.91,0.8,2.72	0,-1,0
+1546160209.shibuya eki 看板 one_Data	Flood Light Short White	3.08,5.85,5.68	0,-1,0
+1546160209.shibuya eki 看板 one_Data	Flood Light Short White	1.28,5.85,5.08	0,-1,0
+1546160209.shibuya eki 看板 one_Data	Flood Light Short White	-0.48,5.85,4.48	0,-1,0
+1546160209.shibuya eki 看板 one_Data	Flood Light Short White	-2.3,5.85,3.9	0,-1,0
+1546160209.shibuya eki 看板 one_Data	Flood Light Short White	-4.12,5.85,3.32	0,-1,0
+1546160209.shibuya eki 看板 one_Data	Flood Light Short White	-5.91,5.85,2.72	0,-1,0
+1546160209.shibuya eki 看板 one_Data	Flood Light Short White	3.08,0.8,5.68	0,-1,0
+1546160209.shibuya eki 看板 one_Data	Flood Light Short White	1.28,0.8,5.08	0,-1,0
+1546160209.shibuya eki 看板 one_Data	Flood Light Short White	-0.48,0.8,4.48	0,-1,0
+1546160209.shibuya eki 看板 one_Data	Flood Light Short White	-2.3,0.8,3.9	0,-1,0
+1546160209.shibuya eki 看板 one_Data	Flood Light Short White	-4.12,0.8,3.32	0,-1,0
+1546160209.shibuya eki 看板 one_Data	Flood Light Short White	-5.91,0.8,2.72	0,-1,0
+1547463682.Old Gas Lantern - wall-mounted_Data	Flood Light Short Orange	0.425,1.123,0	0,-1,0
+1547463682.Old Gas Lantern - standing_Data	Flood Light Short Orange	0,3.1,0	0,-1,0
+1547463682.Old Gas Lantern - hanging_Data	Flood Light Short Orange	0,-1.07,0	0,-1,0
+1577834751.KVBLight1B5_Blue_Data	Street Light Highway	0.5,5.1,0	0,-1,0
+1577834751.KVBLight1B5_Blue_Data	Street Light Highway	-0.5,5.1,0	0,-1,0
+1577834751.KVBLight1B5_Red_Data	Street Light Highway	0.5,5.1,0	0,-1,0
+1577834751.KVBLight1B5_Red_Data	Street Light Highway	-0.5,5.1,0	0,-1,0
+1577834751.KVBLight1B5_Turquoise_Data	Street Light Highway	0.5,5.1,0	0,-1,0
+1577834751.KVBLight1B5_Turquoise_Data	Street Light Highway	-0.5,5.1,0	0,-1,0
+1577834751.KVBLight1B5_Purple_Data	Street Light Highway	0.5,5.1,0	0,-1,0
+1577834751.KVBLight1B5_Purple_Data	Street Light Highway	-0.5,5.1,0	0,-1,0
+1577834751.KVBLight1B5_Grey_Data	Street Light Highway	0.5,5.1,0	0,-1,0
+1577834751.KVBLight1B5_Grey_Data	Street Light Highway	-0.5,5.1,0	0,-1,0
+1577834751.KVBLight1B5_White_Data	Street Light Highway	0.5,5.1,0	0,-1,0
+1577834751.KVBLight1B5_White_Data	Street Light Highway	-0.5,5.1,0	0,-1,0
+1577834751.KVBLight1A5_Grey_Data	Street Light Highway	0,4.8,0	0,-1,0
+1577834751.KVBLight1B5_Green_Data	Street Light Highway	0.5,5.1,0	0,-1,0
+1577834751.KVBLight1B5_Green_Data	Street Light Highway	-0.5,5.1,0	0,-1,0
+1577834751.KVBLight1A5_Green_Data	Street Light Highway	0,4.8,0	0,-1,0
+1577834751.KVBLight1A5_Red_Data	Street Light Highway	0,4.8,0	0,-1,0
+1577834751.KVBLight1A5_Purple_Data	Street Light Highway	0,4.8,0	0,-1,0
+1577834751.KVBLight1A5_White_Data	Street Light Highway	0,4.8,0	0,-1,0
+1577834751.KVBLight1A5_Turquoise_Data	Street Light Highway	0,4.8,0	0,-1,0
+1577834751.KVBLight1A3_Red_Data	Street Light Highway	0,2.9,0	0,-1,0
+1577834751.KVBLight1A5_Blue_Data	Street Light Highway	0,4.8,0	0,-1,0
+1577834751.KVBLight1A3_Blue_Data	Street Light Highway	0,2.9,0	0,-1,0
+1577834751.KVBLight1A3_White_Data	Street Light Highway	0,2.9,0	0,-1,0
+1577834751.KVBLight1A3_Purple_Data	Street Light Highway	0,2.9,0	0,-1,0
+1577834751.KVBLight1A3_Turquoise_Data	Street Light Highway	0,2.9,0	0,-1,0
+1577834751.KVBLight1A3_Grey_Data	Street Light Highway	0,2.9,0	0,-1,0
+1577834751.KVBLight1A3_Green_Data	Street Light Highway	0,2.9,0	0,-1,0
+1583293941.Old French Lamp Quintuple_Data	Flood Light Short Orange	0,5,0	0,-1,0
+1583293941.Old French Lamp Quintuple_Data	Flood Light Short Orange	0.6,4.5,0	0.1,-1,0
+1583293941.Old French Lamp Quintuple_Data	Flood Light Short Orange	0,4.5,0.6	0,-1,0
+1583293941.Old French Lamp Quintuple_Data	Flood Light Short Orange	0,4.5,-0.6	0,-1,0
+1583293941.Old French Lamp Quintuple_Data	Flood Light Short Orange	-0.6,4.5,0	0,-1,0
+1583293941.Old French Lamp Single T. Clock_Data	Flood Light Short Orange	0,6.5,0	0,-1,0
+1583293941.Old French Lamp Single 5m_Data	Flood Light Short Orange	0,4.6,0	0,-1,0
+1583293941.Old French Lamp Single Tall_Data	Flood Light Short Orange	0,6.5,0	0,-1,0
+1583293941.Old French Lamp Quadruple_Data	Flood Light Short Orange	-0.28,4.6,0.5	0,-1,0
+1583293941.Old French Lamp Quadruple_Data	Flood Light Short Orange	-0.28,4.6,-0.5	0,-1,0
+1583293941.Old French Lamp Quadruple_Data	Flood Light Short Orange	0.58,4.6,0	0,-1,0
+1583293941.Old French Lamp Quadruple_Data	Flood Light Short Orange	0,5,0	0,-1,0
+1583293941.Old French Lamp Triple_Data	Flood Light Short Orange	-0.28,4.6,0.5	0,-1,0
+1583293941.Old French Lamp Triple_Data	Flood Light Short Orange	-0.28,4.6,-0.5	0,-1,0
+1583293941.Old French Lamp Triple_Data	Flood Light Short Orange	0.55,4.6,0	0,-1,0
+1583293941.Old French Lamp Triple Row_Data	Flood Light Short Orange	0,4.5,0.58	0,-1,0
+1583293941.Old French Lamp Triple Row_Data	Flood Light Short Orange	0,4.7,0	0,-1,0
+1583293941.Old French Lamp Triple Row_Data	Flood Light Short Orange	0,4.5,-0.58	0,-1,0
+1583293941.Old French Lamp Triple Bigger_Data	Flood Light Short Orange	0,5,0	0,-1,0
+1583293941.Old French Lamp Triple Bigger_Data	Flood Light Short Orange	0,3.7,-0.55	0,-1,0
+1583293941.Old French Lamp Triple Bigger_Data	Flood Light Short Orange	0,3.7,0.55	0,-1,0
+1583293941.Old French Lamp Double_Data	Flood Light Short Orange	0,4.5,0.55	0,-1,0
+1583293941.Old French Lamp Double_Data	Flood Light Short Orange	0,4.5,-0.55	0,-1,0
+1583293941.Old French Lamp Single Extended_Data	Flood Light Short Orange	0.72,3.7,0	0,-1,0
+1583293941.Old French Lamp Single 3m_Data	Flood Light Short Orange	0,3,0	0,-1,0
+1583293941.Old French Lamp Single_Data	Flood Light Short Orange	0,4,0	0,-1,0
+1583293941.Old French Lamp Single Wall_Data	Flood Light Short Orange	0,0.9,0.7	0,-1,0
+1638941662.wall-mounted light down_Data	Flood Light Short White	0,0.9,1.1	0,-1,-0.25
+1638941662.Wall mounted light 17m sandwich_Data	Flood Light Short White	0.4,12,1.05	0,1,-0.3
+1638941662.Wall mounted light 17m sandwich_Data	Flood Light Short White	-0.4,12,1.05	0,1,-0.3
+1638941662.Wall mounted light 17m sandwich_Data	Flood Light Short White	0.4,29,1.05	0,-1,-0.3
+1638941662.Wall mounted light 17m sandwich_Data	Flood Light Short White	-0.4,29,1.05	0,-1,-0.3
+1638941662.wall-mounted light up_Data	Flood Light Short White	0,0.95,1.1	0,1,-0.25
+1644481426.JPRL-2 アーム型道路灯_Data	Street Light Small Road	1.05,10.1,0	0.3,-0.985,0
+1644481426.JPRL-2　アーム型道路灯(BROWN)_Data	Street Light Medium Road	1.05,10.1,0	0.3,-0.985,0
+1682527646.lightElevBikeNetwork_Data	Flood Light Short White	0,0,0	0,-125,-45
+1682527646.lightTunBikeNetwork_Data	Runway Light	0,0,0	0,0,0
+1685784588.縦型屋上看板_Vertical rooftop sign 001_Data	Street Light Large Road	2.4,0.3,2.4	0,360,-180
+1685784588.縦型屋上看板_Vertical rooftop sign 001_Data	Street Light Large Road	-2.4,0.3,2.4	0,360,-180
+1685784588.縦型屋上看板_Vertical rooftop sign 001_Data	Street Light Large Road	-2.4,0.3,-2.4	0,360,180
+1685784588.縦型屋上看板_Vertical rooftop sign 001_Data	Street Light Large Road	2.4,0.3,-2.4	0,360,180
+1685784588.縦型屋上看板_Vertical rooftop sign 001_Data	Warning Light Red	-0.87,14.5,0.35	0,-360,0
+1685784588.縦型屋上看板_Vertical rooftop sign 002_Data	Street Light Large Road	2.4,0.3,2.4	0,360,-180
+1685784588.縦型屋上看板_Vertical rooftop sign 002_Data	Street Light Large Road	-2.4,0.3,2.4	0,360,-180
+1685784588.縦型屋上看板_Vertical rooftop sign 002_Data	Street Light Large Road	-2.4,0.3,-2.4	0,360,180
+1685784588.縦型屋上看板_Vertical rooftop sign 002_Data	Street Light Large Road	2.4,0.3,-2.4	0,360,180
+1685784588.縦型屋上看板_Vertical rooftop sign 002_Data	Warning Light Red	-0.87,14.5,0.35	0,-360,0
+1685784588.縦型屋上看板_Vertical rooftop sign 009_Data	Street Light Large Road	2.4,0.3,2.4	0,360,-180
+1685784588.縦型屋上看板_Vertical rooftop sign 009_Data	Street Light Large Road	-2.4,0.3,2.4	0,360,-180
+1685784588.縦型屋上看板_Vertical rooftop sign 009_Data	Street Light Large Road	-2.4,0.3,-2.4	0,360,180
+1685784588.縦型屋上看板_Vertical rooftop sign 009_Data	Street Light Large Road	2.4,0.3,-2.4	0,360,180
+1685784588.縦型屋上看板_Vertical rooftop sign 009_Data	Warning Light Red	-0.87,14.5,0.35	0,-360,0
+1685784588.縦型屋上看板_Vertical rooftop sign 004_Data	Street Light Large Road	2.4,0.3,2.4	0,360,-180
+1685784588.縦型屋上看板_Vertical rooftop sign 004_Data	Street Light Large Road	-2.4,0.3,2.4	0,360,-180
+1685784588.縦型屋上看板_Vertical rooftop sign 004_Data	Street Light Large Road	-2.4,0.3,-2.4	0,360,180
+1685784588.縦型屋上看板_Vertical rooftop sign 004_Data	Street Light Large Road	2.4,0.3,-2.4	0,360,180
+1685784588.縦型屋上看板_Vertical rooftop sign 004_Data	Warning Light Red	-0.87,14.5,0.35	0,-360,0
+1685784588.縦型屋上看板_Vertical rooftop sign 007_Data	Street Light Large Road	2.4,0.3,2.4	0,360,-180
+1685784588.縦型屋上看板_Vertical rooftop sign 007_Data	Street Light Large Road	-2.4,0.3,2.4	0,360,-180
+1685784588.縦型屋上看板_Vertical rooftop sign 007_Data	Street Light Large Road	-2.4,0.3,-2.4	0,360,180
+1685784588.縦型屋上看板_Vertical rooftop sign 007_Data	Street Light Large Road	2.4,0.3,-2.4	0,360,180
+1685784588.縦型屋上看板_Vertical rooftop sign 007_Data	Warning Light Red	-0.87,14.5,0.35	0,-360,0
+1685784588.縦型屋上看板_Vertical rooftop sign 010_Data	Street Light Large Road	2.4,0.3,2.4	0,360,-180
+1685784588.縦型屋上看板_Vertical rooftop sign 010_Data	Street Light Large Road	-2.4,0.3,2.4	0,360,-180
+1685784588.縦型屋上看板_Vertical rooftop sign 010_Data	Street Light Large Road	-2.4,0.3,-2.4	0,360,180
+1685784588.縦型屋上看板_Vertical rooftop sign 010_Data	Street Light Large Road	2.4,0.3,-2.4	0,360,180
+1685784588.縦型屋上看板_Vertical rooftop sign 010_Data	Warning Light Red	-0.87,14.5,0.35	0,-360,0
+1685784588.縦型屋上看板_Vertical rooftop sign 006_Data	Street Light Large Road	2.4,0.3,2.4	0,360,-180
+1685784588.縦型屋上看板_Vertical rooftop sign 006_Data	Street Light Large Road	-2.4,0.3,2.4	0,360,-180
+1685784588.縦型屋上看板_Vertical rooftop sign 006_Data	Street Light Large Road	-2.4,0.3,-2.4	0,360,180
+1685784588.縦型屋上看板_Vertical rooftop sign 006_Data	Street Light Large Road	2.4,0.3,-2.4	0,360,180
+1685784588.縦型屋上看板_Vertical rooftop sign 006_Data	Warning Light Red	-0.87,14.5,0.35	0,-360,0
+1685784588.縦型屋上看板_Vertical rooftop sign 008_Data	Street Light Large Road	2.4,0.3,2.4	0,360,-180
+1685784588.縦型屋上看板_Vertical rooftop sign 008_Data	Street Light Large Road	-2.4,0.3,2.4	0,360,-180
+1685784588.縦型屋上看板_Vertical rooftop sign 008_Data	Street Light Large Road	-2.4,0.3,-2.4	0,360,180
+1685784588.縦型屋上看板_Vertical rooftop sign 008_Data	Street Light Large Road	2.4,0.3,-2.4	0,360,180
+1685784588.縦型屋上看板_Vertical rooftop sign 008_Data	Warning Light Red	-0.87,14.5,0.35	0,-360,0
+1685784588.縦型屋上看板_Vertical rooftop sign 003_Data	Street Light Large Road	2.4,0.3,2.4	0,360,-180
+1685784588.縦型屋上看板_Vertical rooftop sign 003_Data	Street Light Large Road	-2.4,0.3,2.4	0,360,-180
+1685784588.縦型屋上看板_Vertical rooftop sign 003_Data	Street Light Large Road	-2.4,0.3,-2.4	0,360,180
+1685784588.縦型屋上看板_Vertical rooftop sign 003_Data	Street Light Large Road	2.4,0.3,-2.4	0,360,180
+1685784588.縦型屋上看板_Vertical rooftop sign 003_Data	Warning Light Red	-0.87,14.5,0.35	0,-360,0
+1685784588.縦型屋上看板_Vertical rooftop sign 005_Data	Street Light Large Road	2.4,0.3,2.4	0,360,-180
+1685784588.縦型屋上看板_Vertical rooftop sign 005_Data	Street Light Large Road	-2.4,0.3,2.4	0,360,-180
+1685784588.縦型屋上看板_Vertical rooftop sign 005_Data	Street Light Large Road	-2.4,0.3,-2.4	0,360,180
+1685784588.縦型屋上看板_Vertical rooftop sign 005_Data	Street Light Large Road	2.4,0.3,-2.4	0,360,180
+1685784588.縦型屋上看板_Vertical rooftop sign 005_Data	Warning Light Red	-0.87,14.5,0.35	0,-360,0
+1767011649.SOH - shell head light_Data	Airport Light	0,0,0.5	0,-1,0.2
+1767011649.SOH - arch light_Data	Street Light Medium Road	0,1.5,0	0,1,0.5
+1785093366.Fluorescent light  KEIKOUTOU_Data	Flood Light Short White	2.5,-0.1,0	0,-180,0
+1785093366.Fluorescent light  KEIKOUTOU_Data	Flood Light Short White	0,-0.1,0	0,-180,0
+1785093366.Fluorescent light  KEIKOUTOU_Data	Flood Light Short White	-2.5,-0.1,0	0,-180,0
+1808272564.Small Stadium Light (Dim)_Data	Flood Light Short White	0,18.3,0.23	0,-45,20
+1808272564.Small Stadium Light (Dim)_Data	Flood Light Short White	0.62,18.3,0.2	5,-45,20
+1808272564.Small Stadium Light (Dim)_Data	Flood Light Short White	-0.62,18.3,0.2	-5,-45,20
+1808272564.Small Stadium Light (Dim)_Data	Flood Light Short White	-1.2,18.3,0.2	-15,-45,20
+1808272564.Small Stadium Light (Dim)_Data	Flood Light Short White	1.2,18.3,0.2	15,-45,20
+1808272564.Small Stadium Light (Dim)_Data	Flood Light Short White	1.9,18.3,0.1	30,-45,20
+1808272564.Small Stadium Light (Dim)_Data	Flood Light Short White	-1.9,18.3,0.1	-30,-45,20
+1808272564.Small Stadium Light (Dim)_Data	Flood Light Short White	0,19,0.25	0,-45,45
+1808272564.Small Stadium Light (Dim)_Data	Flood Light Short White	0.62,19,0.25	5,-45,45
+1808272564.Small Stadium Light (Dim)_Data	Flood Light Short White	-0.62,19,0.25	-5,-45,45
+1808272564.Small Stadium Light (Dim)_Data	Flood Light Short White	-1.2,19,0.25	-15,-45,45
+1808272564.Small Stadium Light (Dim)_Data	Flood Light Short White	1.2,19,0.25	15,-45,45
+1808272564.Small Stadium Light (Dim)_Data	Flood Light Short White	1.9,19,0.1	30,-45,45
+1808272564.Small Stadium Light (Dim)_Data	Flood Light Short White	-1.9,19,0.1	-30,-45,45
+1808272564.Small Stadium Light (Dim)_Data	Flood Light Short White	0,19.6,0.36	0,-45,75
+1808272564.Small Stadium Light (Dim)_Data	Flood Light Short White	0.62,19.6,0.36	5,-45,75
+1808272564.Small Stadium Light (Dim)_Data	Flood Light Short White	-0.62,19.6,0.36	-5,-45,75
+1808272564.Small Stadium Light (Dim)_Data	Flood Light Short White	-1.2,19.6,0.36	-15,-45,75
+1808272564.Small Stadium Light (Dim)_Data	Flood Light Short White	1.2,19.6,0.36	15,-45,75
+1808272564.Small Stadium Light (Dim)_Data	Flood Light Short White	1.9,19.6,0.25	30,-45,75
+1808272564.Small Stadium Light (Dim)_Data	Flood Light Short White	-1.9,19.6,0.25	-30,-45,75
+1808272564.Small Stadium Light (Medium)_Data	Flood Light Short White	0,18.3,0.23	0,-45,20
+1808272564.Small Stadium Light (Medium)_Data	Flood Light Short White	0.62,18.3,0.2	5,-45,20
+1808272564.Small Stadium Light (Medium)_Data	Flood Light Short White	-0.62,18.3,0.2	-5,-45,20
+1808272564.Small Stadium Light (Medium)_Data	Flood Light Short White	-1.2,18.3,0.2	-15,-45,20
+1808272564.Small Stadium Light (Medium)_Data	Flood Light Short White	1.2,18.3,0.2	15,-45,20
+1808272564.Small Stadium Light (Medium)_Data	Flood Light Short White	1.9,18.3,0.1	30,-45,20
+1808272564.Small Stadium Light (Medium)_Data	Flood Light Short White	-1.9,18.3,0.1	-30,-45,20
+1808272564.Small Stadium Light (Medium)_Data	Flood Light White	0,19,0.25	0,-45,100
+1808272564.Small Stadium Light (Medium)_Data	Flood Light Short White	0.62,19,0.25	5,-45,90
+1808272564.Small Stadium Light (Medium)_Data	Flood Light Short White	-0.62,19,0.25	-5,-45,90
+1808272564.Small Stadium Light (Medium)_Data	Flood Light Short White	-1.2,19,0.25	-15,-45,90
+1808272564.Small Stadium Light (Medium)_Data	Flood Light Short White	1.2,19,0.25	15,-45,90
+1808272564.Small Stadium Light (Medium)_Data	Flood Light Short White	1.9,19,0.1	30,-45,90
+1808272564.Small Stadium Light (Medium)_Data	Flood Light Short White	-1.9,19,0.1	-30,-45,45
+1808272564.Small Stadium Light (Medium)_Data	Flood Light Short White	0,19.6,0.36	0,-45,75
+1808272564.Small Stadium Light (Medium)_Data	Flood Light Short White	0.62,19.6,0.36	5,-45,75
+1808272564.Small Stadium Light (Medium)_Data	Flood Light Short White	-0.62,19.6,0.36	-5,-45,75
+1808272564.Small Stadium Light (Medium)_Data	Flood Light Short White	-1.2,19.6,0.36	-15,-45,75
+1808272564.Small Stadium Light (Medium)_Data	Flood Light Short White	1.2,19.6,0.36	15,-45,75
+1808272564.Small Stadium Light (Medium)_Data	Flood Light Short White	1.9,19.6,0.25	30,-45,75
+1808272564.Small Stadium Light (Medium)_Data	Flood Light Short White	-1.9,19.6,0.25	-30,-45,75
+1816599594.(Esplanade) Street Light_Data	Street Lamp	-0.75,5,0	0,-1,0
+1816599594.(Esplanade) Street Light_Data	Street Lamp	0.67,5,0.9	0,-1,0
+1816599594.(Esplanade) Street Light_Data	Street Lamp	0.67,5,-0.9	0,-1,0
+1826488681.Utility Pole_Data	Street Light Medium Road	1.3,7.9,0	0.1,-1,0
+1826488681.Retro Avenue Light_Data	Street Light Medium Road	0.7,7.22,0	0,-1,0
+1826488681.Retro Avenue Light_Data	Street Light Medium Road	-0.7,7.22,0	0,-1,0
+1826488681.Spiral Lamp_Data	Taxiway Light	0,3.5,0	0,-1,0
+1826488681.Spiral Lamp_Data	Taxiway Light	0,4.5,0	0,-1,0
+1826488681.Triple Lamp Post_Data	Street Lamp	0,5,0	0,0,0
+1826488681.Triple Lamp Post_Data	Street Lamp	0,4.4,0.6	0,0,0
+1826488681.Triple Lamp Post_Data	Street Lamp	0,4.4,-0.6	0,0,0
+1826488681.Retro Street Light_Data	Street Light Medium Road	0.6,7.22,0	0,-1,0
+1826488681.Suspended Avenue Light_Data	Street Light Highway	0,7.44,0	0,-1,0
+1826488681.Thylia Promenade Light_Data	Street Light Small Road	1.55,10.92,0	0.12,-1,0
+1826488681.Thylia Promenade Light_Data	Street Light Small Road	-0.76,10.92,1.32	-0.3,-1,0.45
+1826488681.Thylia Promenade Light_Data	Street Light Small Road	-0.76,10.92,-1.32	-0.3,-1,-0.45
+1826488681.Suspended Street Light_Data	Street Light Highway	5.5,7.44,0	0,-1,0
+1826488681.Thylia Avenue Light_Data	Street Light Small Road	1.55,10.92,0	0.12,-1,0
+1826488681.Thylia Avenue Light_Data	Street Light Small Road	-1.55,10.92,0	-0.12,-1,0
+1826488681.LPS Avenue Light_Data	Street Light Medium Road	3.75,10.91,0	0,-1,0
+1826488681.LPS Avenue Light_Data	Street Light Medium Road	-3.75,10.91,0	0,-1,0
+1826488681.Stainless Avenue Light_Data	Street Light Highway	3.4,10.32,0	0,-1,0
+1826488681.Stainless Avenue Light_Data	Street Light Highway	-3.4,10.32,0	0,-1,0
+1826488681.Thylia Street Light_Data	Street Light Small Road	1.55,10.92,0	0.12,-1,0
+1826488681.Stainless Street Light_Data	Street Light Highway	3.4,10.32,0	0,-1,0
+1826488681.Curved Street Light_Data	Airport Light	5.26,5.7,0	0.2,-1,0
+1826488681.Park Light Yellow_Data	Street Light Medium Road	0,4.1,0	0,-1,0
+1826488681.Park Light_Data	Street Light Small Road	0,4.1,0	0,-1,0
+1826488681.LPS Street Light_Data	Street Light Medium Road	3.75,10.91,0	0,-1,0
+1826488681.Light Column_Data	Taxiway Light	0,4.8,0	0,-1,0
+1826488681.Light Column_Data	Taxiway Light	0,4.25,0	0,0,0
+1826488681.Light Column_Data	Taxiway Light	0,3.7,0	0,0,0
+1826488681.Spot Light Yellow_Data	Street Light Medium Road	0,0.05,0	0,1,0
+1826488681.Spot Light_Data	Street Light Small Road	0,0.05,0	0,1,0
+1826488681.Reflective Light Double_Data	Airport Light	-0.35,5.7,0	-1,-0.4,0
+1826488681.Reflective Light Double_Data	Airport Light	-0.395,4.62,0	-0.46,1,0
+1826488681.Reflective Light Double_Data	Airport Light	0.35,5.7,0	1,-0.4,0
+1826488681.Reflective Light Double_Data	Airport Light	0.395,4.62,0	0.46,1,0
+1826488681.Reflective Light Single_Data	Airport Light	0.35,5.7,0	1,-0.4,0
+1826488681.Reflective Light Single_Data	Airport Light	0.395,4.62,0	0.46,1,0
+1826488681.Bollard_Data	Street Lamp	0,0.5,0	0,-0.1,0
+1826488681.Curved Avenue Light_Data	Airport Light	5.26,5.7,0	0.2,-1,0
+1826488681.Curved Avenue Light_Data	Airport Light	-5.26,5.7,0	-0.2,-1,0
+1826488681.Ground Light_Data	Airport Light	0,-0.05,0	0,1,0
+1874639085.Invisible ceiling lamp_Data	Flood Light Short White	0,0,0	0,-180,0
+1919887701.Warning Light #01_Data	Warning Light Orange	0,0,0	0,0,0
+1928912948.Up-angled spotlight yellow_Data	Flood Light Short Orange	0,0.06,0.227	0,1,-0.3
+1928912948.Up-angled spotlight white_Data	Flood Light Short White	0,0.06,0.227	0,1,-0.3
+1928912948.Spotlight upwards warm_Data	Street Light Highway	0,0.05,0	0,1,0
+1928912948.Spotlight upwards yellow_Data	Street Light Medium Road	0,0.05,0	0,1,0
+1928912948.Spotlight upwards cold_Data	Street Light Large Road	0,0.05,0	0,1,0
+1928912948.Spotlight upwards neutral_Data	Street Light Small Road	0,0.05,0	0,1,0
+1928912948.Lateral Spotlight yellow_Data	Street Light Medium Road	0,0,0.1	0,-0.985,2
+1928912948.Lateral Spotlight white_Data	Street Light Small Road	0,0,0.1	0,-0.985,2
+1928912948.Dim light upwards yellow_Data	Flood Light Short Orange	0,0.05,0	0,1,0
+1928912948.Dim light upwards neutral_Data	Flood Light Short White	0,0.05,0	0,1,0
+1928912948.Dim light downwards cold_Data	Bus Stop Light	0,0,0	0,-45,0
+1928912948.Dim light upwards cold_Data	Bus Stop Light	0,0,0	0,45,0
+1928912948.Spotlight downwards warm_Data	Street Light Highway	0,0,0	0,-1,0
+1928912948.Spotlight downwards cold_Data	Street Light Large Road	0,0,0	0,-1,0
+1928912948.Spotlight downwards yellow_Data	Street Light Medium Road	0,0,0	0,-1,0
+1928912948.Spotlight downwards neutral_Data	Street Light Small Road	0,0,0	0,-1,0
+1928912948.Spotlight sideways warm_Data	Street Light Highway	0,0.02,0.02	0,0,1
+1928912948.Spotlight sideways cold_Data	Street Light Large Road	0,0.02,0.02	0,0,1
+1928912948.Spotlight sideways yellow_Data	Street Light Medium Road	0,0.02,0.02	0,0,1
+1928912948.Spotlight sideways neutral_Data	Street Light Small Road	0,0.02,0.02	0,0,1
+1928912948.Dim light downwards neutral_Data	Flood Light Short White	0,0.05,0	0,-1,0
+1928912948.Dim light downwards yellow_Data	Flood Light Short Orange	0,-0.05,0	0,-1,0
+1941094360.JPCS Shrine Lantern 石灯籠_Data	Flood Light Short Orange	0,1.9,0	0,-1,0
+1959183067.CSUR CCTV Mirror_Data	Flood Light Short White	0,5.5,2.2	1,-1,0
+1959183067.CSUR CCTV Mirror_Data	Flood Light Short White	0,5.5,8.2	1,-1,0
+1959183067.CSUR CCTV Mirror_Data	Flood Light Short White	0,5.5,4.68	-1,-1,0
+1959183067.CSUR CCTV_Data	Flood Light Short White	0,5.5,-2.2	1,-1,0
+1959183067.CSUR CCTV_Data	Flood Light Short White	0,5.5,-8.2	1,-1,0
+1959183067.CSUR CCTV_Data	Flood Light Short White	0,5.5,-4.68	-1,-1,0
+1959183067.CSUR ElevatedLightDouble_Data	Street Light Medium Road	0.8,7.18,0	0.5,-1,0
+1959183067.CSUR ElevatedLightDouble_Data	Street Light Medium Road	-0.8,7.18,0	-0.5,-1,0
+1959183067.CSUR ElevatedLight_Data	Street Light Medium Road	0.8,7.18,0	0.5,-1,0
+1959703301.Aircraft Warning Light L / 航空障害灯_Data	KaminogiWorks.AirWarningLightLow	0,0.35,0.275	0,2,0
+1959703301.Aircraft Warning Light H / 航空障害灯_Data	KaminogiWorks.AirWarningLightHigh	0,0.15,0.25	0,2,0
+1976632373.Katsuya illumination UP_Data	KT.Katsuyalight01	0,0.15,0.5	0,180,-100
+1976632373.Katsuya illumination DOWN_Data	KT.Katsuyalight01	0,0.03,0.48	0,-180,-100
+1991627065.JP Parking Lot Light Double_Data	KaminogiWorks.ParkingLight	-0.4,4.7,0	-0.4,-1,0
+1991627065.JP Parking Lot Light Double_Data	KaminogiWorks.ParkingLight	0.4,4.7,0	0.4,-1,0
+1991627065.JP Parking Lot Light Single_Data	KaminogiWorks.ParkingLight	0.4,4.7,0	0.4,-1,0
+1993867914.Facade Light Double Yellow_Data	Flood Light Orange	0,0.35,0.2	0,1,-0.1
+1993867914.Facade Light Double Yellow_Data	Flood Light Orange	0,0.17,0.2	0,-1,-0.1
+1993867914.Facade Light Double White_Data	Flood Light White	0,0.39,0.2	0,1,-0.1
+1993867914.Facade Light Double White_Data	Flood Light White	0,0.17,0.2	0,-1,-0.1
+1993867914.Facade Light Double Blue_Data	Flood Light Blue	0,0.39,0.2	0,1,-0.1
+1993867914.Facade Light Double Blue_Data	Flood Light Blue	0,0.17,0.2	0,-1,-0.1
+1993867914.Facade Light Double Red_Data	Flood Light Red	0,0.39,0.2	0,1,-0.1
+1993867914.Facade Light Double Red_Data	Flood Light Red	0,0.17,0.2	0,-1,-0.1
+1993867914.Facade Light Down Yellow_Data	Flood Light Orange	0,0.34,0.2	0,-1,-0.1
+1993867914.Facade Light Down White_Data	Flood Light White	0,0.34,0.2	0,-1,-0.1
+1993867914.Facade Light Down Blue_Data	Flood Light Blue	0,0.34,0.2	0,-1,-0.1
+1993867914.Facade Light Up Yellow_Data	Flood Light Orange	0,0.34,0.2	0,1,-0.1
+1993867914.Facade Light Down Red_Data	Flood Light Red	0,0.34,0.2	0,-1,-0.1
+1993867914.Facade Light Up White_Data	Flood Light White	0,0.34,0.2	0,1,-0.1
+1993867914.Facade Light Up Blue_Data	Flood Light Blue	0,0.34,0.2	0,1,-0.1
+1993867914.Facade Light Up Red_Data	Flood Light Red	0,0.34,0.2	0,1,-0.1
+2013478195.hangang light_Data	Street Light Medium Road	-2.5,8.3,0	0,-0.985,0
+2013478195.hangang light2_Data	Street Light Medium Road	-1.3,8.1,0	0,-0.985,0
+2013478195.hangang light ground_Data	Street Light Medium Road	-2.8,9.3,0	0,-0.985,0
+2013478195.hangang light ground2_Data	Street Light Medium Road	-1.4,9.3,0	0,-0.985,0
+2016983694.Pedestrian Deck Stair 6m Roof_Data	Flood Light Short White	0,6.5,0	0,-1,0
+2016983694.Pedestrian Deck Stair 6m Roof_Data	Flood Light Short White	-3.5,8,0	0,-1,0
+2016983694.Pedestrian Deck Stair 6m Roof_Data	Flood Light Short White	3.5,4.8,0	0,-1,0
+2016983694.Pedestrian Deck Stair 6m_Data	Flood Light Short White	0,6.5,-1.8	0,-1,0
+2016983694.Pedestrian Deck Stair 6m Narrow_Data	Flood Light Short White	0,6.5,-0.8	0,-1,0
+2016983694.Pedestrian Deck Slope 150cm_Data	Flood Light Short White	1.8,8.3,4	0.2,-1,0
+2016983694.Pedestrian Deck Slope 150cm_Data	Flood Light Short White	0,4.5,-2	0,-1,0
+2016983694.Pedestrian Deck Slope 150cm_Data	Flood Light Short White	0,4,2	0,-1,0
+2016983694.Pedestrian Deck Slope 150cm_Data	Flood Light Short White	0,4.75,-6	0,-1,0
+2016983694.Pedestrian Deck Slope 150cm_Data	Flood Light Short White	0,3.75,6	0,-1,0
+2016983694.Pedestrian Deck Slope 150cm_Data	Flood Light Short White	1.8,9.1,-4	0,-1,0
+2016983694.Pedestrian Deck Stair 150cm Roof_Data	Flood Light Short White	0,8.75,0	0,-1,0
+2016983694.Pedestrian Deck Stair 150cm Roof_Data	Flood Light Short White	0,5,-1	0,-1,0
+2016983694.Pedestrian Deck 8m Straight Roof_Data	Flood Light Short White	0,9.5,2	0,-1,0
+2016983694.Pedestrian Deck 8m Straight Roof_Data	Flood Light Short White	0,9.5,-2	0,-1,0
+2016983694.Pedestrian Deck 8m Straight 2_Data	Flood Light Short White	-1.8,9.5,0	0.2,-1,0
+2016983694.Pedestrian Deck 8m Straight 2_Data	Flood Light Short White	0,5,-2	0,-1,0
+2016983694.Pedestrian Deck 8m Straight 2_Data	Flood Light Short White	0,5,2	0,-1,0
+2016983694.Pedestrian Deck 8m Plate_Data	Flood Light Short White	-3,5,-2	0,-1,0
+2016983694.Pedestrian Deck 8m Plate_Data	Flood Light Short White	-1,5,-2	0,-1,0
+2016983694.Pedestrian Deck 8m Plate_Data	Flood Light Short White	1,5,-2	0,-1,0
+2016983694.Pedestrian Deck 8m Plate_Data	Flood Light Short White	3,5,-2	0,-1,0
+2016983694.Pedestrian Deck 8m Plate_Data	Flood Light Short White	-3,5,2	0,-1,0
+2016983694.Pedestrian Deck 8m Plate_Data	Flood Light Short White	-1,5,2	0,-1,0
+2016983694.Pedestrian Deck 8m Plate_Data	Flood Light Short White	1,5,2	0,-1,0
+2016983694.Pedestrian Deck 8m Plate_Data	Flood Light Short White	3,5,2	0,-1,0
+2016983694.Pedestrian Deck Stair 150cm_Data	Flood Light Short White	1.8,8.75,0.5	-0.2,-1,0
+2016983694.Pedestrian Deck Stair 150cm_Data	Flood Light Short White	0,5,-1	0,-1,0
+2016983694.Pedestrian Deck 8m Straight _Data	Flood Light Short White	-1.8,9.5,0	0.2,-1,0
+2016983694.Pedestrian Deck 8m Straight _Data	Flood Light Short White	0,5,-2	0,-1,0
+2016983694.Pedestrian Deck 8m Straight _Data	Flood Light Short White	0,5,2	0,-1,0
+2016983694.Pedestrian Deck 4m Straight Roof_Data	Flood Light Short White	0,9.5,0	0,-1,0.2
+2016983694.Pedestrian Deck L_Data	Flood Light Short White	0,9.5,-1.8	0,-1,0.2
+2016983694.Pedestrian Deck L_Data	Flood Light Short White	-1,5,0	0,-1,0
+2016983694.Pedestrian Deck L_Data	Flood Light Short White	1,5,0	0,-1,0
+2016983694.Pedestrian Deck 4m Straight _Data	Flood Light Short White	0,5,0	0,-1,0
+2016983694.Pedestrian Deck T_Data	Flood Light Short White	-1.8,9.5,0	0.2,-1,0
+2016983694.Pedestrian Deck T_Data	Flood Light Short White	0,5,-1	0,-1,0
+2016983694.Pedestrian Deck T_Data	Flood Light Short White	0,5,1	0,-1,0
+2016983694.Pedestrian Deck 4m Plate_Data	Flood Light Short White	0,5,-1	0,-1,0
+2016983694.Pedestrian Deck 4m Plate_Data	Flood Light Short White	0,5,1	0,-1,0
+2016983694.Pedestrian Deck 4m X Roof_Data	Flood Light Short White	0,9.5,0	0,-1,0
+2016983694.Pedestrian Deck X_Data	Flood Light Short White	-1,5,0	0,-1,0
+2016983694.Pedestrian Deck X_Data	Flood Light Short White	1,5,0	0,-1,0
+2016983694.Pedestrian Deck Light Only_Data	Flood Light Short White	0,3.5,0.15	0,-1,0
+2032407437.Traffic Light - TLB_01_Data	Warning Light Orange	0.2,3.05,0.018	0,0,0
+2032407437.Traffic Light - TLB_01_Data	Warning Light Orange	0.2,2.65,0.018	0,0,0
+2083086530.Directional Light Bollard_Data	Flood Light Short Orange	0.025,0.4,0	90,0,0
+2086973289.R69 Wako Department Store Light_Data	Flood Light Short Orange	0,0,0	0,8,1
+2087655634.Ferry Quay Lamp_Data	Street Light Small Road	-0.53,2.45,0	0,-1,0
+2091864651. JCL500NK tower crane v2_Data	Street Light Large Road	0,34,-1.9	0,-45,0
+2091864651. JCL500NK tower crane v2_Data	Street Light Large Road	0,34,2.5	0,-45,0
+2100703353.Small Tunnel Light #01_Data	Runway Light	-0.05,0.3,0	0,-90,0
+2100703353.BM - Tunnel Light #07_Data	clus.MetroLightEffect#01/150/1.5	0.05,4.3,0	0,-90,0
+2100703353.BM Tunnel Light #06_Data	clus.MetroLightEffect#02/150/0.5	0.05,4.3,0	90,0,0
+2100703353.BM Tunnel Light #04_Data	clus.MetroLightEffect#02/150/1.5	0.05,4.3,0	90,0,0
+2100703353.BM Tunnel Light #05_Data	clus.MetroLightEffect#02/150/1	0.05,4.3,0	90,0,0
+2100703353.BM Tunnel Light #02_Data	clus.MetroLightEffect#01/150/1	0.05,4.3,0	90,0,0
+2100703353.BM Tunnel Light #03_Data	clus.MetroLightEffect#01/150/0.5	0.05,4.3,0	90,0,0
+2100703353.BM Tunnel Light #01_Data	clus.MetroLightEffect#01/150/1.5	0.05,4.3,0	90,0,0
+2109545436.Tiny Spot light- Down_Data	Flood Light Short Orange	0,2.5,0	0,-200,0
+2109545436.Tiny Spot light- side_Data	Flood Light Short Orange	0,0.05,0	-90,0,0
+2142566918.Chinese Palace Lantern Single_Data	emperor.lantern_yellow	0,0.18,0	0,-1,0
+2169243189.sign_jpbd003b_Data	Flood Light Short White	1,12.3,1.5	0,-5,-1
+2169243189.sign_jpbd003b_Data	Flood Light Short White	-1,12.3,1.5	0,-5,-1
+2169243189.sign_jpbd003b_Data	Flood Light Short White	-1,12.3,-1.5	0,-5,1
+2169243189.sign_jpbd003b_Data	Flood Light Short White	1,12.3,-1.5	0,-5,1
+2169243189.sign_mzre304a_Data	Flood Light Short White	0.4,0.4,0.1	0,90,-15
+2169243189.sign_mzre304a_Data	Flood Light Short White	-0.4,0.4,0.1	0,90,-15
+2169243189.sign_mzre305a_Data	Flood Light Short White	0.8,0.4,0.1	0,90,-15
+2169243189.sign_mzre305a_Data	Flood Light Short White	0.2,0.4,0.1	0,90,-15
+2169243189.sign_mzre302a_Data	Flood Light Short White	-0.2,0.4,0.1	0,90,-15
+2169243189.sign_mzre302a_Data	Flood Light Short White	-0.8,0.4,0.1	0,90,-15
+2169243189.sign_mzre303a_Data	Flood Light Short Orange	0,0.2,0.14	0,5,0
+2169243189.sign_mzre303a_Data	Flood Light Short Orange	0,0.4,-0.14	0,-5,0
+2174575549.Wharf Lamp_Data	Street Light Monorail Pylon Small	0,0.14,0.3	0,-1,0
+2178488750.JCF: Bronze Globe Street Lamp_Data	Street Lamp	0,2.8,0	0,0,0
+2196161806.Signboard Lighting CEL ver_Data	Takamon.LED Signboard Lighting	0,0.98,0.5	0,-180,-90
+2196161806.Signboard Lighting CEL ver_Data	Takamon.LED Signboard Lighting	0.05,0.98,0.5	0,-180,-90
+2196161806.Signboard Lighting CEL ver_Data	Takamon.LED Signboard Lighting	-0.05,0.98,0.5	0,-180,-90
+2196161806.Signboard Lighting CEL ver_Data	Takamon.LED Signboard Lighting 2	0,1,0.46	0,-90,-90
+2196161806.Signboard Lighting CEL ver_Data	Takamon.LED Signboard Lighting 2	0.05,1,0.46	0,-90,-90
+2196161806.Signboard Lighting CEL ver_Data	Takamon.LED Signboard Lighting 2	-0.05,1,0.46	0,-90,-90
+2196161806.3 Signboard Lighting CEL ver_Data	Takamon.LED Signboard Lighting	0,0.98,0.5	0,-180,-90
+2196161806.3 Signboard Lighting CEL ver_Data	Takamon.LED Signboard Lighting	0.05,0.98,0.5	0,-180,-90
+2196161806.3 Signboard Lighting CEL ver_Data	Takamon.LED Signboard Lighting	-0.05,0.98,0.5	0,-180,-90
+2196161806.3 Signboard Lighting CEL ver_Data	Takamon.LED Signboard Lighting 2	0,1,0.46	0,-90,-90
+2196161806.3 Signboard Lighting CEL ver_Data	Takamon.LED Signboard Lighting 2	0.05,1,0.46	0,-90,-90
+2196161806.3 Signboard Lighting CEL ver_Data	Takamon.LED Signboard Lighting 2	-0.05,1,0.46	0,-90,-90
+2196161806.3 Signboard Lighting CEL ver_Data	Takamon.LED Signboard Lighting	2.5,0.98,0.5	0,-180,-90
+2196161806.3 Signboard Lighting CEL ver_Data	Takamon.LED Signboard Lighting	2.55,0.98,0.5	0,-180,-90
+2196161806.3 Signboard Lighting CEL ver_Data	Takamon.LED Signboard Lighting	2.45,0.98,0.5	0,-180,-90
+2196161806.3 Signboard Lighting CEL ver_Data	Takamon.LED Signboard Lighting 2	2.5,1,0.46	0,-90,-90
+2196161806.3 Signboard Lighting CEL ver_Data	Takamon.LED Signboard Lighting 2	2.55,1,0.46	0,-90,-90
+2196161806.3 Signboard Lighting CEL ver_Data	Takamon.LED Signboard Lighting 2	2.45,1,0.46	0,-90,-90
+2196161806.3 Signboard Lighting CEL ver_Data	Takamon.LED Signboard Lighting	-2.5,0.98,0.5	0,-180,-90
+2196161806.3 Signboard Lighting CEL ver_Data	Takamon.LED Signboard Lighting	-2.45,0.98,0.5	0,-180,-90
+2196161806.3 Signboard Lighting CEL ver_Data	Takamon.LED Signboard Lighting	-2.55,0.98,0.5	0,-180,-90
+2196161806.3 Signboard Lighting CEL ver_Data	Takamon.LED Signboard Lighting 2	-2.5,1,0.46	0,-90,-90
+2196161806.3 Signboard Lighting CEL ver_Data	Takamon.LED Signboard Lighting 2	-2.45,1,0.46	0,-90,-90
+2196161806.3 Signboard Lighting CEL ver_Data	Takamon.LED Signboard Lighting 2	-2.55,1,0.46	0,-90,-90
+2196161806.3 Signboard Lighting_Data	Flood Light Short White	0,0.95,0.45	0,-180,-90
+2196161806.3 Signboard Lighting_Data	Flood Light Short White	2.5,0.95,0.45	0,-180,-90
+2196161806.3 Signboard Lighting_Data	Flood Light Short White	-2.5,0.95,0.45	0,-180,-90
+2196161806.Signboard Lighting_Data	Flood Light Short White	0,0.95,0.45	0,-180,-90
+2196161806.4 LED Lighting Fixture_Data	Flood Light Short White	0,4.2,3.05	0,-90,0
+2196161806.4 LED Lighting Fixture_Data	Flood Light Short White	0,4.2,-1.05	0,-90,0
+2196161806.4 LED Lighting Fixture_Data	Flood Light Short White	0,4.2,1.05	0,-90,0
+2196161806.4 LED Lighting Fixture_Data	Flood Light Short White	0,4.2,-3.05	0,-90,0
+2196161806.LED Lighting Fixture_Data	Flood Light Short White	0,4.2,0.05	0,-90,0
+2196161806.4 LED Lighting Fixture CEL ver_Data	Takamon.LED Lighting Fixture	0,4.23,3.62	0,-90,0
+2196161806.4 LED Lighting Fixture CEL ver_Data	Takamon.LED Lighting Fixture	0,4.23,3.52	0,-90,0
+2196161806.4 LED Lighting Fixture CEL ver_Data	Takamon.LED Lighting Fixture	0,4.23,3.42	0,-90,0
+2196161806.4 LED Lighting Fixture CEL ver_Data	Takamon.LED Lighting Fixture	0,4.23,3.32	0,-90,0
+2196161806.4 LED Lighting Fixture CEL ver_Data	Takamon.LED Lighting Fixture	0,4.23,3.22	0,-90,0
+2196161806.4 LED Lighting Fixture CEL ver_Data	Takamon.LED Lighting Fixture	0,4.23,3.12	0,-90,0
+2196161806.4 LED Lighting Fixture CEL ver_Data	Takamon.LED Lighting Fixture	0,4.23,3.02	0,-90,0
+2196161806.4 LED Lighting Fixture CEL ver_Data	Takamon.LED Lighting Fixture	0,4.23,2.92	0,-90,0
+2196161806.4 LED Lighting Fixture CEL ver_Data	Takamon.LED Lighting Fixture	0,4.23,2.82	0,-90,0
+2196161806.4 LED Lighting Fixture CEL ver_Data	Takamon.LED Lighting Fixture	0,4.23,2.72	0,-90,0
+2196161806.4 LED Lighting Fixture CEL ver_Data	Takamon.LED Lighting Fixture	0,4.23,2.62	0,-90,0
+2196161806.4 LED Lighting Fixture CEL ver_Data	Takamon.LED Lighting Fixture	0,4.23,2.52	0,-90,0
+2196161806.4 LED Lighting Fixture CEL ver_Data	Takamon.LED Lighting Fixture	0,4.23,1.575	0,-90,0
+2196161806.4 LED Lighting Fixture CEL ver_Data	Takamon.LED Lighting Fixture	0,4.23,1.475	0,-90,0
+2196161806.4 LED Lighting Fixture CEL ver_Data	Takamon.LED Lighting Fixture	0,4.23,1.375	0,-90,0
+2196161806.4 LED Lighting Fixture CEL ver_Data	Takamon.LED Lighting Fixture	0,4.23,1.275	0,-90,0
+2196161806.4 LED Lighting Fixture CEL ver_Data	Takamon.LED Lighting Fixture	0,4.23,1.175	0,-90,0
+2196161806.4 LED Lighting Fixture CEL ver_Data	Takamon.LED Lighting Fixture	0,4.23,1.075	0,-90,0
+2196161806.4 LED Lighting Fixture CEL ver_Data	Takamon.LED Lighting Fixture	0,4.23,0.975	0,-90,0
+2196161806.4 LED Lighting Fixture CEL ver_Data	Takamon.LED Lighting Fixture	0,4.23,0.875	0,-90,0
+2196161806.4 LED Lighting Fixture CEL ver_Data	Takamon.LED Lighting Fixture	0,4.23,0.775	0,-90,0
+2196161806.4 LED Lighting Fixture CEL ver_Data	Takamon.LED Lighting Fixture	0,4.23,0.675	0,-90,0
+2196161806.4 LED Lighting Fixture CEL ver_Data	Takamon.LED Lighting Fixture	0,4.23,0.575	0,-90,0
+2196161806.4 LED Lighting Fixture CEL ver_Data	Takamon.LED Lighting Fixture	0,4.23,0.475	0,-90,0
+2196161806.4 LED Lighting Fixture CEL ver_Data	Takamon.LED Lighting Fixture	0,4.23,-0.475	0,-90,0
+2196161806.4 LED Lighting Fixture CEL ver_Data	Takamon.LED Lighting Fixture	0,4.23,-0.575	0,-90,0
+2196161806.4 LED Lighting Fixture CEL ver_Data	Takamon.LED Lighting Fixture	0,4.23,-0.675	0,-90,0
+2196161806.4 LED Lighting Fixture CEL ver_Data	Takamon.LED Lighting Fixture	0,4.23,-0.775	0,-90,0
+2196161806.4 LED Lighting Fixture CEL ver_Data	Takamon.LED Lighting Fixture	0,4.23,-0.875	0,-90,0
+2196161806.4 LED Lighting Fixture CEL ver_Data	Takamon.LED Lighting Fixture	0,4.23,-0.975	0,-90,0
+2196161806.4 LED Lighting Fixture CEL ver_Data	Takamon.LED Lighting Fixture	0,4.23,-1.075	0,-90,0
+2196161806.4 LED Lighting Fixture CEL ver_Data	Takamon.LED Lighting Fixture	0,4.23,-1.175	0,-90,0
+2196161806.4 LED Lighting Fixture CEL ver_Data	Takamon.LED Lighting Fixture	0,4.23,-1.275	0,-90,0
+2196161806.4 LED Lighting Fixture CEL ver_Data	Takamon.LED Lighting Fixture	0,4.23,-1.375	0,-90,0
+2196161806.4 LED Lighting Fixture CEL ver_Data	Takamon.LED Lighting Fixture	0,4.23,-1.475	0,-90,0
+2196161806.4 LED Lighting Fixture CEL ver_Data	Takamon.LED Lighting Fixture	0,4.23,-1.575	0,-90,0
+2196161806.4 LED Lighting Fixture CEL ver_Data	Takamon.LED Lighting Fixture	0,4.23,-2.52	0,-90,0
+2196161806.4 LED Lighting Fixture CEL ver_Data	Takamon.LED Lighting Fixture	0,4.23,-2.62	0,-90,0
+2196161806.4 LED Lighting Fixture CEL ver_Data	Takamon.LED Lighting Fixture	0,4.23,-2.72	0,-90,0
+2196161806.4 LED Lighting Fixture CEL ver_Data	Takamon.LED Lighting Fixture	0,4.23,-2.82	0,-90,0
+2196161806.4 LED Lighting Fixture CEL ver_Data	Takamon.LED Lighting Fixture	0,4.23,-2.92	0,-90,0
+2196161806.4 LED Lighting Fixture CEL ver_Data	Takamon.LED Lighting Fixture	0,4.23,-3.02	0,-90,0
+2196161806.4 LED Lighting Fixture CEL ver_Data	Takamon.LED Lighting Fixture	0,4.23,-3.12	0,-90,0
+2196161806.4 LED Lighting Fixture CEL ver_Data	Takamon.LED Lighting Fixture	0,4.23,-3.22	0,-90,0
+2196161806.4 LED Lighting Fixture CEL ver_Data	Takamon.LED Lighting Fixture	0,4.23,-3.32	0,-90,0
+2196161806.4 LED Lighting Fixture CEL ver_Data	Takamon.LED Lighting Fixture	0,4.23,-3.42	0,-90,0
+2196161806.4 LED Lighting Fixture CEL ver_Data	Takamon.LED Lighting Fixture	0,4.23,-3.52	0,-90,0
+2196161806.4 LED Lighting Fixture CEL ver_Data	Takamon.LED Lighting Fixture	0,4.23,-3.62	0,-90,0
+2196161806.LED Lighting Fixture CELver_Data	Takamon.LED Lighting Fixture	0,4.15,0	0,-90,0
+2196161806.LED Lighting Fixture CELver_Data	Takamon.LED Lighting Fixture	0,4.15,0.1	0,-90,0
+2196161806.LED Lighting Fixture CELver_Data	Takamon.LED Lighting Fixture	0,4.15,0.2	0,-90,0
+2196161806.LED Lighting Fixture CELver_Data	Takamon.LED Lighting Fixture	0,4.15,0.3	0,-90,0
+2196161806.LED Lighting Fixture CELver_Data	Takamon.LED Lighting Fixture	0,4.15,0.4	0,-90,0
+2196161806.LED Lighting Fixture CELver_Data	Takamon.LED Lighting Fixture	0,4.15,0.5	0,-90,0
+2196161806.LED Lighting Fixture CELver_Data	Takamon.LED Lighting Fixture	0,4.15,-0.1	0,-90,0
+2196161806.LED Lighting Fixture CELver_Data	Takamon.LED Lighting Fixture	0,4.15,-0.2	0,-90,0
+2196161806.LED Lighting Fixture CELver_Data	Takamon.LED Lighting Fixture	0,4.15,-0.3	0,-90,0
+2196161806.LED Lighting Fixture CELver_Data	Takamon.LED Lighting Fixture	0,4.15,-0.4	0,-90,0
+2196161806.LED Lighting Fixture CELver_Data	Takamon.LED Lighting Fixture	0,4.15,-0.5	0,-90,0
+2211898750.LightDummy2_Data	Street Light Large Road	3.17,-10.6,0	0.174,-0.985,0
+2211907342.LightDummy1_Data	Street Light Large Road	3.17,-10.6,0	0.174,-0.985,0
+2228643473.BIG Urban Roads Tunnel Light_Data	Runway Light	-0.5,-0.5,0	-0.5,-0.5,1
+2228643473.BIG Urban Roads Tunnel Light 2_Data	Runway Light	0,0,0	-0.5,-0.5,1
+2239545435.Station Light #14 - Wall #02_Data	clus.StationWallLightEffect#02	0,2.6,0	-90,-90,0
+2239545435.Station Light #16 - Wall #04_Data	clus.StationWallLightEffect#03_V2	0,2.6,0	-90,-90,0
+2239545435.Station Light #15 - Wall #03_Data	clus.StationWallLightEffect#03	0,2.6,0	-90,-90,0
+2239545435.Station Light #13 - Wall #01_Data	clus.StationWallLightEffect#01	0,2.6,0	-90,-90,0
+2239545435.Station Light #03_Data	clus.MetroStationWhite#01	0.8,5,0	0,-90,0
+2239545435.Station Light #03_Data	clus.MetroStationWhite#01	-0.8,5,0	0,-90,0
+2239545435.Station Light #09_Data	clus.MetroStationGold#05	0.8,5,0	0,-90,0
+2239545435.Station Light #09_Data	clus.MetroStationGold#05	-0.8,5,0	0,-90,0
+2239545435.Station Light #04_Data	clus.MetroStationWhite#02	0.8,5,0	0,-90,0
+2239545435.Station Light #04_Data	clus.MetroStationWhite#02	-0.8,5,0	0,-90,0
+2239545435.Station Light #02_Data	clus.MetroStationGrey#02	0.8,5,0	0,-90,0
+2239545435.Station Light #02_Data	clus.MetroStationGrey#02	-0.8,5,0	0,-90,0
+2239545435.Station Light #07_Data	clus.MetroStationGold#03	0.8,5,0	0,-90,0
+2239545435.Station Light #07_Data	clus.MetroStationGold#03	-0.8,5,0	0,-90,0
+2239545435.Station Light #08_Data	clus.MetroStationGold#04	0.8,5,0	0,-90,0
+2239545435.Station Light #08_Data	clus.MetroStationGold#04	-0.8,5,0	0,-90,0
+2239545435.Station Light #05_Data	clus.MetroStationGold#01	0.8,5,0	0,-90,0
+2239545435.Station Light #05_Data	clus.MetroStationGold#01	-0.8,5,0	0,-90,0
+2239545435.Station Light #06_Data	clus.MetroStationGold#02	0.8,5,0	0,-90,0
+2239545435.Station Light #06_Data	clus.MetroStationGold#02	-0.8,5,0	0,-90,0
+2239545435.Station Light #12_Data	clus.MetroStationGold#08	0.8,5,0	0,-90,0
+2239545435.Station Light #12_Data	clus.MetroStationGold#08	-0.8,5,0	0,-90,0
+2239545435.Station Light #10_Data	clus.MetroStationGold#06	0.8,5,0	0,-90,0
+2239545435.Station Light #10_Data	clus.MetroStationGold#06	-0.8,5,0	0,-90,0
+2239545435.Station Light #01_Data	clus.MetroStationGrey#01	0.8,5,0	0,-90,0
+2239545435.Station Light #01_Data	clus.MetroStationGrey#01	-0.8,5,0	0,-90,0
+2239545435.Station Light #11_Data	clus.MetroStationGold#07	0.8,5,0	0,-90,0
+2239545435.Station Light #11_Data	clus.MetroStationGold#07	-0.8,5,0	0,-90,0
+2239545435.Roof Light #03_Data	Runway Light	0.9,1.2,0	0,-90,0
+2239545435.Roof Light #03_Data	Runway Light	-0.9,1.2,0	0,-90,0
+2239545435.Roof Light #04_Data	Taxiway Light	0.9,1.2,0	0,-90,0
+2239545435.Roof Light #04_Data	Taxiway Light	-0.9,1.2,0	0,-90,0
+2245756796.Highway Tunnel Light #03 [CEL]_Data	clus.HighwayLightEffect#01	0,2.6,0	-90,-90,0
+2245756796.Highway Tunnel Light #04 [CEL]_Data	clus.HighwayLightEffect#02	0,2.6,0	-90,-90,0
+2245756796.Concrete Highway Light - yellow_Data	Runway Light	0,2.9,0.5	0,0,0
+2245756796.Concrete Highway Light - yellow_Data	Runway Light	0,2.9,-0.6	0,0,0
+2245756796.Concrete Highway Light - blue_Data	Taxiway Light	0,2.9,0.5	0,0,0
+2245756796.Concrete Highway Light - blue_Data	Taxiway Light	0,2.9,-0.6	0,0,0
+2268192312.NAF Street Light Large_Data	Street Light Highway	5.14,11.75,0	0.1,-1,0
+2268192312.NAF Street Light Medium_Data	Street Light Highway	2.5,9.3,0	0.1,-1,0
+2268192312.NAF Street Light Small_Data	Street Light Highway	1,8,0	0.1,-1,0
+2268192312.NAF Street Light Tunnel Double_Data	Runway Light	0,0.4,0.1	0,180,50
+2268192312.NAF Street Light Tunnel Double_Data	Runway Light	0,0.4,-0.1	0,180,50
+2268192312.NAF Street Light Tunnel_Data	Runway Light	0,0.35,-0.1	0,-180,50
+2268443322.Signboard Light_Data	Takamon.Signboard Light	0,1.95,0.38	0,-90,-65
+2268443322.Signboard Light2_Data	Takamon.Signboard Light2	0,1.95,0.68	0,-90,-65
+2327247896.Light Pole 5G_Data	Suginoko.LightPole1O	0,0.56,0	0,0,0
+2327247896.Light Pole 5B_Data	Suginoko.LightPole1O	0,0.56,0	0,0,0
+2327247896.Light Pole 4G_Data	Suginoko.LightPole1O	0,0.56,0	0,0,0
+2327247896.Light Pole 7G_Data	Suginoko.LightPole1O	0,0.56,0	0,0,0
+2327247896.Light Pole 4B_Data	Suginoko.LightPole1O	0,0.56,0	0,0,0
+2327247896.Light Pole 2G_Data	Suginoko.LightPole1O	0,0.56,0	0,0,0
+2327247896.Light Pole 3G_Data	Suginoko.LightPole1O	0,0.56,0	0,0,0
+2327247896.Light Pole 6G_Data	Suginoko.LightPole1O	0,0.56,0	0,0,0
+2327247896.Light Pole 7B_Data	Suginoko.LightPole1O	0,0.56,0	0,0,0
+2327247896.Light Pole 1G_Data	Suginoko.LightPole1O	0,0.56,0	0,0,0
+2327247896.Light Pole 2B_Data	Suginoko.LightPole1O	0,0.56,0	0,0,0
+2327247896.Light Pole 3B_Data	Suginoko.LightPole1O	0,0.56,0	0,0,0
+2327247896.Light Pole 6B_Data	Suginoko.LightPole1O	0,0.56,0	0,0,0
+2327247896.Light Pole 1B_Data	Suginoko.LightPole1O	0,0.56,0	0,0,0
+2362883275.Wharf Lamp2_Data	Flood Light Short White	0,-0.02,0.78	0,-1,0
+2462033899.Floodlight LED_Data	Takamon.FloodlightLED	0,0.9,0.12	0,-180,140
+2462033899.Floodlight HID_Data	Takamon.FloodlightHID	0,0.9,0.12	0,-180,140
+2470327284.Platform Light_Data	KaminogiWorks.PlatformLight	0,4.2,0	0,-1,0
+2470327284.Platform Light_Data	KaminogiWorks.PlatformLight	0,4.2,0.3	0,-1,0
+2470327284.Platform Light_Data	KaminogiWorks.PlatformLight	0,4.2,0.6	0,-1,0
+2470327284.Platform Light_Data	KaminogiWorks.PlatformLight	0,4.2,-0.3	0,-1,0
+2470327284.Platform Light_Data	KaminogiWorks.PlatformLight	0,4.2,-0.6	0,-1,0
+2514821612.Restroom - IOTG_Data	Bus Stop Light	1.9,3.4,4	0,-45,0
+2514821612.Restroom - IOTG_Data	Bus Stop Light	1.9,3.4,-4	0,-45,0
+2514821612.Restroom - IOTG_Data	Bus Stop Light	6.2,3.4,0	0,-45,0
+2514821612.Restroom - IOTG_Data	Bus Stop Light	-3.5,3.4,0	0,-45,0
+2520320728.R69 SFCH Light 2_Data	r69.sfch	0,0.45,0.189	0,2.953,3.017
+2520320728.R69 SFCH Light 3_Data	r69.sfch2	0,0.1,0	0,6,-2
+2520320728.R69 SFCH Light 4_Data	r69.sfch3	0,0.1,0	0,6,-2
+2520320728.R69 SFCH Light 1A_Data	r69.sfch	0.945,0.822,9.605	4.158,3.361,-1.981
+2520320728.R69 SFCH Light 1A_Data	r69.sfch	0.691,0.822,9.214	3.811,3.361,-2.315
+2520320728.R69 SFCH Light 1A_Data	r69.sfch	-1.196,0.296,-10.755	3.778,3.31,-0.846
+2520320728.R69 SFCH Light 1B_Data	r69.sfch	0.945,0.822,-9.605	4.158,3.361,1.981
+2520320728.R69 SFCH Light 1B_Data	r69.sfch	0.691,0.822,-9.214	3.811,3.361,2.315
+2520320728.R69 SFCH Light 1B_Data	r69.sfch	-1.196,0.296,10.755	3.778,3.31,0.846
+2520321633.R69 SFCH Lantern_Data	Street Light Zoo	0,3,0.555	0,-1,0
+2524082159.PM- Tiny Spotlight-Side CEL_Data	monster.My custom effect	0,0.03,0	0,0,90
+2540642141.Modular Boarding Ramp5 (BR5)_Data	Bus Stop Light	0,2,-0.4	0,-1,1
+2540642141.Modular Boarding Ramp2 (BR2)_Data	Bus Stop Light	0,2,-0.4	0,-1,1
+2540642141.Modular Boarding Ramp1 (BR1)_Data	Bus Stop Light	0,2,-0.4	0,-1,1
+2540642141.Modular Boarding Ramp corner2_Data	Bus Stop Light	0,2,-0.4	0,-1,1
+2540642141.Modular Boarding Ramp cornerL_Data	Bus Stop Light	0,2,-0.4	0,-1,1
+2540642141.Modular Boarding Ramp corner1_Data	Bus Stop Light	0,2,-0.4	0,-1,1
+2540642141.Modular Boarding Ramp corner 0_Data	Bus Stop Light	0,2,-0.4	0,-1,1
+2548734593.JP Supermarket Belx Big Sign_Data	Flood Light Short White	1,10.7,-1.8	0,-1,0.5
+2548734593.JP Supermarket Belx Big Sign_Data	Flood Light Short White	-1,10.7,-1.8	0,0,0.5
+2548734593.JP Supermarket Belx Big Sign_Data	Flood Light Short White	1,10.7,1.8	0,0,-0.5
+2548734593.JP Supermarket Belx Big Sign_Data	Flood Light Short White	-1,10.7,1.8	0,0,-0.5
+2548734593.belx_inside_lights_Data	KaminogiWorks.SupermarketLight	-15,4,-16	0,-1,0
+2548734593.belx_inside_lights_Data	KaminogiWorks.SupermarketLight	-15,4,-8	0,-1,0
+2548734593.belx_inside_lights_Data	KaminogiWorks.SupermarketLight	-15,4,0	0,-1,0
+2548734593.belx_inside_lights_Data	KaminogiWorks.SupermarketLight	-15,4,8	0,-1,0
+2548734593.belx_inside_lights_Data	KaminogiWorks.SupermarketLight	-15,4,16	0,-1,0
+2548734593.belx_inside_lights_Data	KaminogiWorks.SupermarketLight	-15,4,24	0,-1,0
+2548734593.belx_inside_lights_Data	KaminogiWorks.SupermarketLight	-8,4,-16	0,-1,0
+2548734593.belx_inside_lights_Data	KaminogiWorks.SupermarketLight	-8,4,-8	0,-1,0
+2548734593.belx_inside_lights_Data	KaminogiWorks.SupermarketLight	-8,4,0	0,-1,0
+2548734593.belx_inside_lights_Data	KaminogiWorks.SupermarketLight	-8,4,8	0,-1,0
+2548734593.belx_inside_lights_Data	KaminogiWorks.SupermarketLight	-8,4,16	0,-1,0
+2548734593.belx_inside_lights_Data	KaminogiWorks.SupermarketLight	-8,4,24	0,-1,0
+2548734593.belx_inside_lights_Data	KaminogiWorks.SupermarketLight	0,4,-16	0,-1,0
+2548734593.belx_inside_lights_Data	KaminogiWorks.SupermarketLight	0,4,-8	0,-1,0
+2548734593.belx_inside_lights_Data	KaminogiWorks.SupermarketLight	0,4,0	0,-1,0
+2548734593.belx_inside_lights_Data	KaminogiWorks.SupermarketLight	0,4,8	0,-1,0
+2548734593.belx_inside_lights_Data	KaminogiWorks.SupermarketLight	0,4,16	0,-1,0
+2548734593.belx_inside_lights_Data	KaminogiWorks.SupermarketLight	0,4,24	0,-1,0
+2548734593.belx_inside_lights_Data	KaminogiWorks.SupermarketLight	8,4,-16	0,-1,0
+2548734593.belx_inside_lights_Data	KaminogiWorks.SupermarketLight	8,4,-8	0,-1,0
+2548734593.belx_inside_lights_Data	KaminogiWorks.SupermarketLight	8,4,0	0,-1,0
+2548734593.belx_inside_lights_Data	KaminogiWorks.SupermarketLight	8,4,8	0,-1,0
+2548734593.belx_inside_lights_Data	KaminogiWorks.SupermarketLight	8,4,16	0,-1,0
+2548734593.belx_inside_lights_Data	KaminogiWorks.SupermarketLight	8,4,24	0,-1,0
+2548734593.belx_inside_lights_Data	KaminogiWorks.SupermarketLight	15,4,-16	0,-1,0
+2548734593.belx_inside_lights_Data	KaminogiWorks.SupermarketLight	15,4,-8	0,-1,0
+2548734593.belx_inside_lights_Data	KaminogiWorks.SupermarketLight	15,4,0	0,-1,0
+2548734593.belx_inside_lights_Data	KaminogiWorks.SupermarketLight	15,4,8	0,-1,0
+2548734593.belx_inside_lights_Data	KaminogiWorks.SupermarketLight	15,4,16	0,-1,0
+2548734593.belx_inside_lights_Data	KaminogiWorks.SupermarketLight	15,4,24	0,-1,0
+2548734593.belx_inside_lights_Data	KaminogiWorks.SupermarketLight	15,4,-28	0,-1,0
+2548734593.belx_inside_lights_Data	KaminogiWorks.SupermarketLight	8,4,-28	0,-1,0
+2548734593.belx_inside_lights_Data	KaminogiWorks.SupermarketLight	0,4,-26	0,-1,0
+2548734593.belx_inside_lights_Data	KaminogiWorks.SupermarketLight	-8,4,-26	0,-1,0
+2548734593.belx_inside_lights_Data	KaminogiWorks.SupermarketLight	-15,4,-26	0,-1,0
+2548734593.belx_inside_lights_Data	KaminogiWorks.SupermarketLight	15,4,-22	0,-1,0
+2548734593.belx_inside_lights_Data	KaminogiWorks.SupermarketLight	8,4,-22	0,-1,0
+2548734593.belx_inside_lights_Data	KaminogiWorks.SupermarketLight	18,4,-26	0,-1,0
+2548734593.belx_inside_lights_Data	KaminogiWorks.SupermarketLight	15,4,-32	0,-1,0
+2548734593.belx_inside_lights_Data	KaminogiWorks.SupermarketLight	8,4,-32	0,-1,0
+2590883091.IDS Light Prop 2 (x4)_Data	rsblightfx2	0,0.5,0	0,-90,0
+2590883091.IDS Light Prop 2 (x4)_Data	rsblightfx2	-3,0.5,0	0,-90,0
+2590883091.IDS Light Prop 2 (x4)_Data	rsblightfx2	-6,0.5,0	0,-90,0
+2590883091.IDS Light Prop 2 (x4)_Data	rsblightfx2	-9,0.5,0	0,-90,0
+2590883091.IDS Light Prop 1A_Data	rsblightfx3	34.3,10.02,42.13	0,-90,0
+2590883091.IDS Light Prop 1A_Data	rsblightfx3	46.15,10.02,36.13	0,-90,0
+2590883091.IDS Light Prop 1A_Data	rsblightfx3	46.15,10.02,9.87	0,-90,0
+2590883091.IDS Light Prop 1A_Data	rsblightfx3	46.5,10.02,-60.13	0,-90,0
+2590883091.IDS Light Prop 1A_Data	rsblightfx3	34.5,10.02,-60.13	0,-90,0
+2590883091.IDS Light Prop 1A_Data	rsblightfx3	22.85,10.02,-57.53	0,-90,0
+2590883091.IDS Light Prop 1A_Data	rsblightfx3	0,10.02,-60.13	0,-90,0
+2590883091.IDS Light Prop 1A_Data	rsblightfx3	-12,10.02,-60.13	0,-90,0
+2590883091.IDS Light Prop 1A_Data	rsblightfx3	-24,10.02,-60.13	0,-90,0
+2590883091.IDS Light Prop 1A_Data	rsblightfx3	-36,10.02,-60.13	0,-90,0
+2590883091.IDS Light Prop 1A_Data	rsblightfx3	-46.5,10.02,-54.13	0,-90,0
+2590883091.IDS Light Prop 1A_Data	rsblightfx3	-53.13,10.02,-49	0,-90,0
+2590883091.IDS Light Prop 1A_Data	rsblightfx3	-53.13,10.02,-37	0,-90,0
+2590883091.IDS Light Prop 1A_Data	rsblightfx3	-53.13,10.02,-11.5	0,-90,0
+2590883091.IDS Light Prop 1A_Data	rsblightfx3	-53.13,10.02,0.5	0,-90,0
+2590883091.IDS Light Prop 1A_Data	rsblightfx3	-53.13,10.02,12.5	0,-90,0
+2590883091.IDS Light Prop 1A_Data	rsblightfx3	-53.13,10.02,24.5	0,-90,0
+2590883091.IDS Light Prop 1A_Data	rsblightfx3	-53.13,10.02,36.5	0,-90,0
+2590883091.IDS Light Prop 1A_Data	rsblightfx3	-46.5,10.02,46.13	0,-90,0
+2590883091.IDS Light Prop 1A_Data	rsblightfx3	-34.5,10.02,46.13	0,-90,0
+2590883091.IDS Light Prop 1A_Data	rsblightfx3	-16.15,10.02,36.13	0,-90,0
+2590883091.IDS Light Prop 1A_Data	rsblightfx3	-4.3,10.02,42.13	0,-90,0
+2590883091.IDS Light Prop 2 (x3)_Data	rsblightfx2	0,0.5,0	0,-90,0
+2590883091.IDS Light Prop 2 (x3)_Data	rsblightfx2	-3,0.5,0	0,-90,0
+2590883091.IDS Light Prop 2 (x3)_Data	rsblightfx2	-6,0.5,0	0,-90,0
+2590883091.IDS Light Prop 2 (x2)_Data	rsblightfx2	0,0.5,0	0,-90,0
+2590883091.IDS Light Prop 2 (x2)_Data	rsblightfx2	-3,0.5,0	0,-90,0
+2590883091.IDS Light Prop 2 (x1)_Data	rsblightfx2	0,0.5,0	0,-90,0
+2590883091.IDS Light Prop 1_Data	rsblightfx3	0,1,2.63	0,-90,0
+2590883091.IDS Light Prop 2 (x20)_Data	rsblightfx2	0,0.5,0	0,-90,0
+2590883091.IDS Light Prop 2 (x20)_Data	rsblightfx2	-0.75,0.5,0	0,-90,0
+2590883091.IDS Light Prop 2 (x20)_Data	rsblightfx2	-1.5,0.5,0	0,-90,0
+2590883091.IDS Light Prop 2 (x20)_Data	rsblightfx2	-2.25,0.5,0	0,-90,0
+2590883091.IDS Light Prop 2 (x20)_Data	rsblightfx2	-3,0.5,0	0,-90,0
+2590883091.IDS Light Prop 2 (x20)_Data	rsblightfx2	-3.75,0.5,0	0,-90,0
+2590883091.IDS Light Prop 2 (x20)_Data	rsblightfx2	-4.5,0.5,0	0,-90,0
+2590883091.IDS Light Prop 2 (x20)_Data	rsblightfx2	-5.25,0.5,0	0,-90,0
+2590883091.IDS Light Prop 2 (x20)_Data	rsblightfx2	-6,0.5,0	0,-90,0
+2590883091.IDS Light Prop 2 (x20)_Data	rsblightfx2	-6.75,0.5,0	0,-90,0
+2590883091.IDS Light Prop 2 (x20)_Data	rsblightfx2	-8.85,0.5,0	0,-90,0
+2590883091.IDS Light Prop 2 (x20)_Data	rsblightfx2	-9.6,0.5,0	0,-90,0
+2590883091.IDS Light Prop 2 (x20)_Data	rsblightfx2	-10.35,0.5,0	0,-90,0
+2590883091.IDS Light Prop 2 (x20)_Data	rsblightfx2	-11.1,0.5,0	0,-90,0
+2590883091.IDS Light Prop 2 (x20)_Data	rsblightfx2	-11.85,0.5,0	0,-90,0
+2590883091.IDS Light Prop 2 (x20)_Data	rsblightfx2	-12.6,0.5,0	0,-90,0
+2590883091.IDS Light Prop 2 (x20)_Data	rsblightfx2	-13.35,0.5,0	0,-90,0
+2590883091.IDS Light Prop 2 (x20)_Data	rsblightfx2	-14.1,0.5,0	0,-90,0
+2590883091.IDS Light Prop 2 (x20)_Data	rsblightfx2	-14.85,0.5,0	0,-90,0
+2590883091.IDS Light Prop 2 (x20)_Data	rsblightfx2	-15.6,0.5,0	0,-90,0
+2590883091.IDS Light Prop 3_Data	rsblightfx1	-10,27.6,-6.61	0,-90,0
+2590883091.IDS Light Prop 3_Data	rsblightfx1	-11,27.6,-6.61	0,-90,0
+2590883091.IDS Light Prop 3_Data	rsblightfx1	-11.61,27.6,-6	0,-90,0
+2590883091.IDS Light Prop 3_Data	rsblightfx1	-11.61,27.6,-5	0,-90,0
+2590883091.IDS Light Prop 3_Data	rsblightfx1	-11,27.6,-4.39	0,-90,0
+2590883091.IDS Light Prop 3_Data	rsblightfx1	-10,27.6,-4.39	0,-90,0
+2590883091.IDS Light Prop 3_Data	rsblightfx1	-9.39,27.6,-6	0,-90,0
+2590883091.IDS Light Prop 3_Data	rsblightfx1	-9.39,27.6,-5	0,-90,0
+2590883091.IDS AS Prop 1_Data	rsblightfx4	9,8.82,17	0,0,0
+2590883091.IDS AS Prop 1_Data	rsblightfx4	9,8.82,23	0,0,0
+2590883091.IDS AS Prop 1_Data	rsblightfx4	9,8.82,29	0,0,0
+2590883091.IDS AS Prop 1_Data	rsblightfx4	21,8.82,29	0,0,0
+2590883091.IDS AS Prop 1_Data	rsblightfx4	21,8.82,23	0,0,0
+2590883091.IDS AS Prop 1_Data	rsblightfx4	21,8.82,17	0,0,0
+2590883091.IDS AS Prop 1_Data	rsblightfx4	33,8.82,29	0,0,0
+2590883091.IDS AS Prop 1_Data	rsblightfx4	33,8.82,17	0,0,0
+2590883091.IDS AS Prop 1_Data	rsblightfx4	-3,8.82,29	0,0,0
+2590883091.IDS AS Prop 1_Data	rsblightfx4	-3,8.82,17	0,0,0
+2590883091.IDS AS Prop 1_Data	rsblightfx4	15,8.82,38.25	0,0,0
+2590883091.IDS AS Prop 1_Data	rsblightfx4	23,8.82,37.5	0,0,0
+2590883091.IDS AS Prop 1_Data	rsblightfx4	31,8.82,35.5	0,0,0
+2590883091.IDS AS Prop 1_Data	rsblightfx4	7,8.82,37.5	0,0,0
+2590883091.IDS AS Prop 1_Data	rsblightfx4	-1,8.82,35.5	0,0,0
+2590883091.IDS AS Prop 1_Data	rsblightfx4	15,8.82,7.75	0,0,0
+2590883091.IDS AS Prop 1_Data	rsblightfx4	23,8.82,8.5	0,0,0
+2590883091.IDS AS Prop 1_Data	rsblightfx4	31,8.82,10.5	0,0,0
+2590883091.IDS AS Prop 1_Data	rsblightfx4	7,8.82,8.5	0,0,0
+2590883091.IDS AS Prop 1_Data	rsblightfx2	-1,8.82,10.5	0,0,0
+2590883091.IDS AS Prop 1_Data	rsblightfx2	-25.5,11.47,-2.5	0,-90,0
+2590883091.IDS AS Prop 1_Data	rsblightfx2	-22.5,11.47,-2.5	0,-90,0
+2590883091.IDS AS Prop 1_Data	rsblightfx2	-25.5,11.47,-5.5	0,-90,0
+2590883091.IDS AS Prop 1_Data	rsblightfx2	-22.5,11.47,-5.5	0,-90,0
+2590883091.IDS AS Prop 1_Data	rsblightfx2	-25.5,11.47,-8.5	0,-90,0
+2590883091.IDS AS Prop 1_Data	rsblightfx2	-22.5,11.47,-8.5	0,-90,0
+2590883091.IDS AS Prop 1_Data	rsblightfx2	-25.5,11.47,-11.5	0,-90,0
+2590883091.IDS AS Prop 1_Data	rsblightfx2	-22.5,11.47,-11.5	0,-90,0
+2590883091.IDS AS Prop 1_Data	rsblightfx2	-25.5,11.47,-14.5	0,-90,0
+2590883091.IDS AS Prop 1_Data	rsblightfx2	-22.5,11.47,-14.5	0,-90,0
+2604814625.JP Old Platform Light(K-Lamp)_Data	Koma.PlatformLight	0,3.75,0	0,-5,0
+2616974539.Wall light 09_Data	Takamon.Wall light 04	0,1.02,0.12	0,0,0
+2616974539.Wall light 10_Data	Takamon.Wall light 04	0,1.02,0.17	0,0,0
+2616974539.Wall light 04_Data	Takamon.Wall light 04	0,1,0.18	0,0,0
+2616974539.Wall light 03_Data	Takamon.Wall light 03	0,1,0	0,0,0
+2616974539.Wall light 05_Data	Takamon.Wall light 03	0,1,0.1	0,0,0
+2616974539.Wall light 06_Data	Takamon.Wall light 04	0,1.1,0.11	0,0,0
+2616974539.Wall light 06_Data	Takamon.Wall light 04	0,0.9,0.11	0,0,0
+2616974539.Wall light 01 _Data	Takamon.Wall light 01	0,1.145,0	0,-90,0
+2616974539.Wall light 01 _Data	Takamon.Wall light 03	0,1.15,0	0,0,0
+2616974539.Wall light 02_Data	Takamon.Wall light 02	0,1.03,-0.01	0,90,-40
+2616974539.Wall light 02_Data	Takamon.Wall light 02	0,0.97,-0.01	0,-90,-40
+2616974539.Wall light 02_Data	Takamon.Wall light 02	0.03,1,-0.01	90,0,-40
+2616974539.Wall light 02_Data	Takamon.Wall light 02	-0.03,1,-0.01	-90,0,-40
+2616974539.Wall light 02_Data	Takamon.Wall light 02	0.015,1.015,-0.01	45,45,-40
+2616974539.Wall light 02_Data	Takamon.Wall light 02	0.015,0.985,-0.01	45,-45,-40
+2616974539.Wall light 02_Data	Takamon.Wall light 02	-0.015,1.015,-0.01	-45,45,-40
+2616974539.Wall light 02_Data	Takamon.Wall light 02	-0.015,0.985,-0.01	-45,-45,-40
+2616974539.Wall light 07_Data	Takamon.Wall light 04	0,1,0.05	0,0,0
+2616974539.Wall light 08_Data	Takamon.Wall light 04	0,1,0.05	0,0,0
+2617031825.SEIYU_inside_lights_Data	KaminogiWorks.SupermarketLight	-15,4,-16	0,-1,0
+2617031825.SEIYU_inside_lights_Data	KaminogiWorks.SupermarketLight	-15,4,-8	0,-1,0
+2617031825.SEIYU_inside_lights_Data	KaminogiWorks.SupermarketLight	-15,4,0	0,-1,0
+2617031825.SEIYU_inside_lights_Data	KaminogiWorks.SupermarketLight	-15,4,8	0,-1,0
+2617031825.SEIYU_inside_lights_Data	KaminogiWorks.SupermarketLight	-15,4,16	0,-1,0
+2617031825.SEIYU_inside_lights_Data	KaminogiWorks.SupermarketLight	-15,4,24	0,-1,0
+2617031825.SEIYU_inside_lights_Data	KaminogiWorks.SupermarketLight	-8,4,-16	0,-1,0
+2617031825.SEIYU_inside_lights_Data	KaminogiWorks.SupermarketLight	-8,4,-8	0,-1,0
+2617031825.SEIYU_inside_lights_Data	KaminogiWorks.SupermarketLight	-8,4,0	0,-1,0
+2617031825.SEIYU_inside_lights_Data	KaminogiWorks.SupermarketLight	-8,4,8	0,-1,0
+2617031825.SEIYU_inside_lights_Data	KaminogiWorks.SupermarketLight	-8,4,16	0,-1,0
+2617031825.SEIYU_inside_lights_Data	KaminogiWorks.SupermarketLight	-8,4,24	0,-1,0
+2617031825.SEIYU_inside_lights_Data	KaminogiWorks.SupermarketLight	0,4,-16	0,-1,0
+2617031825.SEIYU_inside_lights_Data	KaminogiWorks.SupermarketLight	0,4,-8	0,-1,0
+2617031825.SEIYU_inside_lights_Data	KaminogiWorks.SupermarketLight	0,4,0	0,-1,0
+2617031825.SEIYU_inside_lights_Data	KaminogiWorks.SupermarketLight	0,4,8	0,-1,0
+2617031825.SEIYU_inside_lights_Data	KaminogiWorks.SupermarketLight	0,4,16	0,-1,0
+2617031825.SEIYU_inside_lights_Data	KaminogiWorks.SupermarketLight	0,4,24	0,-1,0
+2617031825.SEIYU_inside_lights_Data	KaminogiWorks.SupermarketLight	8,4,-16	0,-1,0
+2617031825.SEIYU_inside_lights_Data	KaminogiWorks.SupermarketLight	8,4,-8	0,-1,0
+2617031825.SEIYU_inside_lights_Data	KaminogiWorks.SupermarketLight	8,4,0	0,-1,0
+2617031825.SEIYU_inside_lights_Data	KaminogiWorks.SupermarketLight	8,4,8	0,-1,0
+2617031825.SEIYU_inside_lights_Data	KaminogiWorks.SupermarketLight	8,4,16	0,-1,0
+2617031825.SEIYU_inside_lights_Data	KaminogiWorks.SupermarketLight	8,4,24	0,-1,0
+2617031825.SEIYU_inside_lights_Data	KaminogiWorks.SupermarketLight	15,4,-16	0,-1,0
+2617031825.SEIYU_inside_lights_Data	KaminogiWorks.SupermarketLight	15,4,-8	0,-1,0
+2617031825.SEIYU_inside_lights_Data	KaminogiWorks.SupermarketLight	15,4,0	0,-1,0
+2617031825.SEIYU_inside_lights_Data	KaminogiWorks.SupermarketLight	15,4,8	0,-1,0
+2617031825.SEIYU_inside_lights_Data	KaminogiWorks.SupermarketLight	15,4,16	0,-1,0
+2617031825.SEIYU_inside_lights_Data	KaminogiWorks.SupermarketLight	15,4,24	0,-1,0
+2617031825.SEIYU_inside_lights_Data	KaminogiWorks.SupermarketLight	15,4,-28	0,-1,0
+2617031825.SEIYU_inside_lights_Data	KaminogiWorks.SupermarketLight	8,4,-28	0,-1,0
+2617031825.SEIYU_inside_lights_Data	KaminogiWorks.SupermarketLight	0,4,-26	0,-1,0
+2617031825.SEIYU_inside_lights_Data	KaminogiWorks.SupermarketLight	-8,4,-26	0,-1,0
+2617031825.SEIYU_inside_lights_Data	KaminogiWorks.SupermarketLight	-15,4,-26	0,-1,0
+2617031825.SEIYU_inside_lights_Data	KaminogiWorks.SupermarketLight	15,4,-22	0,-1,0
+2617031825.SEIYU_inside_lights_Data	KaminogiWorks.SupermarketLight	8,4,-22	0,-1,0
+2617031825.SEIYU_inside_lights_Data	KaminogiWorks.SupermarketLight	18,4,-26	0,-1,0
+2617031825.SEIYU_inside_lights_Data	KaminogiWorks.SupermarketLight	15,4,-32	0,-1,0
+2617031825.SEIYU_inside_lights_Data	KaminogiWorks.SupermarketLight	8,4,-32	0,-1,0
+2617479179.JCL500NK tower crane red v1_Data	Street Light Large Road	0,34,-1.9	0,-45,0
+2617479179.JCL500NK tower crane red v1_Data	Street Light Large Road	0,34,2.5	0,-45,0
+2647444800.空模型灯光_Data	Flood Light Short White	0,0,0	0,-90,0
+2726811046.TW_fluorescent lamp_B2_Data	Charioteer.fluorescent lamp_B	0,1.13,0	0,-1,0
+2726811046.TW_fluorescent lamp_B2_Data	Charioteer.fluorescent lamp_B	0.5,1.13,0	0,-1,0
+2726811046.TW_fluorescent lamp_B2_Data	Charioteer.fluorescent lamp_B	0.25,1.13,0	0,-1,0
+2726811046.TW_fluorescent lamp_B2_Data	Charioteer.fluorescent lamp_B	-0.25,1.13,0	0,-1,0
+2726811046.TW_fluorescent lamp_B2_Data	Charioteer.fluorescent lamp_B	-0.5,1.13,0	0,-1,0
+2726811046.TW_fluorescent lamp_A2_Data	Charioteer.fluorescent lamp_A	0,1.13,0	0,-1,0
+2726811046.TW_fluorescent lamp_A2_Data	Charioteer.fluorescent lamp_A	0.5,1.13,0	0,-1,0
+2726811046.TW_fluorescent lamp_A2_Data	Charioteer.fluorescent lamp_A	0.25,1.13,0	0,-1,0
+2726811046.TW_fluorescent lamp_A2_Data	Charioteer.fluorescent lamp_A	-0.25,1.13,0	0,-1,0
+2726811046.TW_fluorescent lamp_A2_Data	Charioteer.fluorescent lamp_A	-0.5,1.13,0	0,-1,0
+2726811046.TW_ceiling lamp_A2_Data	Charioteer.Ceiling lamp_A	0,1.08,0	0,-1,0
+2726811046.TW_downlight_A2_Data	Charioteer.downlight_A	0,1.08,0	0,-1,0
+2776289405.Telecommunication mast_Data	Warning Light Red	0,40.6,0.15	0,0,0
+2780290130.Lunar-Park Big sign_Data	Flood Light Short White	0.75,15.7,-1.2	0,-90,45
+2780290130.Lunar-Park Big sign_Data	Flood Light Short White	-0.75,15.7,-1.2	0,-90,45
+2780290130.Lunar-Park Big sign_Data	Flood Light Short White	0.75,15.7,1.2	0,-90,-45
+2780290130.Lunar-Park Big sign_Data	Flood Light Short White	-0.75,15.7,1.2	0,-90,-45
+2780290130.Lunar-Park Big sign_Data	Flood Light Short White	0,0.3,0.4	0,90,-15
+2780290130.Lunar-Park Big sign_Data	Flood Light Short White	0,0.3,-0.4	0,90,15
+2787821002.Kr Signboard Lights2_Orange_Data	kr signboard lights orange	-0.52,0.38,0	4.5,3,0
+2787821002.Kr Signboard Lights2_White_Data	kr signboard lights white	-0.52,0.38,0	4.5,3,0
+2787821002.Kr Signboard Lights1_Orange_Data	kr signboard lights orange	0.5,0.21,0	-4,-3,0
+2787821002.Kr Signboard Lights1_White_Data	kr signboard lights white	0.5,0.21,0	-4,-3,0
+2789744434.8400X900_우마이_Data	boformer.My 8400X900_우마이	0.45,0.85,2	-4,-5,0
+2789744434.8400X900_우마이_Data	boformer.My 8400X900_우마이	0.3,0.85,0.95	-2,-5,0
+2789744434.8400X900_우마이_Data	boformer.My 8400X900_우마이	0.3,0.85,-0.15	-2,-5,0
+2789744434.8400X900_우마이_Data	boformer.My 8400X900_우마이	0.3,0.85,-1.25	-2,-5,0
+2789744434.8400X900_우마이_Data	boformer.My 8400X900_우마이	0.3,0.85,-2.35	-2,-5,0
+2789744434.8400X900_우마이_Data	boformer.My 8400X900_우마이	0.3,0.85,3.15	-2,-5,0
+2789744434.8400X900_우마이_Data	boformer.My 8400X900_우마이	0.3,0.85,-3.45	-2,-5,0
+2789744434.8400X900_우마이_Data	boformer.My 8400X900_우마이	0.2,0.05,-3.15	-2,-5,0
+2789744434.8400X900_우마이_Data	boformer.My 8400X900_우마이	0.2,0.05,-2.05	-2,-5,0
+2789744434.8400X900_우마이_Data	boformer.My 8400X900_우마이	0.2,0.05,-0.95	-2,-5,0
+2789744434.8400X900_우마이_Data	boformer.My 8400X900_우마이	0.2,0.05,0.15	-2,-5,0
+2789744434.8400X900_우마이_Data	boformer.My 8400X900_우마이	0.2,0.05,1.25	-2,-5,0
+2789744434.8400X900_우마이_Data	boformer.My 8400X900_우마이	0.2,0.05,2.35	-2,-5,0
+2789744434.8400X900_우마이_Data	boformer.My 8400X900_우마이	0.2,0.05,3.45	-2,-5,0
+2789744434.8500x1500_육쌈냉면_Data	kr signboard light yellow	3,1.4,0.5	0,-3,-3
+2789744434.8500x1500_육쌈냉면_Data	kr signboard light yellow	1.5,1.4,0.5	0,-3,-3
+2789744434.8500x1500_육쌈냉면_Data	kr signboard light yellow	0,1.4,0.5	0,-3,-3
+2789744434.8500x1500_육쌈냉면_Data	kr signboard light yellow	-1.5,1.4,0.5	0,-3,-3
+2789744434.8500x1500_육쌈냉면_Data	kr signboard light yellow	-3,1.4,0.5	0,-3,-3
+2790089168.KZ Capitolio Lamp A_Data	Runway Landing Light	0,3.3,0	0,0,0
+2790089168.Directional Light Bollard - UP_Data	Flood Light Short Orange	0.025,0.4,0	0,90,0
+2790089168.PM- Tiny Spotlight-Side CEL UP_Data	monster.My custom effect	0,0.03,0	0,90,0
+2799635578.common mh or son floodlight 2_Data	Flood Light Orange	0,0.2,0.3	0,-0.985,1
+2799635578.common 70w sodium floodlight_Data	Street Light Medium Road	0,0.2,0.35	0,-0.985,1
+2799635578.common 250w halogen floodlight_Data	Street Light Small Road	0,0.15,0.2	0,-0.985,2
+2799635578.victorian style wall light_Data	Runway Landing Light	0,1,0.8	0,-1,0
+2799635578.square bulkead light_Data	Runway Landing Light	0,0.25,0.1	0,-1,0
+2799635578.common pir bulkhead liight_Data	Runway Landing Light	0,0.6,0.3	0,-1,0
+2807599074.KR Light_Orange_Data	kr light_orange	-0.35,0.09,-0.32	0,-5,0
+2807599074.KR Light_White_Data	kr light_white	-0.35,0.09,-0.32	0,-5,0
+2807599074.KR Light_Yellow_Data	kr light_yellow	-0.35,0.09,-0.32	0,-5,0
+2848283372.kz_ut_light2_Data	Street Light Medium Road	0,6,0	0.174,-0.985,0
+2848283372.kz_ut_light1_Data	Street Light Medium Road	0,8,0	0.174,-0.985,0
+2848283372.kz_ut_light3_Data	Street Light Medium Road	0,4.4,0	0.174,-0.985,0
+2848283372.kz_ut_cone_light_Data	Flood Light Short White	0,0.2,0	0,-200,0
+2855085780.Yodobashi Mizuki Rooftop Light_Data	Flood Light Short White	-51,40,-20	0,1,0
+2855085780.Yodobashi Mizuki Rooftop Light_Data	Flood Light Short White	-51,40,-15	0,1,0
+2855085780.Yodobashi Mizuki Rooftop Light_Data	Flood Light Short White	-51,40,-10	0,1,0
+2855085780.Yodobashi Mizuki Rooftop Light_Data	Flood Light Short White	-51,40,-5	0,1,0
+2855085780.Yodobashi Mizuki Rooftop Light_Data	Flood Light Short White	-51,40,0	0,1,0
+2855085780.Yodobashi Mizuki Rooftop Light_Data	Flood Light Short White	-51,40,5	0,1,0
+2855085780.Yodobashi Mizuki Rooftop Light_Data	Flood Light Short White	-51,40,10	0,1,0
+2855085780.Yodobashi Mizuki Rooftop Light_Data	Flood Light Short White	-51,40,15	0,1,0
+2855085780.Yodobashi Mizuki Rooftop Light_Data	Flood Light Short White	-50.5,40,20	0,1,0
+2855085780.Yodobashi Mizuki Rooftop Light_Data	Flood Light Short White	-48.5,40,25	0,1,0
+2855085780.Yodobashi Mizuki Rooftop Light_Data	Flood Light Short White	-45,40,28.5	0,1,0
+2855085780.Yodobashi Mizuki Rooftop Light_Data	Flood Light Short White	-40,40,30	0,1,0
+2855085780.Yodobashi Mizuki Rooftop Light_Data	Flood Light Short White	-35,40,30	0,1,0
+2855085780.Yodobashi Mizuki Rooftop Light_Data	Flood Light Short White	-30,40,30	0,1,0
+2855085780.Yodobashi Mizuki Rooftop Light_Data	Flood Light Short White	-25,40,30	0,1,0
+2855085780.Yodobashi Mizuki Rooftop Light_Data	Flood Light Short White	-20,40,30	0,1,0
+2855085780.Yodobashi Mizuki Rooftop Light_Data	Flood Light Short White	-15,40,30	0,1,0
+2855085780.Yodobashi Mizuki Rooftop Light_Data	Flood Light Short White	-10,40,30	0,1,0
+2855085780.Yodobashi Mizuki Rooftop Light_Data	Flood Light Short White	-5,40,30	0,1,0
+2855085780.Yodobashi Mizuki Rooftop Light_Data	Flood Light Short White	0,40,30	0,1,0
+2855085780.Yodobashi Mizuki Rooftop Light_Data	Flood Light Short White	5,40,30	0,1,0
+2855085780.Yodobashi Mizuki Rooftop Light_Data	Flood Light Short White	10,40,30	0,1,0
+2855085780.Yodobashi Mizuki Rooftop Light_Data	Flood Light Short White	15,40,30	0,1,0
+2855085780.Yodobashi Mizuki Rooftop Light_Data	Flood Light Short White	20,40,30	0,1,0
+2855085780.Yodobashi Mizuki Rooftop Light_Data	Flood Light Short White	25,40,30	0,1,0
+2855085780.Yodobashi Mizuki Rooftop Light_Data	Flood Light Short White	30,40,28.7	0,1,0
+2855085780.Yodobashi Mizuki Rooftop Light_Data	Flood Light Short White	34.3,40,26.5	0,1,0
+2855085780.Yodobashi Mizuki Rooftop Light_Data	Flood Light Short White	37.5,40,23.3	0,1,0
+2855085780.Yodobashi Mizuki Rooftop Light_Data	Flood Light Short White	40,40,19	0,1,0
+2855085780.Yodobashi Mizuki Rooftop Light_Data	Flood Light Short White	41.3,40,14	0,1,0
+2855085780.Yodobashi Mizuki Rooftop Light_Data	Flood Light Short White	41.3,40,9	0,1,0
+2855085780.Yodobashi Mizuki Rooftop Light_Data	Flood Light Short White	41.3,40,4	0,1,0
+2855085780.Yodobashi Mizuki Rooftop Light_Data	Flood Light Short White	41.3,40,-1	0,1,0
+2855085780.Yodobashi Mizuki Rooftop Light_Data	Flood Light Short White	41.3,40,-6	0,1,0
+2855085780.Yodobashi Mizuki Rooftop Light_Data	Flood Light Short White	41.3,40,-11	0,1,0
+2855085780.Yodobashi Mizuki Rooftop Light_Data	Flood Light Short White	41.3,40,-16	0,1,0
+2855085780.Yodobashi Mizuki Rooftop Light_Data	Flood Light Short White	41.3,40,-21	0,1,0
+2855085780.Yodobashi Mizuki Rooftop Light_Data	Flood Light Short White	41.3,40,-26	0,1,0
+2855085780.Yodobashi Mizuki Rooftop Light_Data	Flood Light Short White	41.3,40,-31	0,1,0
+2855085780.Yodobashi Mizuki Rooftop Light_Data	Flood Light Short White	39.3,40,-35.5	0,1,0
+2855085780.Yodobashi Mizuki Rooftop Light_Data	Flood Light Short White	35,40,-37.5	0,1,0
+2855085780.Yodobashi Mizuki Rooftop Light_Data	Flood Light Short White	30,40,-37.7	0,1,0
+2855085780.Yodobashi Mizuki Rooftop Light_Data	Flood Light Short White	25,40,-37.7	0,1,0
+2855085780.Yodobashi Mizuki Rooftop Light_Data	Flood Light Short White	20,40,-37.7	0,1,0
+2855085780.Yodobashi Mizuki Rooftop Light_Data	Flood Light Short White	15,40,-37.7	0,1,0
+2855085780.Yodobashi Mizuki Rooftop Light_Data	Flood Light Short White	10,40,-37.7	0,1,0
+2892777591.KR Complex Building4_sign2_Data	kr light_white2	-8.2,20.7,6.45	1,5,-2
+2892777591.KR Complex Building4_sign2_Data	kr light_white2	-8.35,20.7,5.15	1,5,2
+2892777591.KR Complex Building4_sign2_Data	kr light_white2	-7.15,20.7,5.8	-4,5,0.5
+2892777591.KR Complex Building4_sign1_Data	kr light_white2	-8.6,11.3,8.8	0,-7,-7
+2892777591.KR Complex Building4_sign1_Data	kr light_white2	-7,11.3,8.8	0,-7,-7
+2892777591.KR Complex Building4_sign1_Data	kr light_white2	-5.25,11.3,8.8	0,-7,-7
+2892777591.KR Complex Building4_sign1_Data	kr light_white2	-3.2,11.3,8.8	0,-7,-7
+2892777591.KR Complex Building4_sign1_Data	kr light_white2	-1.05,11.3,8.8	0,-7,-7
+2892777591.KR Complex Building4_sign1_Data	kr light_white2	1,11.3,8.8	0,-7,-7
+2892777591.KR Complex Building4_sign1_Data	kr light_white2	3.2,11.3,8.8	0,-7,-7
+2895420648.km-streetlight-06_Data	km-streetlight-01	0,3.225,0	1,0,0
+2895420648.km-streetlight-03_Data	km-streetlight-02	0,3.1,0	0,-2,0
+2895420648.km-streetlight-02_Data	km-streetlight-03	0,3.1,0	0,-2,0
+2895420648.km-streetlight-01_Data	km-streetlight-01	0,3.1,0	0,-2,0
+2895420648.km-streetlight-04_Data	km-streetlight-04	0,3.08,-0.01	0,0,0
+2895420648.km-streetlight-05_Data	km-streetlight-02	0,3.35,-0.05	0,-2,2
+2907640388.Farm Lantern (white light)_Data	Runway Landing Light	0,0.42,-0.4	0,0,0
+2907640388.Farm Lantern (yellow light)_Data	Flood Light Short Orange	0,0.5,-0.4	0.5,-3.5,1
+2908254098.KR Signboard Lights_g1000_yellow_Data	kr light_yellow2	0,0.1,0.55	0,-0.5,-0.5
+2908254098.KR Signboard Lights_g1000_white_Data	kr light_white2	0,0.1,0.55	0,-0.5,-0.5
+2908254098.KR Signboard Lights_g1000_orange_Data	kr light_orange2	0,0.1,0.55	0,-0.5,-0.5
+2908254098.KR Signboard Lights_g1000_blue_Data	kr light_blue	0,0.1,0.55	0,-0.5,-0.5
+2908254098.KR Signboard Lights_g600_yellow_Data	kr light_yellow2	0,0.1,0.36	0,-0.5,-0.45
+2908254098.KR Signboard Lights_g600_white_Data	kr light_white2	0,0.1,0.36	0,-0.5,-0.45
+2908254098.KR Signboard Lights_g600_orange_Data	kr light_orange2	0,0.1,0.36	0,-0.5,-0.45
+2908254098.KR Signboard Lights_g600_blue_Data	kr light_blue	0,0.1,0.36	0,-0.5,-0.45
+2908254098.KR Signboard Lights_g1500_yellow_Data	kr light_yellow2	0,0.1,0.8	0,-0.5,-0.45
+2908254098.KR Signboard Lights_g1500_orange_Data	kr light_orange2	0,0.1,0.8	0,-0.5,-0.45
+2908254098.KR Signboard Lights_g1500_white_Data	kr light_white2	0,0.1,0.8	0,-0.5,-0.45
+2908254098.KR Signboard Lights_g1500_blue_Data	kr light_blue	0,0.1,0.8	0,-0.5,-0.45
+2908254098.KR Lights_3_yellow_Data	kr light_yellow3	0,0.2,0	0,0,0
+2908254098.KR Lights_3_white_Data	kr light_white3	0,0.2,0	0,0,0
+2908254098.KR Light_1_yellow_Data	kr light_yellow2	0,0.02,0	0,-90,0
+2908254098.KR Light_1_orange_Data	kr light_orange2	0,0.02,0	0,-90,0
+2908254098.KR Light_1_white_Data	kr light_white2	0,0.02,0	0,-90,0
+2908254098.KR Light_2_Data	kr light_wall	0.025,0.37,0	0,90,0
+2908254098.KR Light_2_Data	kr light_wall	0.025,0.05,0	0,-90,0
+2923470135.Art Deco light_Data	Flood Light Short Orange	0,0.7,0.1	0,1,0
+2923470135.Art Deco light_Data	Flood Light Short Orange	0,0.2,0.1	0,-1,0
+2938145697.wy-JP-Isomaru Suisan-lamp_Data	Flood Light Short Orange	0,0.3,0	0,-5,0
+2945503773.wy-JP-Nakano-lamp-A_Data	Runway Landing Light	0.1,0.4,0	0,-5,0
+2945503773.wy-JP-Nakano-lamp-B_Data	Runway Landing Light	0,3,0	0,-5,0
+2945909475.Wall Light_Data	Flood Light Short White	0,0,0.25	0,-180,0
+2949327467.shibuya 駅前ビル看板　渋谷 東京_Data	Flood Light Short White	9.95,19.3,8.7	0,-1,0
+2949327467.shibuya 駅前ビル看板　渋谷 東京_Data	Flood Light Short White	7.4,19.3,7.95	0,-1,0
+2949327467.shibuya 駅前ビル看板　渋谷 東京_Data	Flood Light Short White	4.75,19.3,7.15	0,-1,0
+2949327467.shibuya 駅前ビル看板　渋谷 東京_Data	Flood Light Short White	2.15,19.3,6.4	0,-1,0
+2949327467.shibuya 駅前ビル看板　渋谷 東京_Data	Flood Light Short White	-0.5,19.3,5.6	0,-1,0
+2949327467.shibuya 駅前ビル看板　渋谷 東京_Data	Flood Light Short White	-3.15,19.3,4.85	0,-1,0
+2949327467.shibuya 駅前ビル看板　渋谷 東京_Data	Flood Light Short White	-5.65,19.3,4.05	0,-1,0
+2949327467.shibuya 駅前ビル看板　渋谷 東京_Data	Flood Light Short White	-7.45,19.3,2.6	0,-1,0
+2949327467.shibuya 駅前ビル看板　渋谷 東京_Data	Flood Light Short White	-8.55,19.3,0.55	0,-1,0
+2949327467.shibuya 駅前ビル看板　渋谷 東京_Data	Flood Light Short White	-9.65,19.3,-1.55	0,-1,0
+2949327467.shibuya 駅前ビル看板　渋谷 東京_Data	Flood Light Short White	-10.7,19.3,-3.4	0,-1,0
+2949327467.shibuya 駅前ビル看板　渋谷 東京_Data	Flood Light Short White	-9.05,19.3,-7.6	0,-1,0
+2949327467.shibuya 駅前ビル看板　渋谷 東京_Data	Flood Light Short White	-7.25,19.3,-8.15	0,-1,0
+2949327467.shibuya 駅前ビル看板　渋谷 東京_Data	Flood Light Short White	-5.45,19.3,-8.7	0,-1,0
+2949327467.shibuya 駅前ビル看板　渋谷 東京_Data	Flood Light Short White	-5.45,0.8,-8.7	0,1,0
+2949327467.shibuya 駅前ビル看板　渋谷 東京_Data	Flood Light Short White	-7.25,0.8,-8.15	0,1,0
+2949327467.shibuya 駅前ビル看板　渋谷 東京_Data	Flood Light Short White	-9.05,0.8,-7.6	0,1,0
+2949327467.shibuya 駅前ビル看板　渋谷 東京_Data	Flood Light Short White	-10.7,0.8,-3.4	0,1,0
+2949327467.shibuya 駅前ビル看板　渋谷 東京_Data	Flood Light Short White	-9.65,0.8,-1.55	0,1,0
+2949327467.shibuya 駅前ビル看板　渋谷 東京_Data	Flood Light Short White	-8.55,0.8,0.55	0,1,0
+2949327467.shibuya 駅前ビル看板　渋谷 東京_Data	Flood Light Short White	-7.45,0.8,2.6	0,1,0
+2949327467.shibuya 駅前ビル看板　渋谷 東京_Data	Flood Light Short White	-5.65,0.8,4.05	0,1,0
+2949327467.shibuya 駅前ビル看板　渋谷 東京_Data	Flood Light Short White	-3.15,0.8,4.85	0,1,0
+2949327467.shibuya 駅前ビル看板　渋谷 東京_Data	Flood Light Short White	-0.5,0.8,5.6	0,1,0
+2949327467.shibuya 駅前ビル看板　渋谷 東京_Data	Flood Light Short White	2.15,0.8,6.4	0,1,0
+2949327467.shibuya 駅前ビル看板　渋谷 東京_Data	Flood Light Short White	4.75,0.8,7.15	0,1,0
+2949327467.shibuya 駅前ビル看板　渋谷 東京_Data	Flood Light Short White	7.4,0.8,7.95	0,1,0
+2949327467.shibuya 駅前ビル看板　渋谷 東京_Data	Flood Light Short White	9.95,0.8,8.7	0,1,0
+2960830849.Kodak Tower Uplight_Data	Flood Light Short Orange	0,0.95,1.1	0,1,-0.25
+2988130922.Plaza Lamp_Data	Street Light Medium Road	0,2.8,0	0,-900,0
+2992160399.WSC Lamp 3_Data	Street Lamp	0,1.7,0	0,-90,0
+2992160399.WSC Lamp 1_Data	Street Lamp	0,1.87,0	0,-90,0
+2992160399.WSC Lamp 2_Data	Street Lamp	0,1.87,0	0,-90,0
+3012707338.Urban Basketball Court #2 Light_Data	Bus Stop Light	-0.1,6.01,0	-0.5,-0.5,0
+3012707338.Urban Basketball Court #2 Light_Data	Bus Stop Light	-0.07,6.01,0.76	-0.5,-0.5,0.3
+3012707338.Urban Basketball Court #2 Light_Data	Bus Stop Light	-0.07,6.01,-0.76	-0.5,-0.5,-0.3
+3098524690.TR_Light(touya)_Data	TR-street-lamp	0,2.2,0.71	0,-1,-0.6
+3098524690.TR_Light(touya2)_Data	TR-street-lamp	0,0.28,0.65	0,1,-0.6
+3190525443.Generales Lamp 3_Data	Flood Light Short Orange	0,4,0.6	0,-1,0
+3190525443.Generales Lamp 1_Data	Flood Light Short Orange	0,3.7,0.5	0,-1,0
+3190525443.Generales Lamp 2_Data	Flood Light Short Orange	0,3.9,0	0,-1,0
+3190525443.Generales Lamp 4_Data	Flood Light Short Orange	0,4,0	0,-1,0
+3190525443.Generales Lamp 5_Data	Flood Light Short Orange	0,0.1,1.04	0,1,0
+3194146613.Mafisa, Brazil [Lamp]_Data	Flood Light Short Orange	0,0.2,1.1	0,-1,0
+3223733901.Pendant Lamp_Data	FL-PorchLamp	0,2.4,0	0,-90,0
+3223733901.Wall Lamp_Data	FL-PorchLamp	0,2.05,0.13	0,-90,0
+3303305213.TR_light002(white)_Data	Flood Light Short White	0,0.2,0	0,1,0.5
+3303305213.TR_light001(yellow)_Data	TR-street-lamp	0,1.7,0	0,-1,0
+3303305213.TR_light002(orange)_Data	Flood Light Short Orange	0,0.2,0	0,1,0.5
+3303305213.TR_light002(red)_Data	Flood Light Short Red	0,0.2,0	0,1,0.5
+3303305213.TR_light002(yellow)_Data	TR-street-lamp	0,0.2,0	0,1,0.5
+3523306519.F_Light-CE1P40_Data	F_Light-A1W	0.5,0.08,0.05	0,-1,0
+3523306519.F_Light-CE1P40_Data	F_Light-A1W	0.3,0.08,0.05	0,-1,0
+3523306519.F_Light-CE1P40_Data	F_Light-A1W	0.1,0.08,0.05	0,-1,0
+3523306519.F_Light-CE1P40_Data	F_Light-A1W	-0.5,0.08,0.05	0,-1,0
+3523306519.F_Light-CE1P40_Data	F_Light-A1W	-0.3,0.08,0.05	0,-1,0
+3523306519.F_Light-CE1P40_Data	F_Light-A1W	-0.1,0.08,0.05	0,-1,0
+3523306519.F_Light-CE1P40_Data	F_Light-A1W	0.5,0.08,-0.05	0,-1,0
+3523306519.F_Light-CE1P40_Data	F_Light-A1W	0.3,0.08,-0.05	0,-1,0
+3523306519.F_Light-CE1P40_Data	F_Light-A1W	0.1,0.08,-0.05	0,-1,0
+3523306519.F_Light-CE1P40_Data	F_Light-A1W	-0.5,0.08,-0.05	0,-1,0
+3523306519.F_Light-CE1P40_Data	F_Light-A1W	-0.3,0.08,-0.05	0,-1,0
+3523306519.F_Light-CE1P40_Data	F_Light-A1W	-0.1,0.08,-0.05	0,-1,0
+3523306519.F_Light-CA2P40_Data	F_Light-A1W	0.5,0.08,0.05	0,-1,0
+3523306519.F_Light-CA2P40_Data	F_Light-A1W	0.3,0.08,0.05	0,-1,0
+3523306519.F_Light-CA2P40_Data	F_Light-A1W	0.1,0.08,0.05	0,-1,0
+3523306519.F_Light-CA2P40_Data	F_Light-A1W	-0.5,0.08,0.05	0,-1,0
+3523306519.F_Light-CA2P40_Data	F_Light-A1W	-0.3,0.08,0.05	0,-1,0
+3523306519.F_Light-CA2P40_Data	F_Light-A1W	-0.1,0.08,0.05	0,-1,0
+3523306519.F_Light-CA2P40_Data	F_Light-A1W	0.5,0.08,-0.05	0,-1,0
+3523306519.F_Light-CA2P40_Data	F_Light-A1W	0.3,0.08,-0.05	0,-1,0
+3523306519.F_Light-CA2P40_Data	F_Light-A1W	0.1,0.08,-0.05	0,-1,0
+3523306519.F_Light-CA2P40_Data	F_Light-A1W	-0.5,0.08,-0.05	0,-1,0
+3523306519.F_Light-CA2P40_Data	F_Light-A1W	-0.3,0.08,-0.05	0,-1,0
+3523306519.F_Light-CA2P40_Data	F_Light-A1W	-0.1,0.08,-0.05	0,-1,0
+3523306519.F_Light-CD1P40_Data	F_Light-A1W	0.5,0.08,0	0,-1,0
+3523306519.F_Light-CD1P40_Data	F_Light-A1W	0.3,0.08,0	0,-1,0
+3523306519.F_Light-CD1P40_Data	F_Light-A1W	0.1,0.08,0	0,-1,0
+3523306519.F_Light-CD1P40_Data	F_Light-A1W	-0.5,0.08,0	0,-1,0
+3523306519.F_Light-CD1P40_Data	F_Light-A1W	-0.3,0.08,0	0,-1,0
+3523306519.F_Light-CD1P40_Data	F_Light-A1W	-0.1,0.08,0	0,-1,0
+3523306519.F_Light-CA1P40_Data	F_Light-A1W	0.5,0.08,0	0,-1,0
+3523306519.F_Light-CA1P40_Data	F_Light-A1W	0.3,0.08,0	0,-1,0
+3523306519.F_Light-CA1P40_Data	F_Light-A1W	0.1,0.08,0	0,-1,0
+3523306519.F_Light-CA1P40_Data	F_Light-A1W	-0.5,0.08,0	0,-1,0
+3523306519.F_Light-CA1P40_Data	F_Light-A1W	-0.3,0.08,0	0,-1,0
+3523306519.F_Light-CA1P40_Data	F_Light-A1W	-0.1,0.08,0	0,-1,0
+3523306519.F_Light-CB1P40_Data	F_Light-A1W	0.5,0.08,0	0,-1,0
+3523306519.F_Light-CB1P40_Data	F_Light-A1W	0.3,0.08,0	0,-1,0
+3523306519.F_Light-CB1P40_Data	F_Light-A1W	0.1,0.08,0	0,-1,0
+3523306519.F_Light-CB1P40_Data	F_Light-A1W	-0.5,0.08,0	0,-1,0
+3523306519.F_Light-CB1P40_Data	F_Light-A1W	-0.3,0.08,0	0,-1,0
+3523306519.F_Light-CB1P40_Data	F_Light-A1W	-0.1,0.08,0	0,-1,0
+3523306519.F_Light-CF1P40_Data	F_Light-A1W	0.5,0.05,0	0,0,0
+3523306519.F_Light-CF1P40_Data	F_Light-A1W	0.3,0.05,0	0,0,0
+3523306519.F_Light-CF1P40_Data	F_Light-A1W	0.1,0.05,0	0,0,0
+3523306519.F_Light-CF1P40_Data	F_Light-A1W	-0.5,0.05,0	0,0,0
+3523306519.F_Light-CF1P40_Data	F_Light-A1W	-0.3,0.05,0	0,0,0
+3523306519.F_Light-CF1P40_Data	F_Light-A1W	-0.1,0.05,0	0,0,0
+3633297797.Nihonbashi Mitsukoshi light_Data	Flood Light Short Orange	-0.25,2,0.7	90,0,0
+3633297797.Nihonbashi Mitsukoshi light_Data	Flood Light Short Orange	0.25,2,0.7	-90,0,0
+3633297797.Nihonbashi Mitsukoshi light_Data	Flood Light Short Orange	0,2,0.5	0,0,0
+3648077670.Yodobashi Light_Data	Flood Light Short White	0,0,0.2	0,-90,0
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	-59.12,8.01,26.23	5,90,0
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	-59.12,8.01,22.73	5,90,0
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	-59.12,8.01,15.73	5,90,0
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	-59.12,8.01,13.98	5,90,0
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	-59.12,8.01,12.23	5,90,0
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	-59.12,8.01,10.48	5,90,0
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	-59.12,8.01,8.73	5,90,0
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	-59.12,8.01,6.98	5,90,0
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	-59.12,8.01,5.23	5,90,0
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	-59.12,8.01,3.48	5,90,0
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	-59.12,8.01,1.73	5,90,0
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	-59.12,8.01,-0.02	5,90,0
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	-59.12,8.01,-1.77	5,90,0
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	-59.12,8.01,-3.52	5,90,0
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	-59.12,8.01,-5.27	5,90,0
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	-59.12,8.01,-7.02	5,90,0
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	-59.12,8.01,-8.77	5,90,0
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	-59.12,8.01,-10.52	5,90,0
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	-59.12,8.01,-12.27	5,90,0
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	-59.12,8.01,-14.02	5,90,0
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	-59.12,8.01,-15.77	5,90,0
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	-59.12,8.01,-17.52	5,90,0
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	-59.12,8.01,-19.27	5,90,0
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	-59.12,8.01,-21.02	5,90,0
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	-59.12,8.01,-22.77	5,90,0
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	-59.12,8.01,-24.52	5,90,0
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	-59.12,8.01,-26.27	5,90,0
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	-59.12,8.01,-28.02	5,90,0
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	-59.08,8.01,-29.79	5,90,0
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	-58.83,8.01,-31.58	5,90,1
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	-57.57,8.01,-34.95	5,90,2.8
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	-55.41,8.01,-37.83	3,90,5
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	-45.56,8.01,-41.5	0,90,0
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	-43.77,8.01,-41.24	0,90,0
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	-42.04,8.01,-40.73	0,90,0
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	-40.4,8.01,-39.98	0,90,0
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	-51.1,8.01,34.25	0,90,-5
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	-49.35,8.01,34.25	0,90,-5
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	-42.35,8.01,34.25	0,90,-5
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	-40.6,8.01,34.25	0,90,-5
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	-38.85,8.01,34.25	0,90,-5
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	-37.1,8.01,34.25	0,90,-5
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	-35.35,8.01,34.25	0,90,-5
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	-33.6,8.01,34.25	0,90,-5
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	-31.85,8.01,34.25	0,90,-5
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	-30.1,8.01,34.25	0,90,-5
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	-28.35,8.01,34.25	0,90,-5
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	-26.6,8.01,34.25	0,90,-5
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	-24.85,8.01,34.25	0,90,-5
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	-23.1,8.01,34.25	0,90,-5
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	-21.35,8.01,34.25	0,90,-5
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	-19.6,8.01,34.25	0,90,-5
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	-17.85,8.01,34.25	0,90,-5
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	-16.1,8.01,34.25	0,90,-5
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	-14.35,8.01,34.25	0,90,-5
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	-12.6,8.01,34.25	0,90,-5
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	-10.85,8.01,34.25	0,90,-5
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	-9.1,8.01,34.25	0,90,-5
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	-7.35,8.01,34.25	0,90,-5
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	-5.6,8.01,34.25	0,90,-5
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	-3.85,8.01,34.25	0,90,-5
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	-2.1,8.01,34.25	0,90,-5
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	-0.35,8.01,34.25	0,90,-5
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	1.4,8.01,34.25	0,90,-5
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	3.15,8.01,34.25	0,90,-5
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	4.9,8.01,34.25	0,90,-5
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	6.65,8.01,34.25	0,90,-5
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	8.4,8.01,34.25	0,90,-5
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	10.15,8.01,34.25	0,90,-5
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	11.9,8.01,34.25	0,90,-5
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	13.65,8.01,34.25	0,90,-5
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	15.4,8.01,34.25	0,90,-5
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	17.15,8.01,34.25	0,90,-5
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	18.9,8.01,34.25	0,90,-5
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	20.65,8.01,34.25	0,90,-5
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	22.4,8.01,34.25	0,90,-5
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	24.15,8.01,34.25	0,90,-5
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	25.9,8.01,34.25	0,90,-5
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	27.65,8.01,34.25	0,90,-5
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	29.4,8.01,34.25	0,90,-5
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	31.15,8.01,34.25	0,90,-5
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	32.9,8.01,34.25	0,90,-5
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	34.65,8.01,34.25	0,90,-5
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	36.4,8.01,34.25	0,90,-5
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	38.15,8.01,34.25	0,90,-5
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	39.9,8.01,34.25	0,90,-5
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	41.65,8.01,34.25	0,90,-5
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	43.4,8.01,34.25	0,90,-5
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	45.15,8.01,34.25	0,90,-5
+3649684309.Yodobashi Prop_Data	听风说雨.Yodobashi	-52.78,8.01,34.21	0,90,-5
+3652049170.Parking Tower light_Data	Flood Light Short White	0,6.51,0.24	0,-1,0.083
+3770082497.Hulic Minatomirai light assembly_Data	听风说雨.Hulic Minatomirai light assembly	-15.52,48.77,47.46	0,0,0
+3770082497.Hulic Minatomirai light assembly_Data	听风说雨.Hulic Minatomirai light assembly	-13.31,48.77,47.42	0,0,0
+3770082497.Hulic Minatomirai light assembly_Data	听风说雨.Hulic Minatomirai light assembly	-11.11,48.77,47.29	0,0,0
+3770082497.Hulic Minatomirai light assembly_Data	听风说雨.Hulic Minatomirai light assembly	-8.91,48.77,47.07	0,0,0
+3770082497.Hulic Minatomirai light assembly_Data	听风说雨.Hulic Minatomirai light assembly	-6.72,48.77,46.77	0,0,0
+3770082497.Hulic Minatomirai light assembly_Data	听风说雨.Hulic Minatomirai light assembly	-4.55,48.77,46.38	0,0,0
+3770082497.Hulic Minatomirai light assembly_Data	听风说雨.Hulic Minatomirai light assembly	-2.39,48.77,45.91	0,0,0
+3770082497.Hulic Minatomirai light assembly_Data	听风说雨.Hulic Minatomirai light assembly	-0.257,48.77,45.358	0,0,0
+3770082497.Hulic Minatomirai light assembly_Data	听风说雨.Hulic Minatomirai light assembly	1.856,48.77,44.72	0,0,0
+3770082497.Hulic Minatomirai light assembly_Data	听风说雨.Hulic Minatomirai light assembly	3.943,48.77,44	0,0,0
+3770082497.Hulic Minatomirai light assembly_Data	听风说雨.Hulic Minatomirai light assembly	6,48.77,43.198	0,0,0
+3770082497.Hulic Minatomirai light assembly_Data	听风说雨.Hulic Minatomirai light assembly	8.024,48.77,42.317	0,0,0
+3770082497.Hulic Minatomirai light assembly_Data	听风说雨.Hulic Minatomirai light assembly	10.012,48.77,41.358	0,0,0
+3770082497.Hulic Minatomirai light assembly_Data	听风说雨.Hulic Minatomirai light assembly	11.961,48.77,40.322	0,0,0
+3770082497.Hulic Minatomirai light assembly_Data	听风说雨.Hulic Minatomirai light assembly	13.868,48.77,39.21	0,0,0
+3770082497.Hulic Minatomirai light assembly_Data	听风说雨.Hulic Minatomirai light assembly	15.73,48.77,38.024	0,0,0
+3770082497.Hulic Minatomirai light assembly_Data	听风说雨.Hulic Minatomirai light assembly	17.545,48.77,36.767	0,0,0
+3770082497.Hulic Minatomirai light assembly_Data	听风说雨.Hulic Minatomirai light assembly	19.309,48.77,35.44	0,0,0
+3770082497.Hulic Minatomirai light assembly_Data	听风说雨.Hulic Minatomirai light assembly	21.02,48.77,34.045	0,0,0
+3770082497.Hulic Minatomirai light assembly_Data	听风说雨.Hulic Minatomirai light assembly	22.674,48.77,32.584	0,0,0
+3770082497.Hulic Minatomirai light assembly_Data	听风说雨.Hulic Minatomirai light assembly	24.271,48.77,31.059	0,0,0
+3770082497.Hulic Minatomirai light assembly_Data	听风说雨.Hulic Minatomirai light assembly	25.807,48.77,29.473	0,0,0
+3770082497.Hulic Minatomirai light assembly_Data	听风说雨.Hulic Minatomirai light assembly	27.279,48.77,27.828	0,0,0
+3770082497.Hulic Minatomirai light assembly_Data	听风说雨.Hulic Minatomirai light assembly	28.686,48.77,26.128	0,0,0
+3770082497.Hulic Minatomirai light assembly_Data	听风说雨.Hulic Minatomirai light assembly	30.026,48.77,24.373	0,0,0
+3770082497.Hulic Minatomirai light assembly_Data	听风说雨.Hulic Minatomirai light assembly	31.296,48.77,22.567	0,0,0
+3770082497.Hulic Minatomirai light assembly_Data	听风说雨.Hulic Minatomirai light assembly	32.494,48.77,20.713	0,0,0
+3770082497.Hulic Minatomirai light assembly_Data	听风说雨.Hulic Minatomirai light assembly	33.619,48.77,18.814	0,0,0
+3770082497.Hulic Minatomirai light assembly_Data	听风说雨.Hulic Minatomirai light assembly	34.669,48.77,16.872	0,0,0
+3770082497.Hulic Minatomirai light assembly_Data	听风说雨.Hulic Minatomirai light assembly	35.643,48.77,14.891	0,0,0
+3770082497.Hulic Minatomirai light assembly_Data	听风说雨.Hulic Minatomirai light assembly	36.538,48.77,12.873	0,0,0
+3770082497.Hulic Minatomirai light assembly_Data	听风说雨.Hulic Minatomirai light assembly	37.353,48.77,10.821	0,0,0
+3770082497.Hulic Minatomirai light assembly_Data	听风说雨.Hulic Minatomirai light assembly	38.088,48.77,8.74	0,0,0
+3770082497.Hulic Minatomirai light assembly_Data	听风说雨.Hulic Minatomirai light assembly	38.741,48.77,6.631	0,0,0
+3770082497.Hulic Minatomirai light assembly_Data	听风说雨.Hulic Minatomirai light assembly	39.31,48.77,4.498	0,0,0
+3770082497.Hulic Minatomirai light assembly_Data	听风说雨.Hulic Minatomirai light assembly	39.797,48.77,2.345	0,0,0
+3770082497.Hulic Minatomirai light assembly_Data	听风说雨.Hulic Minatomirai light assembly	40.279,48.77,0.006	0,0,0
+3770082497.Hulic Minatomirai light assembly_Data	听风说雨.Hulic Minatomirai light assembly	40.762,48.77,-2.357	0,0,0
+3770082497.Hulic Minatomirai light assembly_Data	听风说雨.Hulic Minatomirai light assembly	41.244,48.77,-4.708	0,0,0
+3770082497.Hulic Minatomirai light assembly_Data	听风说雨.Hulic Minatomirai light assembly	41.727,48.77,-7.059	0,0,0
+3770082497.Hulic Minatomirai light assembly_Data	听风说雨.Hulic Minatomirai light assembly	42.209,48.77,-9.41	0,0,0
+3770082497.Hulic Minatomirai light assembly_Data	听风说雨.Hulic Minatomirai light assembly	42.692,48.77,-11.761	0,0,0
+3770082497.Hulic Minatomirai light assembly_Data	听风说雨.Hulic Minatomirai light assembly	43.175,48.77,-14.112	0,0,0
+3770082497.Hulic Minatomirai light assembly_Data	听风说雨.Hulic Minatomirai light assembly	43.657,48.77,-16.463	0,0,0
+3770082497.Hulic Minatomirai light assembly_Data	听风说雨.Hulic Minatomirai light assembly	44.14,48.77,-18.814	0,0,0
+3770082497.Hulic Minatomirai light assembly_Data	听风说雨.Hulic Minatomirai light assembly	44.622,48.77,-21.165	0,0,0
+3770082497.Hulic Minatomirai light assembly_Data	听风说雨.Hulic Minatomirai light assembly	45.105,48.77,-23.516	0,0,0
+3770082497.Hulic Minatomirai light assembly_Data	听风说雨.Hulic Minatomirai light assembly	45.588,48.77,-25.867	0,0,0
+3770082497.Hulic Minatomirai light assembly_Data	听风说雨.Hulic Minatomirai light assembly	46.07,48.77,-28.218	0,0,0
+3770082497.Hulic Minatomirai light assembly_Data	听风说雨.Hulic Minatomirai light assembly	46.553,48.77,-30.569	0,0,0
+3770082497.Hulic Minatomirai light assembly_Data	听风说雨.Hulic Minatomirai light assembly	47.035,48.77,-32.92	0,0,0
+3770082497.Hulic Minatomirai light assembly_Data	听风说雨.Hulic Minatomirai light assembly	47.518,48.77,-35.271	0,0,0
+3770082497.Hulic Minatomirai light assembly_Data	听风说雨.Hulic Minatomirai light assembly	48.001,48.77,-37.622	0,0,0
+3770082497.Hulic Minatomirai light assembly_Data	听风说雨.Hulic Minatomirai light assembly	48.483,48.77,-39.973	0,0,0
+3770082497.Hulic Minatomirai light assembly_Data	听风说雨.Hulic Minatomirai light assembly	48.966,48.77,-42.324	0,0,0
+3770082497.Hulic Minatomirai light assembly_Data	听风说雨.Hulic Minatomirai light assembly	49.448,48.77,-44.675	0,0,0
+3802626470.Keio_Uplight_Data	YHRX_Keio_Uplight	0,7.6,0	-1,0.8,0
+3802626470.Keio_Uplight_Data	YHRX_Keio_Uplight	0,11.7,0	-1,0.8,0
+3802626470.Keio_Uplight_Data	YHRX_Keio_Uplight	0,15.8,0	-1,0.8,0
+3802626470.Keio_Uplight_Data	YHRX_Keio_Uplight	0,19.9,0	-1,0.8,0
+3802626470.Keio_Uplight_Data	YHRX_Keio_Uplight	0,23.7,0	-1,0.8,0
+3802626470.Keio_Uplight_Data	YHRX_Keio_Uplight	0,26.9,0	-1,0.8,0
+3802626470.Keio_Uplight_Data	YHRX_Keio_Uplight	0,30.25,0	-1,0.8,0
+3802626470.Keio_Uplight_Data	YHRX_Keio_Uplight	0,33.6,0	-1,0.8,0
+3802626470.Keio_Uplight_Data	YHRX_Keio_Uplight	0,36.9,0	-1,0.8,0
+3802626470.Keio_Uplight_Data	YHRX_Keio_Uplight	0,40.2,0	-1,0.8,0
+3802626470.Keio_Uplight_Data	YHRX_Keio_Uplight	0,43.5,0	-1,0.8,0
+3802626470.Keio_Uplight_Data	YHRX_Keio_Uplight	0,46.75,0	-1,0.8,0
+3802626470.Keio_Uplight_Data	YHRX_Keio_Uplight	0,50,0	-1,0.8,0
+3802626470.Keio_Uplight_Data	YHRX_Keio_Uplight	0,53.35,0	-1,0.8,0
+3802626470.Keio_Uplight_Data	YHRX_Keio_Uplight	0,56.6,0	-1,0.8,0
+3802626470.Keio_Uplight_Data	YHRX_Keio_Uplight	0,60,0	-1,0.8,0
+3802626470.Keio_Uplight_Data	YHRX_Keio_Uplight	0,63.3,0	-1,0.8,0
+3802626470.Keio_Uplight_Data	YHRX_Keio_Uplight	0,66.6,0	-1,0.8,0
+3802626470.Keio_Uplight_Data	YHRX_Keio_Uplight	0,69.9,0	-1,0.8,0
+3802626470.Keio_Uplight_Data	YHRX_Keio_Uplight	0,73.15,0	-1,0.8,0
+3802626470.Keio_Uplight_Data	YHRX_Keio_Uplight	0,76.5,0	-1,0.8,0
+3802626470.Keio_Uplight_Data	YHRX_Keio_Uplight	0,79.8,0	-1,0.8,0
+3802626470.Keio_Uplight_Data	YHRX_Keio_Uplight	0,83.1,0	-1,0.8,0
+3802626470.Keio_Uplight_Data	YHRX_Keio_Uplight	0,86.4,0	-1,0.8,0
+3802626470.Keio_Uplight_Data	YHRX_Keio_Uplight	0,89.7,0	-1,0.8,0
+3802626470.Keio_Uplight_Data	YHRX_Keio_Uplight	0,93,0	-1,0.8,0
+3802626470.Keio_Uplight_Data	YHRX_Keio_Uplight	0,96.3,0	-1,0.8,0
+3802626470.Keio_Uplight_Data	YHRX_Keio_Uplight	0,99.6,0	-1,0.8,0
+3802626470.Keio_Uplight_Data	YHRX_Keio_Uplight	0,102.9,0	-1,0.8,0
+3802626470.Keio_Uplight_Data	YHRX_Keio_Uplight	0,106.15,0	-1,0.8,0
+3802626470.Keio_Uplight_Data	YHRX_Keio_Uplight	0,109.45,0	-1,0.8,0
+3802626470.Keio_Uplight_Data	YHRX_Keio_Uplight	0,112.8,0	-1,0.8,0
+3802626470.Keio_Uplight_Data	YHRX_Keio_Uplight	0,116.1,0	-1,0.8,0
+3802626470.Keio_Uplight_Data	YHRX_Keio_Uplight	0,119.4,0	-1,0.8,0
+3802626470.Keio_Uplight_Data	YHRX_Keio_Uplight	0,122.7,0	-1,0.8,0
+3802626470.Keio_Uplight_Data	YHRX_Keio_Uplight	0,125.95,0	-1,0.8,0
+3802626470.Keio_Uplight_Data	YHRX_Keio_Uplight	0,129.2,0	-1,0.8,0
+3802626470.Keio_Uplight_Data	YHRX_Keio_Uplight	0,132.55,0	-1,0.8,0
+3802626470.Keio_Uplight_Data	YHRX_Keio_Uplight	0,135.85,0	-1,0.8,0
+3802626470.Keio_Uplight_Data	YHRX_Keio_Uplight	0,139.15,0	-1,0.8,0
+3802626470.Keio_Uplight_Data	YHRX_Keio_Uplight	0,142.45,0	-1,0.8,0
+3802626470.Keio_Uplight_Data	YHRX_Keio_Uplight	0,145.8,0	-1,0.8,0
+3802626470.Keio_Uplight_Data	YHRX_Keio_Uplight	0,149.1,0	-1,0.8,0
+3802626470.Keio_Uplight_Data	YHRX_Keio_Uplight	0,152.4,0	-1,0.8,0
+3846091427.Kitakana Light_Data	Flood Light Short White	51.466,6.85,6.307	0,-1,0
+3846091427.Kitakana Light_Data	Flood Light Short White	51.546,6.85,-0.493	0,-1,0
+3846091427.Kitakana Light_Data	Flood Light Short White	51.622,6.85,-7.292	0,-1,0
+3846091427.Kitakana Light_Data	Flood Light Short White	51.697,6.85,-14.092	0,-1,0
+3846091427.Kitakana Light_Data	Flood Light Short White	51.773,6.85,-20.891	0,-1,0
+3846091427.Kitakana Light_Data	Flood Light Short White	37.609,3.99,33.307	0,-1,0
+3846091427.Kitakana Light_Data	Flood Light Short White	35.137,3.99,35.904	0,-1,0
+3846091427.Kitakana Light_Data	Flood Light Short White	32.034,3.99,37.701	0,-1,0
+3846091427.Kitakana Light_Data	Flood Light Short White	30.321,3.99,38.243	0,-1,0
+3846091427.Kitakana Light_Data	Flood Light Short White	25.709,3.99,40.556	0,-1,0
+3846091427.Kitakana Light_Data	Flood Light Short White	19.709,3.99,41.505	0,-1,0
+3846091427.Kitakana Light_Data	Flood Light Short White	43.345,4.675,16.45	0,-1,0
+3846091427.Kitakana Light_Data	Flood Light Short White	43.345,4.675,9.65	0,-1,0
+3846091427.Kitakana Light_Data	Flood Light Short White	43.345,4.675,2.85	0,-1,0
+3846091427.Kitakana Light_Data	Flood Light Short White	43.345,4.675,22.25	0,-1,0
+3846091427.Kitakana Light_Data	Flood Light Short White	-30.977,11.78,16.158	0,-1,0
+3846091427.Kitakana Light_Data	Flood Light Short White	-30.977,11.78,13.295	0,-1,0
+3846091427.Kitakana Light_Data	Flood Light Short White	-33.508,11.78,16.158	0,-1,0
+3846091427.Kitakana Light_Data	Flood Light Short White	-33.508,11.78,13.295	0,-1,0
+3846091427.Kitakana Light_Data	Flood Light White	-30.762,15.25,-15.789	0,-1,0
+3846091427.Kitakana Light_Data	Flood Light White	-32.66,15.25,-11.7	0,-1,0
+3846091427.Kitakana Light_Data	Flood Light White	-32.855,15.25,-0.223	0,-1,0
+3846091427.Kitakana Light_Data	Flood Light White	-32.855,15.25,-6.081	0,-1,0
+3846091427.Kitakana Light_Data	Flood Light White	-35.457,15.25,4.64	0,-1,0
+3846091427.Kitakana Light_Data	Flood Light White	-36.067,15.25,-16.29	0,-1,0
+3846091427.Kitakana Light_Data	Flood Light White	-36.584,15.25,-5.578	0,-1,0
+3846091427.Kitakana Light_Data	Flood Light White	-37.787,15.25,4.359	0,-1,0
+3846091427.Kitakana Light_Data	Flood Light White	-38.15,15.25,-0.164	0,-1,0
+3846091427.Kitakana Light_Data	Flood Light White	-40.791,15.25,-14.968	0,-1,0
+3846091427.Kitakana Light_Data	Flood Light White	-42.395,15.25,1.867	0,-1,0
+3846091427.Kitakana Light_Data	Flood Light White	-43.063,15.25,7.539	0,-1,0
+3846091427.Kitakana Light_Data	Flood Light White	-43.166,15.25,-17.364	0,-1,0
+3846091427.Kitakana Light_Data	Flood Light White	-43.723,15.25,-9.353	0,-1,0
+3846091427.Kitakana Light_Data	Flood Light White	-45.838,15.25,-5.252	0,-1,0
+3846091427.Kitakana Light_Data	Flood Light Short White	-55.191,4.725,40.75	0,-1,0
+3846091427.Kitakana Light_Data	Flood Light Short White	-55.191,4.725,36.25	0,-1,0
+3846091427.Kitakana Light_Data	Flood Light Short White	-55.191,4.725,31.75	0,-1,0
+3846091427.Kitakana Light_Data	Flood Light Short White	-55.191,4.725,27.25	0,-1,0
+3846091427.Kitakana Light_Data	Flood Light Short White	-55.191,4.725,22.75	0,-1,0
+3846091427.Kitakana Light_Data	Flood Light Short White	-55.191,4.725,18.25	0,-1,0
+3846091427.Kitakana Light_Data	Flood Light Short White	-55.191,4.725,13.75	0,-1,0
+3846091427.Kitakana Light_Data	Flood Light Short White	-55.291,11.745,43.25	0,-1,0
+3846091427.Kitakana Light_Data	Flood Light Short White	-55.291,11.745,39.25	0,-1,0
+3846091427.Kitakana Light_Data	Flood Light Short White	-55.291,11.745,35.25	0,-1,0
+3846091427.Kitakana Light_Data	Flood Light Short White	-41.391,4.145,6.25	0,-1,0
+3846091427.Kitakana Light_Data	Flood Light Short White	-38.591,4.145,6.25	0,-1,0
+3846091427.Kitakana Light_Data	Flood Light Short White	-44.981,12.175,9.33	0,-1,0
+3846091427.Kitakana Light_Data	Flood Light Short White	-47.941,12.175,9.33	0,-1,0
+3846091427.Kitakana Light_Data	Flood Light Short White	-50.901,12.175,9.33	0,-1,0
+3846091427.Kitakana Light_Data	Flood Light Short White	-53.861,12.175,9.33	0,-1,0
+3846091427.Kitakana Light_Data	Street Lamp	21.709,5.393,-18.45	0,-1,0
+3846091427.Kitakana Light_Data	Street Lamp	9.709,5.393,-18.45	0,-1,0
+3846091427.Kitakana Light_Data	Street Lamp	-2.291,5.393,-18.45	0,-1,0
+3846091427.Kitakana Light_Data	Street Lamp	-14.291,5.393,-18.45	0,-1,0
+3846091427.Kitakana Light_Data	Street Lamp	-26.291,5.393,-18.45	0,-1,0
+3846091427.Kitakana Light_Data	Street Lamp	35.909,3.5,-12.055	0,-1,0
+3860393631.伊春奥体方柱灯_Data	Street Lamp	0,4.76,0	0,0,0
+609644643.Utility Pole_Data	Street Light Medium Road	1.3,7.9,0	0.1,-1,0
+609644643.Swan Light S_Data	Street Light Small Road	1.12,7.15,0	0.2,-1,0
+609644643.Swan Light L_Data	Street Light Small Road	1.12,10.65,0	0.2,-1,0
+609644643.Spiral Lamp_Data	Bus Stop Light	0,5.85,0	0,-1,0
+609644643.Spiral Lamp_Data	Bus Stop Light	0,2.1,0	0,1,0
+609644643.Retro Avenue Light_Data	Street Light Medium Road	0.7,7.2,0	0,-1,0
+609644643.Retro Avenue Light_Data	Street Light Medium Road	-0.7,7.2,0	0,-1,0
+609644643.Triple Lamp Post_Data	Street Lamp	0,5,0	0,0,0
+609644643.Triple Lamp Post_Data	Street Lamp	0,4.4,-0.6	0,0,0
+609644643.Triple Lamp Post_Data	Street Lamp	0,4.4,0.6	0,0,0
+609644643.Retro Street Light_Data	Street Light Medium Road	0.6,7.2,0	0,-1,0
+609644643.Spot Light Yellow_Data	Street Light Medium Road	0,0.05,0	0,1,0
+609644643.Thylia Promenade Light_Data	Street Light Small Road	1.55,10.92,0	0.12,-1,0
+609644643.Thylia Promenade Light_Data	Street Light Small Road	-0.78,10.92,1.33	-0.3,-1,0.45
+609644643.Thylia Promenade Light_Data	Street Light Small Road	-0.78,10.92,-1.33	-0.3,-1,-0.45
+609644643.Spot Light_Data	Street Light Small Road	0,0.05,0	0,1,0
+609644643.Suspended Avenue Light_Data	Street Light Medium Road	0,7.4,0	0,-1,0
+609644643.Suspended Street Light_Data	Street Light Medium Road	5.5,7.4,0	0,-1,0
+609644643.Curved Avenue Light_Data	Flood Light Short White	5.26,5.65,0	0.2,-1,0
+609644643.Curved Avenue Light_Data	Flood Light Short White	-5.26,5.65,0	-0.2,-1,0
+609644643.Thylia Avenue Light_Data	Street Light Small Road	1.55,10.92,0	0.12,-1,0
+609644643.Thylia Avenue Light_Data	Street Light Small Road	-1.55,10.92,0	-0.12,-1,0
+609644643.Curved Street Light_Data	Flood Light Short White	5.26,5.625,0	0.2,-1,0
+609644643.Stainless Avenue Light_Data	Street Light Highway	3.4,10.3,0	0,-1,0
+609644643.Stainless Avenue Light_Data	Street Light Highway	-3.4,10.3,0	0,-1,0
+609644643.Ground Light_Data	Airport Light	0,0,0	0,1,0
+609644643.Reflective Light Double_Data	Street Light Monorail Pylon Small	0.35,5.7,0	1,-0.4,0
+609644643.Reflective Light Double_Data	Street Light Monorail Pylon Small	-0.35,5.7,0	-1,-0.4,0
+609644643.Reflective Light Double_Data	Airport Light	0.395,4.62,0	0.46,1,0
+609644643.Reflective Light Double_Data	Airport Light	-0.395,4.62,0	-0.46,1,0
+609644643.Thylia Street Light_Data	Street Light Small Road	1.55,10.92,0	0.12,-1,0
+609644643.Stainless Street Light_Data	Street Light Highway	3.4,10.3,0	0,-1,0
+609644643.Park Light Yellow_Data	Street Light Medium Road	0,4.05,0	0,-1,0
+609644643.Park Light_Data	Street Light Small Road	0,4.05,0	0,-1,0
+609644643.Reflective Light Single_Data	Street Light Monorail Pylon Small	0.35,5.7,0	1,-0.4,0
+609644643.Reflective Light Single_Data	Airport Light	0.395,4.62,0	0.46,1,0
+609644643.LPS Avenue Light_Data	Street Light Medium Road	3.75,10.91,0	0,-1,0
+609644643.LPS Avenue Light_Data	Street Light Medium Road	-3.75,10.91,0	0,-1,0
+609644643.LPS Street Light_Data	Street Light Medium Road	3.75,10.91,0	0,-1,0
+609644643.Bollard_Data	Street Light Small Road	0,0.65,0	0,-0.1,0
+609644643.Light Column_Data	Bus Stop Light	0,4.9,0	0,-1,0
+609644643.Light Column_Data	Bus Stop Light	0,4.35,0	0,-1,0
+609644643.Light Column_Data	Bus Stop Light	0,3.8,0	0,-1,0
+769659618.[tga] Spotlight Light Yellow 45d_Data	Flood Light Orange	0.11,0.61,0	1,1,0
+769659618.[tga] Spotlight Light Yellow 45d_Data	Flood Light White	0.11,0.61,0	1,1,0
+769659618.[tga] Spotlight Yellow 45deg_Data	Flood Light Orange	0.11,0.61,0	1,1,0
+769659618.[tga] Spotlight Light Red 45deg_Data	Flood Light Red	0.11,0.61,0	1,1,0
+769659618.[tga] Spotlight Light Red 45deg_Data	Flood Light White	0.11,0.61,0	1,1,0
+769659618.[tga] Spotlight Orange 45deg_Data	Flood Light Red	0.11,0.61,0	1,1,0
+769659618.[tga] Spotlight Orange 45deg_Data	Flood Light Orange	0.11,0.61,0	1,1,0
+769659618.[tga] Spotlight Lilac 45deg_Data	Flood Light Red	0.11,0.61,0	1,1,0
+769659618.[tga] Spotlight Lilac 45deg_Data	Flood Light Blue	0.11,0.61,0	1,1,0
+769659618.[tga] Spotlight Dark Orange 45d_Data	Flood Light Red	0.11,0.61,0	1,1,0
+769659618.[tga] Spotlight Dark Orange 45d_Data	Flood Light Red	0.11,0.61,0	1,1,0
+769659618.[tga] Spotlight Light Blue 45deg_Data	Flood Light Blue	0.11,0.61,0	1,1,0
+769659618.[tga] Spotlight Light Blue 45deg_Data	Flood Light White	0.11,0.61,0	1,1,0
+769659618.[tga] Spotlight Blue 45deg_Data	Flood Light Blue	0.11,0.61,0	1,1,0
+769659618.[tga] Spotlight Red 45deg_Data	Flood Light Red	0.11,0.61,0	1,1,0
+769659618.[tga] Spotlight White 45deg_Data	Flood Light White	0.11,0.61,0	1,1,0
+777675350.Qdpl Lamp Post Lumier_Data	Street Lamp	0.55,4.74,0	0,-0.1,0
+777675350.Qdpl Lamp Post Lumier_Data	Street Lamp	-0.55,4.74,0	0,-0.1,0
+777675350.Qdpl Lamp Post Lumier_Data	Street Lamp	0,4.74,0.55	0,-0.1,0
+777675350.Qdpl Lamp Post Lumier_Data	Street Lamp	0,4.74,-0.55	0,-0.1,0
+777675350.Triple Lamp Post Lumier_Data	Street Lamp	-0.275,4.74,0.476	0,-0.1,0
+777675350.Triple Lamp Post Lumier_Data	Street Lamp	-0.275,4.74,-0.476	0,-0.1,0
+777675350.Triple Lamp Post Lumier_Data	Street Lamp	0.55,4.74,0	0,-0.1,0
+777675350.Qdpl Lamp Post OM5_Data	Street Lamp	0.711,3.416,0	0,-0.1,0
+777675350.Qdpl Lamp Post OM5_Data	Street Lamp	-0.711,3.416,0	0,-0.1,0
+777675350.Qdpl Lamp Post OM5_Data	Street Lamp	0,3.416,0.711	0,-0.1,0
+777675350.Qdpl Lamp Post OM5_Data	Street Lamp	0,3.416,-0.711	0,-0.1,0
+777675350.Double Lamp Post Lumier_Data	Street Lamp	0.55,4.74,0	0,-0.1,0
+777675350.Double Lamp Post Lumier_Data	Street Lamp	-0.55,4.74,0	0,-0.1,0
+777675350.Triple Lamp Post Type16R90_Data	Street Lamp	0,3.363,0.388	0,-0.1,0
+777675350.Triple Lamp Post Type16R90_Data	Street Lamp	0,3.794,0.838	0,-0.1,0
+777675350.Triple Lamp Post Type16R90_Data	Street Lamp	0,3.945,1.446	0,-0.1,0
+777675350.Triple Lamp Post Type16R0_Data	Street Lamp	0.388,3.363,0	0,-0.1,0
+777675350.Triple Lamp Post Type16R0_Data	Street Lamp	0.838,3.794,0	0,-0.1,0
+777675350.Triple Lamp Post Type16R0_Data	Street Lamp	1.446,3.945,0	0,-0.1,0
+777675350.Triple Lamp Post OM5_Data	Street Lamp	0,3.416,0.711	0,-0.1,0
+777675350.Triple Lamp Post OM5_Data	Street Lamp	0.616,3.416,-0.356	0,-0.1,0
+777675350.Triple Lamp Post OM5_Data	Street Lamp	-0.616,3.416,-0.356	0,-0.1,0
+777675350.Double Lamp Post Type16R90_Data	Street Lamp	0,3.794,0.838	0,-0.1,0
+777675350.Double Lamp Post Type16R90_Data	Street Lamp	0,3.945,1.446	0,-0.1,0
+777675350.Double Lamp Post Type16R0_Data	Street Lamp	0.838,3.794,0	0,-0.1,0
+777675350.Double Lamp Post Type16R0_Data	Street Lamp	1.446,3.945,0	0,-0.1,0
+777675350.Double Lamp Post OM16_Data	Street Lamp	0.566,4.7,0	0,-0.1,0
+777675350.Double Lamp Post OM16_Data	Street Lamp	-0.566,4.7,0	0,-0.1,0
+777675350.Double Lamp Post PKS_Data	Street Lamp	0,3.92,-0.42	0,-0.1,0
+777675350.Double Lamp Post PKS_Data	Street Lamp	0,3.92,0.42	0,-0.1,0
+777675350.Double Lamp Post OM5_Data	Street Lamp	0.711,3.416,0	0,-0.1,0
+777675350.Double Lamp Post OM5_Data	Street Lamp	-0.711,3.416,0	0,-0.1,0
+777675350.Double Lamp Post OM20_Data	Street Lamp	0.245,2.77,0	0,-0.1,0
+777675350.Double Lamp Post OM20_Data	Street Lamp	-0.245,2.77,0	0,-0.1,0
+777675350.Single Lamp Post Type-19_Data	Street Lamp	0,4.53,0	0,-0.1,0
+777675350.Qdpl Lamp Post OM6_Data	Street Lamp	0.44,4.15,0	0,-0.1,0
+777675350.Qdpl Lamp Post OM6_Data	Street Lamp	-0.44,4.15,0	0,-0.1,0
+777675350.Qdpl Lamp Post OM6_Data	Street Lamp	0,4.15,0.44	0,-0.1,0
+777675350.Qdpl Lamp Post OM6_Data	Street Lamp	0,4.15,-0.44	0,-0.1,0
+777675350.Single Lamp Post OM17_Data	Street Lamp	0,4.23,0	0,-0.1,0
+777675350.Single Lamp Post OM16_Data	Street Lamp	0.777,3.753,0	0,-0.1,0
+777675350.Single Lamp Post Lumier_Data	Street Lamp	0,4.74,0	0,-0.1,0
+777675350.Single Lamp Post OM5_Data	Street Lamp	0.711,3.416,0	0,-0.1,0
+777675350.Double Lamp Post EP1_Data	Street Lamp	0,1.863,0.2	0,0,0
+777675350.Double Lamp Post EP1_Data	Street Lamp	0,1.863,-0.2	0,-0.1,0
+777675350.Single Lamp Post Type-17_Data	Street Lamp	0,4.033,0	0,-0.1,0
+777675350.Double Lamp Post OM6_Data	Street Lamp	0.44,4.15,0	0,-0.1,0
+777675350.Double Lamp Post OM6_Data	Street Lamp	-0.44,4.15,0	0,-0.1,0
+777675350.Single Lamp Post OM2HA_Data	Street Lamp	0,4.41,0	0,-0.1,0
+777675350.Single Lamp Post OM8_Data	Street Lamp	0,1.41,0	0,-0.1,0
+777675350.Single Lamp Post EP1_Data	Street Lamp	0.183,1.863,0	0,0,0
+777675350.Single Lamp Post OM2_Data	Street Lamp	0,4.41,0	0,-0.1,0
+786138281.Wall Lantern Type-04_Data	Street Lamp	-0.855,0.186,0	0,0,0
+786138281.Wall Lantern Type-06_Data	Street Light Highway	-1.65,1.46,0	-0.397,-1.46,0
+786138281.Wall Lantern Solo_Data	Street Light Small Road	-0.051,0.2,0	-0.1,-0.1,0
+786138281.Wall Lantern Type-03_Data	Street Lamp	-0.39,0.445,0	0,0,0
+786138281.Wall Lantern Type-08_Data	Street Lamp	-0.758,1.067,0	0,0,0
+786138281.Wall Lantern Type-15_Data	Street Light Medium Road	-1.677,1.079,0	-0.384,-1.079,0
+786138281.Wall Lantern Lunar_Data	Street Light Small Road	-0.03,0.254,0	-0.1,-0.1,0
+786138281.Wall Lantern Type-15S_Data	Street Light Highway	-0.923,0.81,0	-0.288,-0.81,0
+786138281.Wall Lantern Type-01_Data	Flood Light Short White	-0.45,0.297,0	0,-0.1,0
+786138281.Wall Lantern Type-09_Data	Street Lamp	-0.758,0.21,0	0,0,0
+796499169.Stone Fence w. lights T17_Data	Street Lamp	3.95,2.7,0	0,0,0
+796499169.Stone Pole T17 w. Lantern_Data	Street Lamp	0,2.7,0	0,0,0
+926383732.Park Inn billboard1_Data	Flood Light Short White	0,16,0	0,-2,-1
+926383732.Park Inn billboard1_Data	Flood Light Short White	-1.923,16,0	0,-2,-1
+926383732.Park Inn billboard1_Data	Flood Light Short White	-3.817,16,0	0,-2,-1
+926383732.Park Inn billboard1_Data	Flood Light Short White	-5.751,16,0	0,-2,-1
+926383732.Park Inn billboard1_Data	Flood Light Short White	1.923,16,0	0,-2,-1
+926383732.Park Inn billboard1_Data	Flood Light Short White	3.817,16,0	0,-2,-1
+926383732.Park Inn billboard1_Data	Flood Light Short White	5.751,16,0	0,-2,-1
+926383732.Park Inn billboard1_Data	Flood Light Short White	7.666,16,0	0,-2,-1
+926383732.Park Inn billboard1_Data	Flood Light Short White	-7.666,16,0	0,-2,-1
+926383732.Park Inn billboard1_Data	Flood Light Short White	0,3.25,-1.6	0,3,-1
+926383732.Park Inn billboard1_Data	Flood Light Short White	1.923,3.25,-1.6	0,3,-1
+926383732.Park Inn billboard1_Data	Flood Light Short White	-1.923,3.25,-1.6	0,3,-1
+926383732.Park Inn billboard1_Data	Flood Light Short White	3.817,3.25,-1.6	0,3,-1
+926383732.Park Inn billboard1_Data	Flood Light Short White	-3.817,3.25,-1.6	0,3,-1
+926383732.Park Inn billboard1_Data	Flood Light Short White	5.751,3.25,-1.6	0,3,-1
+926383732.Park Inn billboard1_Data	Flood Light Short White	-5.751,3.25,-1.6	0,3,-1
+926383732.Park Inn billboard1_Data	Flood Light Short White	7.666,3.25,-1.6	0,3,-1
+926383732.Park Inn billboard1_Data	Flood Light Short White	-7.666,3.25,-1.6	0,3,-1
+926383732.Park Inn Billboard 2_Data	Flood Light Short White	0,16,0	0,-2,-1
+926383732.Park Inn Billboard 2_Data	Flood Light Short White	-1.923,16,0	0,-2,-1
+926383732.Park Inn Billboard 2_Data	Flood Light Short White	-3.817,16,0	0,-2,-1
+926383732.Park Inn Billboard 2_Data	Flood Light Short White	-5.751,16,0	0,-2,-1
+926383732.Park Inn Billboard 2_Data	Flood Light Short White	1.923,16,0	0,-2,-1
+926383732.Park Inn Billboard 2_Data	Flood Light Short White	3.817,16,0	0,-2,-1
+926383732.Park Inn Billboard 2_Data	Flood Light Short White	5.751,16,0	0,-2,-1
+926383732.Park Inn Billboard 2_Data	Flood Light Short White	7.666,16,0	0,-2,-1
+926383732.Park Inn Billboard 2_Data	Flood Light Short White	-7.666,16,0	0,-2,-1
+926383732.Park Inn Billboard 2_Data	Flood Light Short White	0,3.25,-1.6	0,3,-1
+926383732.Park Inn Billboard 2_Data	Flood Light Short White	1.923,3.25,-1.6	0,3,-1
+926383732.Park Inn Billboard 2_Data	Flood Light Short White	-1.923,3.25,-1.6	0,3,-1
+926383732.Park Inn Billboard 2_Data	Flood Light Short White	3.817,3.25,-1.6	0,3,-1
+926383732.Park Inn Billboard 2_Data	Flood Light Short White	-3.817,3.25,-1.6	0,3,-1
+926383732.Park Inn Billboard 2_Data	Flood Light Short White	5.751,3.25,-1.6	0,3,-1
+926383732.Park Inn Billboard 2_Data	Flood Light Short White	-5.751,3.25,-1.6	0,3,-1
+926383732.Park Inn Billboard 2_Data	Flood Light Short White	7.666,3.25,-1.6	0,3,-1
+926383732.Park Inn Billboard 2_Data	Flood Light Short White	-7.666,3.25,-1.6	0,3,-1
+932514981.entrance gate sculpture cleyra_Data	Street Light Large Road	0,13.49,-0.15	0,-1,0
+932514981.entrance gate sculpture cleyra_Data	Street Light Large Road	0,13.42,3	0,-1,-0.1
+932514981.entrance gate sculpture cleyra_Data	Street Light Large Road	0,13.39,-3.3	0,-1,0.1
+932514981.entrance gate sculpture cleyra_Data	Street Light Large Road	0,12.85,6.1	0,-1,-0.2
+932514981.entrance gate sculpture cleyra_Data	Street Light Large Road	0,12.79,-6.4	0,-1,0.2
+932514981.entrance gate sculpture cleyra_Data	Street Light Large Road	0,11.82,-9.4	0,-1,0.35
+932514981.entrance gate sculpture cleyra_Data	Street Light Large Road	0,11.89,9.2	0,-1,-0.35
+932514981.entrance gate sculpture cleyra_Data	Street Light Large Road	0,10.67,12	0,-0.95,-0.45
+932514981.entrance gate sculpture cleyra_Data	Street Light Large Road	0,10.6,-12.1	0,-0.95,0.45
+933788048.JPortal_Data	Flood Light Short White	-2,3,0.683	0,-1,0
+933788048.JPortal_Data	Flood Light Short White	-2,3,-0.683	0,-1,0
+933788048.JPortal_Data	Warning Light Red	-2.22,4,-0.89	0,1,0
+933788048.JPortal_Data	Warning Light Red	-2.22,4,1.25	0,1,0
+933788048.JCab_Data	Flood Light Short White	0.6,3.3,0.9	0,-1,0
+934353519.JFrame_CabEnd_5Deg_Data	Flood Light Short White	0,3.6,0	0,-1,0
+934353519.JFrame_CabEnd_5Deg_Data	Flood Light Short White	-5,3.914,0	0,-1,0
+934353519.JFrame_CabEnd_5Deg_Data	Flood Light Short White	5,3.286,0	0,-1,0
+934353519.JFrame_CabEnd_3Deg_Data	Flood Light Short White	0,3.3,0	0,-1,0
+934353519.JFrame_CabEnd_3Deg_Data	Flood Light Short White	-5,3.473,0	0,-1,0
+934353519.JFrame_CabEnd_3Deg_Data	Flood Light Short White	5,3.127,0	0,-1,0
+934353519.JFrame_CabEnd_4Deg_Data	Flood Light Short White	0,3.5,0	0,-1,0
+934353519.JFrame_CabEnd_4Deg_Data	Flood Light Short White	-5,3.744,0	0,-1,0
+934353519.JFrame_CabEnd_4Deg_Data	Flood Light Short White	5,3.256,0	0,-1,0
+934353519.JFrame_CabEnd_2Deg_Data	Flood Light Short White	0,3.2,0	0,-1,0
+934353519.JFrame_CabEnd_2Deg_Data	Flood Light Short White	-5,3.312,0	0,-1,0
+934353519.JFrame_CabEnd_2Deg_Data	Flood Light Short White	5,3.088,0	0,-1,0
+934353519.JFrame_CabEnd_1Deg_Data	Flood Light Short White	0,3,0	0,-1,0
+934353519.JFrame_CabEnd_1Deg_Data	Flood Light Short White	-5,3.052,0	0,-1,0
+934353519.JFrame_CabEnd_1Deg_Data	Flood Light Short White	5,2.948,0	0,-1,0
+934353519.JFrame_Middle_5Deg_Data	Flood Light Short White	0,3.7,0	0,-1,0
+934353519.JFrame_Middle_5Deg_Data	Flood Light Short White	-5,4.022,0	0,-1,0
+934353519.JFrame_Middle_5Deg_Data	Flood Light Short White	5,3.378,0	0,-1,0
+934353519.JFrame_RotEnd_5Deg_Data	Flood Light Short White	0,3,0	0,-1,0
+934353519.JFrame_RotEnd_5Deg_Data	Flood Light Short White	-5,3.261,0	0,-1,0
+934353519.JFrame_RotEnd_5Deg_Data	Flood Light Short White	5,2.739,0	0,-1,0
+934353519.JFrame_Middle_4Deg_Data	Flood Light Short White	0,3.6,0	0,-1,0
+934353519.JFrame_Middle_4Deg_Data	Flood Light Short White	-5,3.851,0	0,-1,0
+934353519.JFrame_Middle_4Deg_Data	Flood Light Short White	5,3.349,0	0,-1,0
+934353519.JFrame_Middle_3Deg_Data	Flood Light Short White	0,3.5,0	0,-1,0
+934353519.JFrame_Middle_3Deg_Data	Flood Light Short White	-5,3.683,0	0,-1,0
+934353519.JFrame_Middle_3Deg_Data	Flood Light Short White	5,3.317,0	0,-1,0
+934353519.JFrame_RotEnd_4Deg_Data	Flood Light Short White	0,3,0	0,-1,0
+934353519.JFrame_RotEnd_4Deg_Data	Flood Light Short White	-5,3.209,0	0,-1,0
+934353519.JFrame_RotEnd_4Deg_Data	Flood Light Short White	5,2.791,0	0,-1,0
+934353519.JFrame_RotEnd_3Deg_Data	Flood Light Short White	0,2.9,0	0,-1,0
+934353519.JFrame_RotEnd_3Deg_Data	Flood Light Short White	-5,3.052,0	0,-1,0
+934353519.JFrame_RotEnd_3Deg_Data	Flood Light Short White	5,2.748,0	0,-1,0
+934353519.JFrame_Middle_2Deg_Data	Flood Light Short White	0,3.1,0	0,-1,0
+934353519.JFrame_Middle_2Deg_Data	Flood Light Short White	-5,3.208,0	0,-1,0
+934353519.JFrame_Middle_2Deg_Data	Flood Light Short White	5,2.992,0	0,-1,0
+934353519.JFrame_RotEnd_2Deg_Data	Flood Light Short White	0,2.9,0	0,-1,0
+934353519.JFrame_RotEnd_2Deg_Data	Flood Light Short White	-5,3.001,0	0,-1,0
+934353519.JFrame_RotEnd_2Deg_Data	Flood Light Short White	5,2.799,0	0,-1,0
+934353519.JFrame_Middle_1Deg_Data	Flood Light Short White	0,2.7,0	0,-1,0
+934353519.JFrame_Middle_1Deg_Data	Flood Light Short White	-5,2.747,0	0,-1,0
+934353519.JFrame_Middle_1Deg_Data	Flood Light Short White	5,2.653,0	0,-1,0
+934353519.JFrame_RotEnd_1Deg_Data	Flood Light Short White	0,2.9,0	0,-1,0
+934353519.JFrame_RotEnd_1Deg_Data	Flood Light Short White	-5,2.951,0	0,-1,0
+934353519.JFrame_RotEnd_1Deg_Data	Flood Light Short White	5,2.849,0	0,-1,0
+934353519.JFrame_CabEnd_0Deg_Data	Flood Light Short White	0,3,0	0,-1,0
+934353519.JFrame_CabEnd_0Deg_Data	Flood Light Short White	-5,3,0	0,-1,0
+934353519.JFrame_CabEnd_0Deg_Data	Flood Light Short White	5,3,0	0,-1,0
+934353519.JFrame_Middle_0Deg_Data	Flood Light Short White	0,3,0	0,-1,0
+934353519.JFrame_Middle_0Deg_Data	Flood Light Short White	-5,3,0	0,-1,0
+934353519.JFrame_Middle_0Deg_Data	Flood Light Short White	5,3,0	0,-1,0
+934353519.JFrame_RotEnd_0Deg_Data	Flood Light Short White	0,3,0	0,-1,0
+934353519.JFrame_RotEnd_0Deg_Data	Flood Light Short White	-5,3,0	0,-1,0
+934353519.JFrame_RotEnd_0Deg_Data	Flood Light Short White	5,3,0	0,-1,0
+937209883.Jahn Stadium Light_Data	Flood Light Short White	-1.32,42.5,-9.3	0,-2,-4
+937209883.Jahn Stadium Light_Data	Flood Light Short White	0.96,42.5,-9.3	0,-2,-4
+937209883.Jahn Stadium Light_Data	Flood Light Short White	-1.7,44.82,-10	0,-2,-4
+937209883.Jahn Stadium Light_Data	Flood Light Short White	1.4,44.82,-10	0,-2,-4
+937209883.Jahn Stadium Light_Data	Flood Light Short White	-2.16,47,-10.75	0,-2,-4
+937209883.Jahn Stadium Light_Data	Flood Light Short White	1.87,47.1,-10.75	0,-2,-4
+937209883.Jahn Stadium Light_Data	Flood Light Short White	-2.6,49.37,-11.45	0,-2,-4
+937209883.Jahn Stadium Light_Data	Flood Light Short White	2.29,49.4,-11.42	0,-2,-4
+937209883.Jahn Stadium Light_Data	Flood Light Short White	-3.08,51.67,-12.25	0,-2,-4
+937209883.Jahn Stadium Light_Data	Flood Light Short White	2.76,51.7,-12.25	0,-2,-4
+937209883.Jahn Stadium Light_Data	Flood Light Short White	-0.13,45.55,-10.31	0,-2,-4
+937209883.Jahn Stadium Light_Data	Flood Light Short White	-0.54,47.75,-11.05	0,-2,-4
+937209883.Jahn Stadium Light_Data	Flood Light Short White	0.28,47.75,-11.05	0,-2,-4
+937209883.Jahn Stadium Light_Data	Flood Light Short White	-0.97,50.05,-11.76	0,-2,-4
+937209883.Jahn Stadium Light_Data	Flood Light Short White	0.7,50.05,-11.76	0,-2,-4
+937209883.Jahn Stadium Light_Data	Flood Light Short White	-1.46,52.25,-12.55	0,-2,-4
+937209883.Jahn Stadium Light_Data	Flood Light Short White	1.17,52.25,-12.55	0,-2,-4
+939416164.Floodlight Short Red 30deg_Data	Flood Light Short Red	0,0.6,-0.75	0,-2,-4
+939416164.Floodlight Short Orange 30deg_Data	Flood Light Short Orange	0,0.6,-0.75	0,-2,-4
+939416164.Floodlight Short White 30deg_Data	Flood Light Short White	0,0.6,-0.75	0,-2,-4
+939416164.Floodlight Orange 30deg_Data	Flood Light Orange	0,0.6,-0.75	0,-2,-4
+939416164.Floodlight Red 30deg_Data	Flood Light Red	0,0.6,-0.75	0,-2,-4
+939416164.Floodlight Blue 30deg_Data	Flood Light Blue	0,0.6,-0.75	0,-2,-4
+939416164.Floodlight White 30deg_Data	Flood Light White	0,0.6,-0.75	0,-2,-4
+953225782.Football Soccer Floodlight_Data	Flood Light White	-0.7,19.3,-0.7	-0.5,-0.5,-0.2
+953225782.Football Soccer Floodlight_Data	Flood Light White	-0.7,19.3,0.7	-0.5,-0.5,0.2
+953225782.Football Soccer Floodlight_Data	Flood Light White	-0.7,20.1,-1	-0.3,-0.1,-0.2
+953225782.Football Soccer Floodlight_Data	Flood Light White	-0.7,20.1,1	-0.3,-0.1,0.2

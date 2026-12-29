@@ -12,7 +12,13 @@ Turn Cities: Skylines 1 buildings into real, zoned buildings in **Citystate Metr
 Only convert and publish buildings you made yourself or have the creator's permission to share. This repository
 contains no CS1 assets. The code is under the MIT license (see `LICENSE`); that license does not cover any building you convert.
 
-## What you need
+## Download the program (no Python needed)
+
+Windows users who don't want to install Python can download `CS1toCSM-windows.zip` from the Releases page, unzip it
+anywhere and start `CS1toCSM.exe`. Windows may show a SmartScreen warning because the program is not signed: choose
+**More info > Run anyway**. The zip is built by the workflow in `.github/workflows/build-exe.yml` when a release is published.
+
+## What you need (to run from source)
 
 - Windows, Cities: Skylines 1 (the Workshop items you want to convert, subscribed) and Citystate Metropolis
 - Python 3 with `pillow`, `numpy` and `scipy` (`CS1toCSM.bat` installs them on first run)
@@ -41,6 +47,12 @@ dotnet build -c Release -p:GameDir="C:\Program Files (x86)\Steam\steamapps\commo
 
 The result is `bin\Release\netstandard2.1\CS1Zoned.dll`. Put it in a mod folder named `CS1 Zoned` together with a
 `mod.json`. Buildings can live in their own mods: the engine draws any active mod's `CS1Textures` buildings.
+
+## Optional: the road's sidewalk texture
+
+The ground layer under a building uses the game's own sidewalk texture when `CS1toCSM\game_textures\Road_AtlasUltra.png`
+exists. Make it once with `pip install UnityPy`, then `python extract_sidewalk.py` (it only reads the game's files). Without it the
+converter uses a generated paving texture instead. The downloaded program does not make this file for you.
 
 ## Status
 
