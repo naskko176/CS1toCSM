@@ -1,0 +1,46 @@
+name: Build Windows program
+
+on:
+  workflow_dispatch:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install
+        run: pip install pyinstaller pillow numpy scipy
+      - name: Build
+        working-directory: CS1toCSM
+        run: >
+          pyinstaller --noconfirm --windowed --onedir --name CS1toCSM
+          --paths lib
+          --add-data "lib/textures.py;."
+          --hidden-import convert --hidden-import crp --hidden-import fbx --hidden-import simplify
+          --hidden-import textures --hidden-import windows --hidden-import cs2type
+          --hidden-import library --hidden-import status --hidden-import findit
+          --hidden-import scipy.ndimage
+          app_csm.py
+      - name: Add data files
+        shell: pwsh
+        run: |
+          Copy-Item CS1toCSM/cs1_light_effects.txt, CS1toCSM/cs1_prop_effects.txt CS1toCSM/dist/CS1toCSM/
+          Copy-Item README.md, LICENSE CS1toCSM/dist/CS1toCSM/
+          Compress-Archive -Path CS1toCSM/dist/CS1toCSM/* -DestinationPath CS1toCSM-windows.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CS1toCSM-windows
+          path: CS1toCSM-windows.zip
+      - name: Attach to the release
+        if: github.event_name == 'release'
+        uses: softprops/action-gh-release@v2
+        with:
+          files: CS1toCSM-windows.zip
