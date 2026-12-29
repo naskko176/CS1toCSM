@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+# per-user files the converter writes
+CS1toCSM/settings.json
+CS1toCSM/status_csm.json
+CS1toCSM/workshop_names_csm.json
+CS1toCSM/last_build_report.txt
+CS1toCSM/work/
+CS1toCSM/overrides/
+CS1toCSM/game_textures/
+# build output
+CS1Zoned/bin/
+CS1Zoned/obj/
+*.dll
