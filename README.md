@@ -1,4 +1,6 @@
-# CS1toCSM and CS1 Zoned
+# CSMzoned
+
+CS1toCSM (the converter) and CS1 Zoned (the in-game mod).
 
 Turn Cities: Skylines 1 buildings into real, zoned buildings in **Citystate Metropolis** (CSM).
 
