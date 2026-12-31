@@ -33,20 +33,23 @@ import time
 import numpy as np
 from PIL import Image
 
-# the folder of the program: next to the .exe when packaged, next to this file otherwise
-HERE = (os.path.dirname(sys.executable) if getattr(sys, 'frozen', False) else os.path.dirname(os.path.abspath(__file__)))
+HERE = os.path.dirname(os.path.abspath(__file__))
 SETTINGS = os.path.join(HERE, 'settings.json')
 DEFAULTS = {
-    'cs1tocs2': os.path.join(HERE, 'lib'),   # the .crp reader and texture code, in the lib folder
+    'cs1tocs2': os.path.join(os.path.dirname(HERE), 'CS1toCS2'),
     'game': r'C:\Program Files (x86)\Steam\steamapps\common\Citystate Metropolis',
     'workshop_dir': r'C:\Program Files (x86)\Steam\steamapps\workshop\content\255710',   # Steam Workshop folder of Cities: Skylines 1
     'appdata_dir': os.path.join(os.path.expanduser('~'), 'AppData'),                      # the AppData folder (holds Local and LocalLow)
     'findit_xml': '',                                                                     # Find It 2 tags file; empty = look in the AppData folder
     'mod_title': 'CS1 Buildings',
+    'one_folder': True,        # own-mod mode: True puts every building into the one mod named own_mod_name; False makes one mod per building
+    'own_mod': False,          # zoned buildings into the creator's own mod (own_mod_name) instead of the CSMzoned mod's folder
+    'own_mod_name': 'My CS1 Buildings',
+    'engine_workshop_id': '',  # Workshop id of the CSMzoned mod: written into the creator mod's dependencies, so Steam installs it with it
     'import_as': 'zoned',      # 'zoned': a building of the CS1 Zoned mod (placed on a lot of its category); 'prop': a prop of the CS1 Buildings mod
     'zone_category': 'auto',   # zoned buildings: 'auto' (from the CS1 class), Residential, Commercial, Office, Industrial or Unique (a landmark)
     'fbx_scale': 1.0,          # corrected automatically if the game reads the models 100x too big or small
-    'footprint': False,         # our own ground layer, cut to the building's footprint outline and carried to the road, with the road sidewalk's texture (instead of the game's cell slab)
+    'footprint': True,          # our own ground layer, cut to the building's footprint outline and carried to the road, with the road sidewalk's texture (instead of the game's cell slab)
     'slab': False,              # concrete slab under the building (off: the terrain shows wherever the CS1 model has no floor)
     'lift': 1.45,              # brightness lift of the building textures (1 = none): CS1 lights and tone-maps buildings brighter than the city does, so raw CS1 albedo looks dark here
     'vibrance': 0.6,           # colour vibrance of the building textures (0 = none): muted colours gain most, strong ones little; brightness and hue stay
@@ -168,7 +171,7 @@ _VANILLA_LIGHT = ('wall light', 'light bollard', 'bollard light', 'floodlight', 
                   'wall lamp', 'wall-light')
 
 
-_FX_FILE = os.path.join(HERE, 'cs1_light_effects.txt')
+_FX_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cs1_light_effects.txt')
 
 
 def light_effects():
@@ -185,7 +188,7 @@ def light_effects():
     return out
 
 
-_PFX_FILE = os.path.join(HERE, 'cs1_prop_effects.txt')
+_PFX_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cs1_prop_effects.txt')
 _PFX = None
 
 
@@ -205,7 +208,7 @@ def prop_effects_table():
     return _PFX
 
 
-_FWD_FILE = os.path.join(HERE, 'cs1_effect_forward.txt')
+_FWD_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cs1_effect_forward.txt')
 _FWD = None
 
 
@@ -883,7 +886,8 @@ def findit_tags(key):
     return out
 
 
-ZONED_TITLE = 'CS1 Zoned'
+ZONED_FOLDER = 'CS1 Zoned'      # the folder of the CSMzoned mod (kept: buildings already converted live there)
+ZONED_TITLE = 'CSMzoned'        # the name the player sees
 
 
 def zoned():
@@ -905,8 +909,55 @@ def is_zoned_mod():
     return SET.get('import_as', 'zoned') == 'zoned'
 
 
+def own_mod():
+    """Zoned buildings written into a mod of the creator's own (to publish on the Workshop): only the buildings, drawn by CSMzoned."""
+    return is_zoned_mod()          # always: every building is its own mod; the CSMzoned mod's folder never receives a converted building
+
+
+_OWN_NAME = None          # New building: the mod gets the building's own name (one Workshop page per building)
+
+
+def per_building():
+    """True: one mod (one Workshop page) per building, named after it. False: every building goes into the one mod of the creator's own (own_mod_name)."""
+    return not SET.get('one_folder', True)
+
+
+def own_mod_title():
+    return (_OWN_NAME or str(SET.get('own_mod_name') or '').strip()) or 'My CS1 Buildings'
+
+
+def own_mod_folder_name():
+    return re.sub(r'[\\/:*?"<>|]', '', own_mod_title()).strip(' .') or 'My CS1 Buildings'
+
+
+def own_sources():
+    """Source folders of every creator's own mod (one mod per building) in the Mods folder."""
+    out = []
+    try:
+        for d in sorted(os.listdir(mods_dir())):
+            if d in (ZONED_FOLDER, 'CS1 Buildings'):
+                continue
+            sp = os.path.join(mods_dir(), d, 'Source')
+            if os.path.isdir(sp) and os.path.isdir(os.path.join(mods_dir(), d, 'CS1Textures')):
+                out.append(sp)
+    except OSError:
+        pass
+    return out
+
+
+def item_mod_folder(item):
+    """The mod folder that holds this item (own mods: the building's own mod), else the current output mod."""
+    if own_mod():
+        for sp in own_sources():
+            if os.path.isdir(os.path.join(sp, item)):
+                return os.path.dirname(sp)
+    return mod_folder()
+
+
 def mod_folder():
-    return os.path.join(mods_dir(), ZONED_TITLE if is_zoned_mod() else TEST_TITLE if testmode() else SET['mod_title'])
+    if own_mod():
+        return os.path.join(mods_dir(), own_mod_folder_name())
+    return os.path.join(mods_dir(), ZONED_FOLDER if is_zoned_mod() else TEST_TITLE if testmode() else SET['mod_title'])
 
 
 def ensure_mod(log=print):
@@ -916,14 +967,32 @@ def ensure_mod(log=print):
     manifest = os.path.join(folder, 'mod.json')
     if not os.path.isfile(manifest):
         with open(manifest, 'w', encoding='utf-8') as f:
-            json.dump({'id': secrets.token_hex(16), 'title': ZONED_TITLE if is_zoned_mod() else TEST_TITLE if testmode() else SET['mod_title'],
-                       'description': ('Cities: Skylines 1 buildings, converted with CS1toCSM: residential, commercial, office and '
+            json.dump({'id': secrets.token_hex(16), 'title': own_mod_title() if own_mod() else ZONED_TITLE if is_zoned_mod() else TEST_TITLE if testmode() else SET['mod_title'],
+                       'description': ('Cities: Skylines 1 buildings, converted with CS1toCSM. They are drawn and placed by the CSMzoned mod, a separate mod on the Workshop: '
+                                       'subscribe to it as well, otherwise this building does not show in the game.')
+                                      if own_mod() else
+                                      ('Cities: Skylines 1 buildings, converted with CS1toCSM: residential, commercial, office and '
                                        'industrial buildings you place on a road from the CS1 buildings panel. They never change.')
                                       if is_zoned_mod() else ('Experimental: Cities: Skylines 1 buildings placed with the prop tool that also work as real buildings.'
                                                        if testmode() else 'Cities: Skylines 1 buildings, converted with CS1toCSM. Place them with the prop tool.'),
                        'author': '', 'version': '1.0', 'workshopId': '', 'visibility': 'private',
-                       'dependencies': []}, f, indent=2)
+                       'dependencies': []},
+                      f, indent=2)
         log(f'New mod: {folder}')
+    if own_mod():
+        if folder not in _TOUCHED:
+            _TOUCHED.append(folder)
+        return folder          # buildings only: the engine (CSMzoned.dll, its icon, vpig.txt) stays in the CSMzoned mod
+    if is_zoned_mod():          # the title the player sees in the game's mod list
+        try:
+            with open(manifest, encoding='utf-8') as f:
+                mj = json.load(f)
+            if mj.get('title') != ZONED_TITLE:
+                mj['title'] = ZONED_TITLE
+                with open(manifest, 'w', encoding='utf-8') as f:
+                    json.dump(mj, f, indent=2)
+        except (OSError, ValueError):
+            pass
     if testmode():
         # CS1 Zoned (DLL and toolbar icon from the CS1Zoned folder) or the Test mod (Test.dll from the Test folder), next to this program
         dll = 'CS1Zoned.dll' if is_zoned_mod() else 'Test.dll'
@@ -1534,7 +1603,7 @@ def write_ground(folder, item, gm, log):
     if os.path.isfile(out):
         os.remove(out)
     cover = gm['cover'] if gm is not None else None
-    # zoned buildings always get it: the CS1 Zoned mod also reads where the ground floor is (no lot paving there)
+    # zoned buildings always get it: the CSMzoned mod also reads where the ground floor is (no lot paving there)
     if gm is None or (not zoned() and float(gm['g'].min()) > -0.15 and bool(cover.all())):
         return False
     if not cover.any():
@@ -2698,6 +2767,850 @@ def footprint_layer(gm, log):
     return (v, n, uv, np.arange(len(v)).reshape(-1, 3)), box, P, hull
 
 
+import contextlib
+
+
+@contextlib.contextmanager
+def own_scope():
+    """Everything inside writes to the creator's own mod (the 'Zoned building in my own mod' output), whatever the list at the top says."""
+    saved = (SET.get('import_as'), SET.get('own_mod'))
+    SET['import_as'], SET['own_mod'] = 'zoned', True
+    try:
+        yield
+    finally:
+        SET['import_as'], SET['own_mod'] = saved
+
+
+def _own_texture(path, top, neutral=None, size=None):
+    """A creator's picture, at its own size and proportions (only a side longer than `top` is scaled down). neutral: colour of a
+    plain picture made when the creator gave none."""
+    if path:
+        im = Image.open(path)
+        im.load()
+        return _resize(im.convert('RGBA'), top)
+    return Image.new('RGBA', size or (64, 64), neutral)
+
+
+_TOKENS = {'albedo': ('_d', '_diffuse', '_albedo', '_basecolor', '_base_color', '_color'), 'normal': ('_n', '_normal'),
+           'mask': ('_s', '_spec', '_specular', '_mask', '_orm'), 'alpha': ('_a', '_alpha', '_opacity'),
+           'lights': ('_i', '_illum', '_illumination', '_emissive', '_emit', '_lights'), 'icon': ('_icon', '_thumb')}
+_IMG_EXT = ('.png', '.jpg', '.jpeg', '.tga', '.bmp')
+
+
+def find_companions(path):
+    """The pictures that belong to a model or to a colour picture, by name, in the same folder: 23.fbx -> 23_d.jpg, 23_n, 23_s, 23_a, 23_i,
+    23_icon (and _diffuse, _normal, _specular, _alpha, _illumination...). A colour picture 23_d.jpg finds the others the same way.
+    -> dict albedo/normal/mask/alpha/lights/icon (the ones found)."""
+    folder = os.path.dirname(path) or '.'
+    base = os.path.splitext(os.path.basename(path))[0]
+    low = base.lower()
+    for tok in _TOKENS['albedo']:                  # a colour picture: its stem is what comes before the token
+        if low.endswith(tok):
+            base = base[:len(base) - len(tok)]
+            break
+    found = {}
+    try:
+        names = os.listdir(folder)
+    except OSError:
+        return found
+    for n in sorted(names):
+        stem, ext = os.path.splitext(n)
+        if ext.lower() not in _IMG_EXT or not stem.lower().startswith(base.lower()):
+            continue
+        rest = stem[len(base):].lower()
+        for key, toks in _TOKENS.items():
+            if rest in toks and key not in found:
+                found[key] = os.path.join(folder, n)
+    return found
+
+
+class _Tex:
+    def __init__(self, im):
+        import io as _io
+        b = _io.BytesIO()
+        im.save(b, 'PNG')
+        self.data = b.getvalue()
+
+
+class _Mat:
+    def color(self):
+        return (1.0, 1.0, 1.0)
+
+
+class _PartShim:
+    def __init__(self, textures):
+        self.textures, self.material = textures, _Mat()
+
+
+def _gray(path, size):
+    im = Image.open(path)
+    im.load()
+    im = im.convert('L')
+    if im.size != size:
+        im = im.resize(size, Image.LANCZOS)
+    return np.asarray(im, np.float32) / 255.0
+
+
+def cs1_style_maps(diffuse, normal=None, spec=None, alpha=None, illum=None, kind='opaque', top=4096):
+    """A creator's CS1-style pictures -> the maps of the game, by the converter's own route (so it looks like a converted CS1 building):
+      _d diffuse (RGB)   _n normal (RGB)   _s specular (grey, white = shiny)   _a alpha (grey, white = opaque; a flat one is ignored)
+      _i illumination (grey: the CS1 night-light map, 192 baseline with brighter windows, or a plain light picture on black)
+    They are packed the way CS1 packs them inside a .crp (XYS, ACI) and go through the same conversion and look rules.
+    -> (albedo, normal, mask, cut-out?, emit) PIL images (emit None without lights)."""
+    main = Image.open(diffuse)
+    main.load()
+    main = main.convert('RGBA')
+    size = main.size
+    h, w = size[1], size[0]
+    xys = np.zeros((h, w, 4), np.uint8)
+    xys[..., 3] = 255
+    if normal and os.path.isfile(normal):
+        n = Image.open(normal)
+        n.load()
+        n = np.asarray(n.convert('RGB').resize(size, Image.LANCZOS))
+        xys[..., 0], xys[..., 1] = n[..., 0], n[..., 1]
+    else:
+        xys[..., 0] = xys[..., 1] = 128
+    sp = _gray(spec, size) if spec and os.path.isfile(spec) else np.zeros((h, w), np.float32)
+    xys[..., 2] = np.clip((1.0 - sp) * 255 + 0.5, 0, 255).astype(np.uint8)
+    if alpha and os.path.isfile(alpha):
+        al = _gray(alpha, size)
+        if float(al.std()) < 0.02:
+            al = np.ones((h, w), np.float32)           # a flat grey: no cut-out painted
+    else:
+        da = np.asarray(main)[..., 3].astype(np.float32) / 255.0
+        al = da if float(da.min()) < 0.5 else np.ones((h, w), np.float32)
+    aci = np.zeros((h, w, 4), np.uint8)
+    aci[..., 3] = 255
+    aci[..., 0] = np.clip((1.0 - al) * 255 + 0.5, 0, 255).astype(np.uint8)
+    if illum and os.path.isfile(illum):
+        aci[..., 2] = np.clip(_gray(illum, size) * 255 + 0.5, 0, 255).astype(np.uint8)
+    part = _PartShim({'_MainTex': _Tex(main.convert('RGB')), '_XYSMap': _Tex(Image.fromarray(xys, 'RGBA')),
+                      '_ACIMap': _Tex(Image.fromarray(aci, 'RGBA'))})
+    texs, _notes = cs2tex.convert_set(part, 64, 4096)
+    alb, nor, msk, cut, emit = finish_set(texs, 'cut' if kind == 'cut' else 'main')
+    return _resize(alb, top), _resize(nor, top) if nor is not None else None, _resize(msk, top) if msk is not None else None, cut, \
+        (_resize(emit, top) if emit is not None else None), texs
+
+
+def _own_set(tex, item, imgs, top):
+    """One texture set of an own part: (albedo, normal, mask, emit) PIL images or None -> (set id, file names for the S line)."""
+    alb, nor, msk, emi = imgs
+    h = hashlib.md5()
+    for im in imgs:
+        h.update(im.convert('RGBA').tobytes() if im is not None else b'-')
+    sid = h.hexdigest()[:8]
+    names = {}
+    for key, im in (('albedo', alb), ('normal', nor), ('mask', msk), ('emit', emi)):
+        if im is None:
+            names[key] = '-'
+            continue
+        names[key] = f'{item}_t{sid}_{key}.png'
+        im.save(os.path.join(tex, names[key]))
+    return sid, names
+
+
+def _own_glow_images(img):
+    """The picture of a glowing part is the light itself: black = no light (those texels are cut away), at night the whole picture glows
+    (the same rule the converter applies to CS1's additive light meshes)."""
+    rgb = np.asarray(img.convert('RGBA')).astype(np.float32)
+    lit = rgb[..., :3].max(-1) >= 50.0
+    emit = np.clip(rgb[..., :3], 0, 255).astype(np.uint8).copy()
+    emit[~lit] = 0
+    rgb[..., 3] = np.where(lit, 255.0, 0.0)
+    return Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8), 'RGBA'), Image.fromarray(emit, 'RGB')
+
+
+# ----------------------------------------------------------------------------- the size of a creator's model, read from its .fbx
+import struct
+import zlib
+
+
+
+class _FN:
+    __slots__ = ('name', 'props', 'kids', 'doff')
+    def __init__(self, name, props, kids, doff=None): self.name, self.props, self.kids, self.doff = name, props, kids, doff or {}
+    def find(self, name): return [k for k in self.kids if k.name == name]
+
+def _fbx_parse(path):
+    d = open(path, 'rb').read()
+    if not d.startswith(b'Kaydara FBX Binary'):
+        raise ValueError('not a binary FBX')
+    ver = struct.unpack_from('<I', d, 23)[0]
+    big = ver >= 7500
+    pos = 27
+    def node(pos):
+        if big:
+            end, nprop, plen = struct.unpack_from('<QQQ', d, pos); pos += 24
+        else:
+            end, nprop, plen = struct.unpack_from('<III', d, pos); pos += 12
+        nl = d[pos]; pos += 1
+        if end == 0: return None, pos
+        name = d[pos:pos+nl].decode('latin1'); pos += nl
+        props = []
+        doff = {}
+        pend = pos + plen
+        for _ in range(nprop):
+            t = chr(d[pos]); pos += 1
+            if t == 'Y': props.append(struct.unpack_from('<h', d, pos)[0]); pos += 2
+            elif t == 'C': props.append(d[pos]); pos += 1
+            elif t == 'I': props.append(struct.unpack_from('<i', d, pos)[0]); pos += 4
+            elif t == 'F': props.append(struct.unpack_from('<f', d, pos)[0]); pos += 4
+            elif t == 'D': doff[len(props)] = pos; props.append(struct.unpack_from('<d', d, pos)[0]); pos += 8
+            elif t == 'L': props.append(struct.unpack_from('<q', d, pos)[0]); pos += 8
+            elif t in 'fdlib':
+                n, enc, cl = struct.unpack_from('<III', d, pos); pos += 12
+                raw = d[pos:pos+cl]; pos += cl
+                if enc == 1: raw = zlib.decompress(raw)
+                props.append(np.frombuffer(raw, {'f':'<f4','d':'<f8','l':'<i8','i':'<i4','b':'u1'}[t], count=n))
+            elif t == 'S':
+                n = struct.unpack_from('<I', d, pos)[0]; pos += 4; props.append(d[pos:pos+n].decode('latin1')); pos += n
+            elif t == 'R':
+                n = struct.unpack_from('<I', d, pos)[0]; pos += 4; props.append(d[pos:pos+n]); pos += n
+            else: raise ValueError('bad property type ' + t)
+        pos = pend
+        kids = []
+        while pos < end:
+            k, pos = node(pos)
+            if k is None: break
+            kids.append(k)
+        return _FN(name, props, kids, doff), end
+    top = []
+    while pos < len(d) - 40:
+        n, pos2 = node(pos)
+        if n is None: break
+        top.append(n); pos = pos2
+    return top
+
+
+def _rot(deg):
+    rx, ry, rz = (np.radians(float(a)) for a in deg)
+    cx, sx, cy, sy, cz, sz = np.cos(rx), np.sin(rx), np.cos(ry), np.sin(ry), np.cos(rz), np.sin(rz)
+    X = np.array([[1, 0, 0], [0, cx, -sx], [0, sx, cx]])
+    Y = np.array([[cy, 0, sy], [0, 1, 0], [-sy, 0, cy]])
+    Z = np.array([[cz, -sz, 0], [sz, cz, 0], [0, 0, 1]])
+    return Z @ Y @ X                      # FBX's default order: X first
+
+
+def fbx_bounds(path):
+    """The model's extent in metres as the game sees it, from the binary .fbx itself: every geometry's vertices through its model's
+    scaling, rotation (and pre-rotation) and translation, then the file's unit (UnitScaleFactor, centimetres per unit) and its up axis.
+    -> (min xyz, max xyz) arrays (x across, y up, z deep), or None when the file cannot be read (ASCII fbx, odd structure)."""
+    try:
+        top = {n.name: n for n in _fbx_parse(path)}
+        unit, up = 1.0, 1
+        gs = top.get('GlobalSettings')
+        if gs is not None and gs.find('Properties70'):
+            for q in gs.find('Properties70')[0].kids:
+                if q.props and q.props[0] == 'UnitScaleFactor':
+                    unit = float(q.props[4])
+                if q.props and q.props[0] == 'UpAxis':
+                    up = int(q.props[4])
+        obj = top['Objects']
+        models = {m.props[0]: m for m in obj.find('Model')}
+        parent = {}
+        for c in top['Connections'].find('C'):
+            if len(c.props) >= 3 and c.props[0] == 'OO':
+                parent[c.props[1]] = c.props[2]
+        lo, hi = None, None
+        for g in obj.find('Geometry'):
+            vs = g.find('Vertices')
+            if not vs:
+                continue
+            v = np.asarray(vs[0].props[0], np.float64).reshape(-1, 3)
+            if not len(v):
+                continue
+            m = models.get(parent.get(g.props[0]))
+            if m is not None:
+                pr = {q.props[0]: [float(x) for x in q.props[4:7]] for q in (m.find("Properties70") or N0)[0].kids if len(q.props) >= 7}
+                if 'GeometricTranslation' in pr or 'GeometricRotation' in pr or 'GeometricScaling' in pr:      # 3ds Max keeps the pivot offset here
+                    v = v * np.array(pr.get('GeometricScaling', [1, 1, 1]))
+                    v = v @ _rot(pr.get('GeometricRotation', [0, 0, 0])).T + np.array(pr.get('GeometricTranslation', [0, 0, 0]))
+                v = v * np.array(pr.get('Lcl Scaling', [1, 1, 1]))
+                R = _rot(pr.get('PreRotation', [0, 0, 0])) @ _rot(pr.get('Lcl Rotation', [0, 0, 0]))
+                v = v @ R.T + np.array(pr.get('Lcl Translation', [0, 0, 0]))
+            a, b = v.min(0), v.max(0)
+            lo = a if lo is None else np.minimum(lo, a)
+            hi = b if hi is None else np.maximum(hi, b)
+        if lo is None:
+            return None
+        k = unit / 100.0                     # file units -> metres
+        lo, hi = lo * k, hi * k
+        if up == 2:                          # Z up: (x, y, z) -> (x, z, -y)
+            lo, hi = np.array([lo[0], lo[2], -hi[1]]), np.array([hi[0], hi[2], -lo[1]])
+        return lo, hi
+    except Exception:
+        return None
+
+
+class _N0:
+    kids = []
+
+
+N0 = [_N0()]
+
+
+def own_size(paths):
+    """width, depth, height (metres) of the building made of these .fbx files (the _LOD ones left out), or None."""
+    lo = hi = None
+    for f in paths:
+        if os.path.splitext(os.path.basename(f))[0].lower().endswith('_lod'):
+            continue
+        b = fbx_bounds(f)
+        if b is None:
+            continue
+        lo = b[0] if lo is None else np.minimum(lo, b[0])
+        hi = b[1] if hi is None else np.maximum(hi, b[1])
+    if lo is None:
+        return None
+    d = hi - lo
+    return float(d[0]), float(d[2]), float(hi[1] - max(float(lo[1]), 0.0))      # height above the ground (levels below it do not count)
+
+
+def fbx_recentre(src, dst, dx, dz, turn=False, dy=0.0):
+    """Copy a binary .fbx with every root model moved by (dx, dz) metres on the ground (game axes: x across, z deep; the height stays).
+    The model's own Lcl Translation is rewritten in place, so nothing else in the file changes. -> True, or False when this file has
+    no Lcl Translation to move (then nothing is written). turn=True first turns every root model half a turn around the vertical axis through
+    the origin (its front goes to the other side): its translation is turned and the half turn is added to its PreRotation."""
+    top = {n.name: n for n in _fbx_parse(src)}
+    unit, up = 1.0, 1
+    gs = top.get('GlobalSettings')
+    if gs is not None and gs.find('Properties70'):
+        for q in gs.find('Properties70')[0].kids:
+            if q.props and q.props[0] == 'UnitScaleFactor': unit = float(q.props[4])
+            if q.props and q.props[0] == 'UpAxis': up = int(q.props[4])
+    k = 100.0 / unit                          # metres -> file units
+    obj = top['Objects']
+    models = {m.props[0]: m for m in obj.find('Model')}
+    parent = {}
+    for c in top['Connections'].find('C'):
+        if len(c.props) >= 3 and c.props[0] == 'OO':
+            parent[c.props[1]] = c.props[2]
+    shift = (dx * k, dy * k, dz * k) if up == 1 else (dx * k, -dz * k, dy * k)
+    flip = (-1.0, 1.0, -1.0) if up == 1 else (-1.0, -1.0, 1.0)         # half a turn around the up axis
+    turnm = _rot((0, 180, 0)) if up == 1 else _rot((0, 0, 180))
+    data = bytearray(open(src, 'rb').read())
+    done = 0
+    for mid, m in models.items():
+        if parent.get(mid) in models:         # a child follows its parent
+            continue
+        hit = False
+        kids = (m.find('Properties70') or N0)[0].kids
+        for q in kids:
+            if q.props and q.props[0] == 'Lcl Translation' and len(q.doff) >= 3:
+                for i in range(3):
+                    pos = q.doff[4 + i]
+                    old = q.props[4 + i] * (flip[i] if turn else 1.0)
+                    struct.pack_into('<d', data, pos, old + shift[i])
+                hit = True
+        if turn and hit:
+            pre = [q for q in kids if q.props and q.props[0] == 'PreRotation' and len(q.doff) >= 3]
+            if not pre:
+                return False
+            R = turnm @ _rot(pre[0].props[4:7])
+            if abs(R[2, 0]) < 0.999999:
+                e = (np.arctan2(R[2, 1], R[2, 2]), np.arcsin(-R[2, 0]), np.arctan2(R[1, 0], R[0, 0]))
+            else:
+                e = (np.arctan2(-R[1, 2], R[1, 1]), np.arcsin(-R[2, 0]), 0.0)
+            e = [float(np.degrees(a)) for a in e]
+            if np.abs(_rot(e) - R).max() > 1e-6:
+                return False
+            for i in range(3):
+                struct.pack_into('<d', data, pre[0].doff[4 + i], e[i])
+        if not hit:
+            return False
+        done += 1
+    if not done:
+        return False
+    with open(dst, 'wb') as f:
+        f.write(data)
+    return True
+
+
+def fbx_world_mesh(path):
+    """The mesh of a binary .fbx the way the game reads it (SGFbxParser): every model's geometry through its geometric, local and parent
+    transforms and the file's axes and unit, then x mirrored for Unity. Polygons are fanned into triangles.
+    -> {'v','n','uv' (welded corners), 't' (triangles, the game's winding)} or None when the file has something this reader does not know."""
+    top = {n.name: n for n in _fbx_parse(path)}
+    gs = top.get('GlobalSettings')
+    gp = {}
+    if gs is not None and gs.find('Properties70'):
+        for q in gs.find('Properties70')[0].kids:
+            if q.props and len(q.props) >= 5:
+                gp[q.props[0]] = q.props[4]
+    unit = float(gp.get('UnitScaleFactor', 1.0)) * 0.01
+    A = np.zeros((3, 3))
+    A[0, int(gp.get('CoordAxis', 0))] = int(gp.get('CoordAxisSign', 1)) * unit
+    A[1, int(gp.get('UpAxis', 1))] = int(gp.get('UpAxisSign', 1)) * unit
+    A[2, int(gp.get('FrontAxis', 2))] = int(gp.get('FrontAxisSign', 1)) * unit
+    obj = top['Objects']
+    models = {m.props[0]: m for m in obj.find('Model')}
+    parent = {}
+    for c in top['Connections'].find('C'):
+        if len(c.props) >= 3 and c.props[0] == 'OO':
+            parent[c.props[1]] = c.props[2]
+
+    def props(m):
+        return {q.props[0]: [float(x) for x in q.props[4:7]] for q in (m.find('Properties70') or N0)[0].kids if len(q.props) >= 7}
+
+    def local(m):
+        pr = props(m)
+        for odd in ('RotationPivot', 'ScalingPivot', 'RotationOffset', 'ScalingOffset', 'PostRotation'):
+            if any(abs(x) > 1e-9 for x in pr.get(odd, [0, 0, 0])):
+                raise ValueError('pivots are not supported')
+        L = np.eye(4)
+        L[:3, :3] = _rot(pr.get('PreRotation', [0, 0, 0])) @ _rot(pr.get('Lcl Rotation', [0, 0, 0])) @ np.diag(pr.get('Lcl Scaling', [1, 1, 1]))
+        L[:3, 3] = pr.get('Lcl Translation', [0, 0, 0])
+        return L, pr
+
+    def world(m):
+        L, pr = local(m)
+        par = models.get(parent.get(m.props[0]))
+        return (world(par)[0] @ L if par is not None else L), pr
+
+    V, N, UV, T = [], [], [], []
+    welded = {}
+    for g in obj.find('Geometry'):
+        vs, pv = g.find('Vertices'), g.find('PolygonVertexIndex')
+        m = models.get(parent.get(g.props[0]))
+        if not vs or not pv or m is None:
+            continue
+        W, pr = world(m)
+        G = np.eye(4)
+        G[:3, :3] = _rot(pr.get('GeometricRotation', [0, 0, 0])) @ np.diag(pr.get('GeometricScaling', [1, 1, 1]))
+        G[:3, 3] = pr.get('GeometricTranslation', [0, 0, 0])
+        M3 = A @ (W @ G)[:3, :3]
+        Mt = A @ (W @ G)[:3, 3]
+        det = float(np.linalg.det(M3))
+        NM = np.linalg.inv(M3).T
+        if det < 0:
+            NM = -NM
+        vert = np.asarray(vs[0].props[0], np.float64).reshape(-1, 3)
+        idx = np.asarray(pv[0].props[0], np.int64)
+        def layer(name, key, ikey):
+            ln = g.find(name)
+            if not ln:
+                return None
+            ln = ln[0]
+            data = ln.find(key)
+            if not data:
+                return None
+            mp = (ln.find('MappingInformationType') or [None])[0]
+            ref = (ln.find('ReferenceInformationType') or [None])[0]
+            ix = ln.find(ikey)
+            return (np.asarray(data[0].props[0], np.float64), mp.props[0] if mp else 'ByPolygonVertex',
+                    np.asarray(ix[0].props[0], np.int64) if ix and ref is not None and ref.props[0] == 'IndexToDirect' else None)
+        nl, ul = layer('LayerElementNormal', 'Normals', 'NormalsIndex'), layer('LayerElementUV', 'UV', 'UVIndex')
+        def look(lay, polyvert, point, poly):
+            arr, mp, ix = lay
+            i = {'AllSame': 0, 'ByPolygon': poly, 'ByVertice': point, 'ByVertex': point}.get(mp, polyvert)
+            return int(ix[i]) if ix is not None else i
+        start, poly = 0, 0
+        ends = np.nonzero(idx < 0)[0]
+        for k in ends:
+            ids = [int(idx[i]) if i != k else int(~idx[i]) for i in range(start, k + 1)]
+            if len(ids) >= 3:
+                cs = []
+                for off, pt in enumerate(ids):
+                    pos = M3 @ vert[pt] + Mt
+                    pos = np.array([-pos[0], pos[1], pos[2]])
+                    if nl is not None:
+                        j = look(nl, start + off, pt, poly)
+                        nn = NM @ nl[0][j * 3:j * 3 + 3]
+                        ln_ = np.linalg.norm(nn)
+                        nn = nn / ln_ if ln_ > 0 else nn
+                        nn = np.array([-nn[0], nn[1], nn[2]])
+                    else:
+                        nn = None
+                    if ul is not None:
+                        j = look(ul, start + off, pt, poly)
+                        uv = ul[0][j * 2:j * 2 + 2]
+                    else:
+                        uv = np.zeros(2)
+                    cs.append((pos, nn, uv))
+                if cs[0][1] is None:                      # no normals in the file: the face's own
+                    fn = np.zeros(3)
+                    for a_, b_ in zip(cs, cs[1:] + cs[:1]):
+                        fn += np.cross(a_[0], b_[0])
+                    ln_ = np.linalg.norm(fn)
+                    fn = -fn / ln_ if ln_ > 0 else fn
+                    cs = [(c[0], fn, c[2]) for c in cs]
+                ids_w = []
+                for pos, nn, uv in cs:
+                    key = tuple(np.round(np.concatenate([pos, nn, uv]), 5))
+                    if key not in welded:
+                        welded[key] = len(V)
+                        V.append(pos); N.append(nn); UV.append(uv)
+                    ids_w.append(welded[key])
+                for i in range(1, len(ids_w) - 1):
+                    a_, b_, c_ = ids_w[0], ids_w[i], ids_w[i + 1]
+                    T.append((a_, b_, c_) if det < 0 else (a_, c_, b_))
+            start, poly = k + 1, poly + 1
+    if not T:
+        return None
+    return {'v': np.array(V), 'n': np.array(N), 'uv': np.array(UV), 't': np.array(T, np.int64)}
+
+
+def own_centre(paths):
+    """Where the middle of the building is on the ground, in metres from the model's origin (x, z), from the non-LOD models; None if unknown."""
+    lo = hi = None
+    for f in paths:
+        b = fbx_bounds(f)
+        if b is None:
+            return None
+        lo = b[0] if lo is None else np.minimum(lo, b[0])
+        hi = b[1] if hi is None else np.maximum(hi, b[1])
+    if lo is None:
+        return None
+    return float((lo[0] + hi[0]) / 2), float((lo[2] + hi[2]) / 2)
+
+
+def _own_picture_index(pictures, folders):
+    """Every picture the creator gave (and the ones lying beside his models): lower-case file name without extension -> path."""
+    idx = {}
+    for path in list(pictures or []):
+        if path and os.path.isfile(path):
+            idx.setdefault(os.path.splitext(os.path.basename(path))[0].lower(), path)
+    for folder in folders:
+        try:
+            for n in sorted(os.listdir(folder)):
+                stem, ext = os.path.splitext(n)
+                if ext.lower() in _IMG_EXT:
+                    idx.setdefault(stem.lower(), os.path.join(folder, n))
+        except OSError:
+            pass
+    return idx
+
+
+def _own_maps(idx, stem):
+    """The CS1 rule: the name before the '_' is the mesh's name, the letter after it the kind of map (_d diffuse, _a alpha, _s specular,
+    _n normal, _i illumination). -> dict albedo/alpha/mask/normal/lights (the ones found for this mesh)."""
+    out = {}
+    for key, toks in _TOKENS.items():
+        if key == 'icon':
+            continue
+        for tok in toks:
+            if stem.lower() + tok in idx:
+                out[key] = idx[stem.lower() + tok]
+                break
+    return out
+
+
+def add_own_building(meshes, pictures, name, category, width, depth, height, tags='', icon=None, glow=(18.5, 6.0),
+                     anim=(8, 60.0, 'across'), turn=False, log=print):
+    """A building the creator modelled himself, in the CS1 way: written into his own mod as the files CSMzoned reads.
+    meshes: {'opaque': [.fbx], 'glass': [.fbx], 'glow': [.fbx], 'anim': [.fbx]} (transparent, additive and animated meshes each get the
+    effect the row says). pictures: any number of picture files, matched to the meshes by name: <mesh>_d diffuse, _a alpha, _s specular,
+    _n normal, _i illumination (a mesh <name>_LOD is the far model of <name> and takes <name>_LOD_d ...).
+    glow: (on, off) hours of the additive meshes. anim: (frames, cycles per minute, 'across' | 'down') of the animated meshes.
+      CS1Textures\\<item>_p<k>.fbx, <item>_parts.txt + texture sets (the creator's meshes as they are), <item>_lod.fbx, <item>_zoned.txt
+      Source\\<item>.json + Source\\<item>\\<item>.fbx   the prop the game places (a thin slab on the footprint), like a converted building
+    -> item name."""
+    if category not in CATEGORIES:
+        raise ValueError('Pick what the building is (Residential, Hospital...).')
+    lods, parts = [], []
+    for kind in ('opaque', 'glass', 'glow', 'anim'):
+        for f in (meshes or {}).get(kind) or []:
+            if not f or not os.path.isfile(f) or not f.lower().endswith('.fbx'):
+                raise ValueError('Not an .fbx file: ' + str(f))
+            stem = os.path.splitext(os.path.basename(f))[0]
+            (lods if stem.lower().endswith('_lod') else parts).append(dict(kind=kind, fbx=f, stem=stem))
+    if not parts:
+        raise ValueError('Pick at least one model (.fbx) for the building.')
+    if not (width and depth and height):          # not given: read from the models
+        got = own_size([p['fbx'] for p in parts])
+        if got is None:
+            raise ValueError('The size of the building could not be read from the models: enter width, depth and height (metres).')
+        width, depth, height = got
+        log(f'  size read from the models: {width:.1f} x {depth:.1f} m, {height:.1f} m high')
+    width, depth, height = float(width), float(depth), float(height)
+    if min(width, depth, height) <= 0:
+        raise ValueError('Width, depth and height must be larger than 0 (metres).')
+    idx = _own_picture_index(pictures, sorted({os.path.dirname(p['fbx']) for p in parts + lods}))
+    for p in parts + lods:
+        p['maps'] = _own_maps(idx, p['stem'])
+    missing = [p['stem'] + '_d' for p in parts if p['kind'] != 'glass' and 'albedo' not in p['maps']]
+    if missing:
+        raise ValueError('No colour picture found for: ' + ', '.join(missing) + '. A picture is matched to its mesh by name: <mesh>_d (diffuse), '
+                         '_a alpha, _s specular, _n normal, _i illumination.')
+    global _OWN_NAME
+    prev_name, _OWN_NAME = _OWN_NAME, ((str(name or '').strip() or None) if per_building() else None)
+    try:
+        with own_scope():
+            return _add_own_building_body(meshes, pictures, name, category, width, depth, height, tags, icon, glow, anim, turn, log,
+                                          idx, parts, lods)
+    finally:
+        _OWN_NAME = prev_name
+
+
+def _add_own_building_body(meshes, pictures, name, category, width, depth, height, tags, icon, glow, anim, turn, log, idx, parts, lods):
+    if True:
+        folder = ensure_mod(log)
+        item = item_name(name)
+        tex = os.path.join(folder, 'CS1Textures')
+        src = os.path.join(folder, 'Source', item)
+        os.makedirs(tex, exist_ok=True)
+        os.makedirs(src, exist_ok=True)
+        _clean_item(tex, item)
+        top = int(SET['max_texture'])
+        sets, plines = {}, []
+        first_albedo = None
+        cen = own_centre([p['fbx'] for p in parts])            # the building's middle, so it stands on its lot
+        if cen is not None and (turn or max(abs(cen[0]), abs(cen[1])) > 0.5):
+            ok = True
+            for f in [p['fbx'] for p in parts + lods]:
+                try:
+                    ok = ok and fbx_recentre(f, os.devnull, 0, 0, turn)
+                except Exception:
+                    ok = False
+            if not ok:
+                log('  the models could not be centred' + (' and turned' if turn else '') + ': the building may stand beside its lot' + (' or face the wrong way' if turn else ''))
+                cen = None
+        else:
+            cen = None
+        if cen:
+            log(f'  centring the building on its lot (moved {-cen[0]:.1f} m across, {-cen[1]:.1f} m deep)' + ('; front turned to the other side' if turn else ''))
+        # turning about the origin sends the middle to minus itself: the move back is the middle itself
+        sx, sz = ((cen[0], cen[1]) if turn else (-cen[0], -cen[1])) if cen else (0, 0)
+        def put(src_f, dst_f):
+            if not (cen and fbx_recentre(src_f, dst_f, sx, sz, turn)):
+                shutil.copyfile(src_f, dst_f)
+        foot_box, lift = None, 0.0
+        nk = 0                                                  # the number of the next part file (a glass mesh can become several)
+        for p in parts:
+            k = nk
+            nk += 1
+            put(p['fbx'], os.path.join(tex, f'{item}_p{k}.fbx'))
+            m, kind = p['maps'], p['kind']
+            mesh = f'{item}_p{k}.fbx'
+            if kind == 'glass':
+                r, g, b, a = 0.55, 0.7, 0.78, 0.35
+                cutmask = None
+                alp = m.get('alpha') if m.get('alpha') and os.path.isfile(m['alpha']) else None
+                if alp:
+                    # alpha picture read where the mesh lies on it.
+                    al_full = _gray(alp, (256, 256))
+                    dif = None
+                    if 'albedo' in m:
+                        dif = np.asarray(Image.open(m['albedo']).convert('RGB').resize((256, 256), Image.LANCZOS), np.float32) / 255.0
+                    P = None
+                    try:
+                        P = fbx_world_mesh(os.path.join(tex, mesh))
+                    except Exception as ex:
+                        log(f'  {p["stem"]}: mesh not read for the alpha picture ({ex})')
+                    if P is not None:
+                        rng = np.random.RandomState(7)
+                        bw = rng.dirichlet((1, 1, 1), 12)
+                        tuv = np.asarray(P['uv'], np.float64)[np.asarray(P['t'], np.int64)]
+                        pts = (np.einsum('sk,tkc->tsc', bw, tuv) % 1.0).reshape(-1, 2)
+                        iy = ((1.0 - pts[:, 1]) * 256).astype(int) % 256
+                        ix = (pts[:, 0] * 256).astype(int) % 256
+                        a_s = al_full[iy, ix]
+                        rgb_s = dif[iy, ix] if dif is not None else None
+                    else:
+                        a_s = al_full.reshape(-1)
+                        rgb_s = dif.reshape(-1, 3) if dif is not None else None
+                    low = a_s < 0.5
+                    if P is not None and 0.03 < float(low.mean()) < 0.97:
+                        # two kinds of texel: the bigger one is the pane (clear), the smaller one is the frame/clamp/lattice (solid)
+                        small_low = bool(low.mean() < 0.5)
+                        maj = ~low if small_low else low
+                        am = float(a_s[maj].mean())
+                        a = float(np.clip(min(am, 1.0 - am), 0.05, 0.95))
+                        if rgb_s is not None:
+                            r, g, b = (float(x) for x in rgb_s[maj].mean(0))
+                        cutmask = (al_full < 0.5) if small_low else (al_full >= 0.5)
+                    else:
+                        a = float(np.clip(float(a_s.mean()), 0.05, 0.95))
+                        if rgb_s is not None:
+                            r, g, b = (float(x) for x in rgb_s.mean(0))
+                elif 'albedo' in m:
+                    t = glass_tint(cs1_style_maps(m['albedo'], None, None, None, None, 'opaque', top)[5])
+                    r, g, b, a = t['r'], t['g'], t['b'], t['a']
+                r, g, b, a = round(r, 3), round(g, 3), round(b, 3), round(a, 2)
+                plines.append(['P', 'glass', mesh, '-', repr(float(r)), repr(float(g)), repr(float(b)), repr(float(a)), '-', '-'])
+                note = ''
+                if cutmask is not None and P is not None:
+                    # the frames are the same mesh as a cut-out, a hair in front of the pane
+                    # a hair in front of the pane on whichever side it is seen from: one copy each way, the far one turned round
+                    nP, tP = np.asarray(P['n'], np.float64), np.asarray(P['t'], np.int64)
+                    nv = len(P['v'])
+                    cv, cn, cuv, ct = _compact(np.vstack([P['v'] + nP * 0.02, P['v'] - nP * 0.02]), np.vstack([nP, -nP]),
+                                               np.vstack([P['uv'], P['uv']]), np.vstack([tP, tP[:, ::-1] + nv]))
+                    kk = nk
+                    nk += 1
+                    cs2fbx.write_mesh_fbx(os.path.join(tex, f'{item}_p{kk}.fbx'), f'{item}_P{kk}', cv, ct, cn, cuv, material=False)
+                    tmp = os.path.join(tex, f'_cutmask_{kk}.png')
+                    Image.fromarray((cutmask * 255).astype(np.uint8)).resize(Image.open(m['albedo']).size, Image.NEAREST).save(tmp)
+                    try:
+                        a1, n1, m1, cut1, e1, _t = cs1_style_maps(m['albedo'], m.get('normal'), m.get('mask'), tmp, m.get('lights'), 'cut', top)
+                    finally:
+                        os.remove(tmp)
+                    sid, names = _own_set(tex, item, (a1, n1, m1, e1), top)
+                    sets[sid] = names
+                    plines.append(['P', 'cut' if cut1 else 'main', f'{item}_p{kk}.fbx', sid, '0', '0', '0', '0', '-', '-'])
+                    note = f', plus its opaque frames ({int(cutmask.mean() * 100)} % of the picture)'
+                log(f'  {p["stem"]}: glass, tint {r:.2f} {g:.2f} {b:.2f}, opacity {a:.2f}{note}' + ('' if 'albedo' in m else ' (no colour picture: the default glass colour)') + (' (alpha picture)' if alp else ''))
+                continue
+            first_albedo = first_albedo or m['albedo']
+            glowp, uvp = '-', '-'
+            if kind == 'glow':
+                im = Image.open(m['albedo'])
+                im.load()
+                a1, e1 = _own_glow_images(_resize(im.convert('RGBA'), top))
+                n1 = m1 = None
+                cut = True
+                glowp = '%g:%g:%g' % (float(glow[0]), float(glow[1]), 1.0)
+            else:
+                a1, n1, m1, cut, e1, _t = cs1_style_maps(m['albedo'], m.get('normal'), m.get('mask'), m.get('alpha'), m.get('lights'), kind, top)
+                if kind == 'anim':
+                    frames, cpm, direction = int(anim[0]), float(anim[1]), anim[2]
+                    if frames < 2:
+                        raise ValueError('Animated meshes need at least 2 frames.')
+                    step = 1.0 / frames
+                    uvp = '%g:%g:%g:%g' % (step if direction == 'across' else 0.0, -step if direction == 'down' else 0.0, frames, cpm)
+            sid, names = _own_set(tex, item, (a1, n1, m1, e1), top)
+            sets[sid] = names
+            plines.append(['P', 'cut' if cut else 'main', mesh, sid, '0', '0', '0', '0', glowp, uvp])
+            log(f'  {p["stem"]}: ' + {'opaque': 'opaque', 'glow': 'additive (glows at night)', 'anim': 'animated'}[kind]
+                + (', cut-out' if cut and kind != 'glow' else '') + (', night lights' if e1 is not None and kind != 'glow' else ''))
+        # the ground under the building, by the converter's own rule (the Footprint layer, or the rectangle slab)
+        try:
+            gms = []
+            for ln in plines:
+                if ln[0] == 'P' and ln[1] in ('main', 'cut') and ln[2].endswith('.fbx'):
+                    W = fbx_world_mesh(os.path.join(tex, ln[2]))
+                    if len(W['t']):
+                        gms.append((np.asarray(W['v'], np.float64), np.asarray(W['t'], np.int64)))
+            if gms:
+                main_v = max((g_[0] for g_ in gms), key=len)
+                gm = ground_map(gms, main_v)
+                foot = None
+                if SET.get('footprint', False) and gm is not None:
+                    try:
+                        gm['g'] = close_dug(gm['g'])
+                        foot = footprint_layer(gm, log)
+                    except Exception as ex:
+                        log(f'  footprint skipped: {ex}')
+                fm = None
+                if foot is not None:
+                    gm, ring = _pad_gm(gm, foot[2], FOOT_RING)
+                    for _ in range(FOOT_RING):
+                        pad = np.pad(ring, 1, constant_values=False)
+                        h_, w_ = ring.shape
+                        ring = np.any(np.stack([pad[1 + dz:1 + dz + h_, 1 + dx:1 + dx + w_] for dz in (-1, 0, 1) for dx in (-1, 0, 1)]), axis=0)
+                    gm['hull1'] = np.pad(foot[2], FOOT_RING, constant_values=False)
+                    gm['cover'] = gm['model_cover'] | ring
+                    gm['lift'] = lift = FOOT_LIFT
+                    fm, fset, foot_box = foot[0], footprint_set(), foot[1]
+                dug = write_ground(folder, item, gm, log)
+                if foot is not None and len(foot) > 3 and foot[3] is not None:
+                    with open(os.path.join(tex, item + '_outline.txt'), 'w', encoding='utf-8', newline='\n') as f:
+                        for q in foot[3]:
+                            f.write(f'{float(q[0]):.3f}\t{float(q[1]):.3f}\n')
+                if fm is None:
+                    fm = foundation_from_map(gm) if dug else foundation_mesh(main_v)
+                    fset = foundation_set()
+                if fm is not None:
+                    fa, fn_, fmk = fset[:3]
+                    sid, names = _own_set(tex, item, (fa, fn_, fmk, None), top)
+                    sets[sid] = names
+                    fkk = nk
+                    nk += 1
+                    fv, fnn, fuv, ft = _compact(fm[0], fm[1], fm[2], fm[3])
+                    cs2fbx.write_mesh_fbx(os.path.join(tex, f'{item}_p{fkk}.fbx'), f'{item}_P{fkk}', fv, ft, fnn, fuv, material=False)
+                    # the footprint layer is the building's own ground: the layer itself keeps its height, everything else stands on it
+                    if lift:
+                        for ln in plines:
+                            if ln[0] == 'P' and ln[2].endswith('.fbx'):
+                                fp_ = os.path.join(tex, ln[2])
+                                if not fbx_recentre(fp_, fp_, 0, 0, False, lift):       # no model offset to move: the mesh is rewritten, raised
+                                    W = fbx_world_mesh(fp_)
+                                    rv, rn, ruv, rt = _compact(np.asarray(W['v']) + np.array([0.0, lift, 0.0]), W['n'], W['uv'], W['t'])
+                                    cs2fbx.write_mesh_fbx(fp_, os.path.splitext(ln[2])[0], rv, rt, rn, ruv, material=False)
+                    plines.append(['P', 'main', f'{item}_p{fkk}.fbx', sid, '0', '0', '0', '0', '-', '-'])
+                    log('  ground: ' + ('footprint layer' if foot is not None else 'paved block') + ' under the building' + (' (floors dug)' if dug else ''))
+        except Exception as ex:
+            log(f'  ground layer skipped: {ex}')
+        # the far model: the _LOD mesh of the biggest opaque mesh it belongs to
+        lod = None
+        if lods:
+            def weight(l):
+                base = l['stem'][:-4].lower()
+                match = [os.path.getsize(p['fbx']) for p in parts if p['kind'] == 'opaque' and p['stem'].lower() == base]
+                return max(match) if match else -1
+            lod = max(lods, key=weight)
+            if 'albedo' not in lod['maps']:
+                log(f'  far model {lod["stem"]}: no picture {lod["stem"]}_d found, not used')
+                lod = None
+        if lod:
+            put(lod['fbx'], os.path.join(tex, item + '_lod.fbx'))
+            if lift:
+                fbx_recentre(os.path.join(tex, item + '_lod.fbx'), os.path.join(tex, item + '_lod.fbx'), 0, 0, False, lift)
+            lm = lod['maps']
+            la, ln_, lmk, lcut, le, _t = cs1_style_maps(lm['albedo'], lm.get('normal'), lm.get('mask'), lm.get('alpha'), lm.get('lights'), 'opaque', top)
+            names = {}
+            for key, im in (('albedo', la), ('normal', ln_), ('mask', lmk), ('emit', le)):
+                names[key] = '-' if im is None else f'{item}_lod_{key}.png'
+                if im is not None:
+                    im.save(os.path.join(tex, names[key]))
+            plines.append(['L', item + '_lod.fbx', names['albedo'], names['normal'], names['mask'], names['emit'], '1' if lcut else '0'])
+            log(f'  far model (LOD): {lod["stem"]}' + (f' ({len(lods) - 1} other _LOD mesh(es) not used: one building has one far model)' if len(lods) > 1 else ''))
+        elif lods:
+            pass
+        with open(os.path.join(tex, item + '_parts.txt'), 'w', encoding='utf-8', newline='\n') as f:
+            for ln in plines:
+                f.write('\t'.join(ln) + '\n')
+            for sid, n in sets.items():
+                f.write('\t'.join(['S', sid, n['albedo'], n['normal'], n['mask'], n['emit']]) + '\n')
+        # the prop the game places: a thin slab on the footprint (the visible building is what CSMzoned draws)
+        hx, hz = width / 2.0, depth / 2.0
+        corners = np.array([[x, y, z] for x in (-hx, hx) for y in (0.0, height) for z in (-hz, hz)], np.float64)
+        pv, pt, pn, puv = proxy_mesh(corners, foot_box)
+        _save_box(os.path.join(folder, 'Source', item), foot_box)
+        sc = float(SET['fbx_scale'])
+        cs2fbx.write_mesh_fbx(os.path.join(src, item + '.fbx'), item, pv * sc, pt, pn, puv)
+        with open(os.path.join(folder, 'Source', item + '.json'), 'w', encoding='utf-8') as f:
+            json.dump({'name': item, 'category': 'prop', 'values': [
+                {'key': 'mesh', 'value': f'{item}/{item}.fbx'},
+                {'key': 'size', 'value': str(size_class((width, height, depth)))},
+                {'key': 'placeable', 'value': 'true'},
+                {'key': 'decoration', 'value': 'false'},
+            ]}, f, indent=2)
+        label = re.sub(r'\s+', ' ', str(name)).strip() or item
+        with open(os.path.join(tex, item + '_zoned.txt'), 'w', encoding='utf-8', newline='\n') as f:
+            f.write(f'category\t{category}\nlabel\t{label}\nwidth\t{width:.1f}\ndepth\t{depth:.1f}\nheight\t{height:.1f}\ncs1class\t\n')
+            tg = ' '.join(t for t in re.split(r'[\s,;]+', tags or '') if t)
+            if tg:
+                f.write('tags\t' + tg + '\n')
+        icon = icon if icon and os.path.isfile(icon) else idx.get(item.lower() + '_icon')
+        if icon:
+            try:
+                im = Image.open(icon).convert('RGBA')
+                im.thumbnail((256, 256), Image.LANCZOS)
+                canvas = Image.new('RGBA', (256, 256), (0, 0, 0, 0))
+                canvas.paste(im, ((256 - im.size[0]) // 2, (256 - im.size[1]) // 2))
+                canvas.save(os.path.join(tex, item + '_icon.png'))
+            except Exception as ex:
+                log(f'  icon: not used ({ex})')
+        preview = os.path.join(folder, 'preview.png')
+        if not os.path.isfile(preview):
+            try:
+                ic = os.path.join(tex, item + '_icon.png')
+                if os.path.isfile(ic):          # the building's own picture, centred on a calm dark square
+                    im = Image.open(ic).convert('RGBA')
+                    sq = Image.new('RGBA', (512, 512), (13, 38, 48, 255))
+                    im = im.resize((448, 448), Image.LANCZOS)
+                    sq.alpha_composite(im, (32, 32))
+                    sq.convert('RGB').save(preview)
+                elif first_albedo:
+                    Image.open(first_albedo).convert('RGB').resize((512, 512)).save(preview)
+            except Exception as ex:
+                log(f'  preview picture: not made ({ex})')
+        log(f'  -> {category} "{label}": {width:.0f} x {depth:.0f} m, {height:.0f} m high, {len(parts)} mesh(es), in mod "{os.path.basename(folder)}"')
+        return item
+
+
 def _clean_item(tex, item):
     pat = re.compile('^' + re.escape(item) + r'_(p\d+\.fbx|t[0-9a-f]{8}_(albedo|normal|mask|emit|tint|emit_v\d)\.png|colors\.txt|model\.fbx|glass\.fbx|glass\.json|lod\.fbx|lod_(albedo|normal|mask|emit)\.png|'
                      r'albedo\.png|normal\.png|mask\.png|ground\.txt|icon\.png|parts\.(json|txt))$')
@@ -3404,8 +4317,18 @@ def write_lod(folder, item, name, work_folder, log):
 
 
 def _convert_crp(path, cs1_key=None, log=print):
+    global _OWN_NAME
+    prev = _OWN_NAME
+    try:
+        return _convert_crp_body(path, cs1_key, log)
+    finally:
+        _OWN_NAME = prev
+
+
+def _convert_crp_body(path, cs1_key=None, log=print):
+    global _OWN_NAME
     started = time.time() - 2
-    folder = ensure_mod(log)
+    folder = None if (own_mod() and per_building() and not _OWN_NAME) else ensure_mod(log)      # own mod: the building's own mod, made once its name is known
     _captured.clear()
     _PKGS.clear()
     _PARTS.clear()
@@ -3419,6 +4342,15 @@ def _convert_crp(path, cs1_key=None, log=print):
         log(f'  {name}: no main mesh came out')
         return None
     item = item_name(name)
+    if folder is None:
+        label0 = name
+        try:
+            with open(os.path.join(work_folder, 'source.json'), encoding='utf-8') as f:
+                label0 = json.load(f).get('asset') or name
+        except Exception:
+            pass
+        _OWN_NAME = (str(label0).strip() or name)
+        folder = ensure_mod(log)
     _LOT.clear(); _LOT.update(read_lot(path, log))
     os.makedirs(os.path.join(folder, 'Source', item), exist_ok=True)
     parts, arrays, sets = write_parts(folder, item, log, _captured[name][0])
@@ -3441,6 +4373,18 @@ def _convert_crp(path, cs1_key=None, log=print):
     if os.path.isfile(src_json):
         shutil.copy2(src_json, os.path.join(folder, 'Source', item, 'source.json'))
     preview = os.path.join(folder, 'preview.png')
+    if own_mod() and not os.path.isfile(preview):
+        try:                                  # the building's own picture, kept in proportion, on a calm dark square
+            ic = os.path.join(folder, 'CS1Textures', item + '_icon.png')
+            if os.path.isfile(ic):
+                im = Image.open(ic).convert('RGBA')
+                k = min(448 / im.size[0], 448 / im.size[1])
+                im = im.resize((max(1, round(im.size[0] * k)), max(1, round(im.size[1] * k))), Image.LANCZOS)
+                sq = Image.new('RGBA', (512, 512), (13, 38, 48, 255))
+                sq.alpha_composite(im, ((512 - im.size[0]) // 2, (512 - im.size[1]) // 2))
+                sq.convert('RGB').save(preview)
+        except Exception as ex:
+            log(f'  preview picture: not made ({ex})')
     if not os.path.isfile(preview) and sets:
         next(v for k, v in sets.items() if k not in (FOUNDATION_SET, FOOTPRINT_SET))[0].convert('RGB').resize((512, 512)).save(preview)
     log(f'  -> {"building" if zoned() else "prop"} "{item}": {size[0]:.0f} x {size[2]:.0f} m, {size[1]:.0f} m high'
@@ -3514,8 +4458,33 @@ def rewrite_all(scale):
             emit_parts(folder, item, [None] * sum(1 for k in d.files if k.startswith('uv')), {k: d[k] for k in d.files}, scale)
 
 
+_TOUCHED = []          # own mods written to in this run (one mod per building): only these are built
+
+
 def build(log=print):
-    """Builds every item; if the game reads the models at the wrong scale, fixes it once and builds again."""
+    """Builds every item; if the game reads the models at the wrong scale, fixes it once and builds again.
+    Own mods (one per building): each mod written to in this run is built on its own."""
+    global _OWN_NAME
+    if not own_mod():
+        return _build_one(log)
+    folders = [f for f in _TOUCHED if os.path.isdir(os.path.join(f, 'Source'))]
+    if not folders:
+        log('Nothing to build: no mod of yours was written to.')
+        return False
+    ok_all = True
+    prev = _OWN_NAME
+    try:
+        for f in folders:
+            _OWN_NAME = os.path.basename(f)
+            log(f'Building the mod "{_OWN_NAME}"...')
+            ok_all = bool(_build_one(log)) and ok_all
+    finally:
+        _OWN_NAME = prev
+        del _TOUCHED[:]
+    return ok_all
+
+
+def _build_one(log=print):
     rewrite_all(float(SET['fbx_scale']))          # footprint blocks follow the current shape rules for every item
     rep = run_build(log)
     if rep is None:

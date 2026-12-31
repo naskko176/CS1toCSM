@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.IO;
 using System.Reflection;
 using HarmonyLib;
@@ -45,7 +46,7 @@ namespace CS1Zoned
             if (owner != null)
             {
                 duplicate = true;
-                Log($"Another copy of CS1 Zoned is already running ({owner}); this copy ({version}, {Folder}) stays idle.");
+                Log($"Another copy of CSMzoned is already running ({owner}); this copy ({version}, {Folder}) stays idle.");
                 return;
             }
             AppDomain.CurrentDomain.SetData(OwnerKey, version + " in " + Folder);
@@ -67,7 +68,7 @@ namespace CS1Zoned
             try
             {
                 Look look = LookFor(id);
-                if (look == null || look.parts.Count == 0) return false;
+                if (look == null || look.parts.Count == 0) return ForeignBounds(id, out b);
                 bool first = true;
                 foreach (var p in look.parts)
                 {
@@ -88,7 +89,7 @@ namespace CS1Zoned
             lastPropCount = -1;
             texDirs.Clear();
             Apply();
-            new GameObject("CS1 Zoned watcher").AddComponent<Watcher>();
+            new GameObject("CSMzoned watcher").AddComponent<Watcher>();
             try { TestLots.SceneReady(); } catch (Exception ex) { LogWarning("Real buildings: " + ex.Message); }
             try { PanelSetup(); } catch (Exception ex) { LogWarning("Panel: " + ex.Message); }
         }
@@ -138,6 +139,12 @@ namespace CS1Zoned
                     break;
                 }
             }
+            if (d == null && k > 0)
+            {
+                // a prop of another mod that the player has zoned: its own small folder under the settings (only a _zoned.txt and a picture)
+                string fd = Path.Combine(ForeignRoot, id.Substring(0, k));
+                if (File.Exists(Path.Combine(fd, id.Substring(k + 1) + "_zoned.txt"))) d = fd;
+            }
             texDirs[id] = d;
             return d;
         }
@@ -156,7 +163,7 @@ namespace CS1Zoned
                 {
                     string id;
                     try { id = SGModManager.GetPropID(i); } catch { continue; }
-                    if (!Mine(id)) continue;
+                    if (!Mine(id) || IsForeignId(id)) continue;
                     if (defs[i]?.prefab == null) continue;
                     if (vpig) prefabItem[defs[i].prefab] = id;
                     else Attach(defs[i].prefab, id);
@@ -377,7 +384,7 @@ namespace CS1Zoned
                 }
                 if (found) { cursor = bestCursor; snapTurn = bestRot - rot; }
             }
-            catch (Exception ex) { Debug.LogWarning("CS1 Zoned: edge snapping failed: " + ex.Message); }
+            catch (Exception ex) { Debug.LogWarning("CSMzoned: edge snapping failed: " + ex.Message); }
         }
 
         static bool IsOursCollider(Collider c)
@@ -392,6 +399,109 @@ namespace CS1Zoned
         // Ctrl+X while placing a building: it is put down wherever the cursor is, over other buildings too (dense neighbourhoods).
         // Lasts for this one building.
         public static bool force;
+
+        // ---- Height of one placed building's visible parts (Ctrl+X, then PageUp / PageDown): for the odd building that stands too high or too low.
+        // Only what is drawn moves. The height the building is placed at, the terrain levelling and the ground layer are not touched.
+        // Every selection starts at 0. The height set while placing is kept for that one placed building (by its position) in the
+        // settings folder (height.txt), and applied again when the city is loaded.
+        public static float curHeight;                  // the height of the building being placed now; 0 at every new selection
+        static float ghostSeen = -10f; static Vector3 ghostPos;
+        static readonly Dictionary<string, float> heightOff = new Dictionary<string, float>();
+        static bool heightLoaded;
+        static float heightHeld = -1f, heightNext;
+        static string HeightPath { get { return Path.Combine(Instance.SettingsFolder, "height.txt"); } }
+        static string HeightKey(string item, Matrix4x4 m)
+        {
+            Vector4 p = m.GetColumn(3);
+            return item + "|" + Mathf.RoundToInt(p.x * 10f) + "|" + Mathf.RoundToInt(p.z * 10f);
+        }
+        static void LoadHeights()
+        {
+            if (heightLoaded || Instance == null) return;
+            heightLoaded = true;
+            try
+            {
+                if (File.Exists(HeightPath))
+                    foreach (string line in File.ReadAllLines(HeightPath))
+                    {
+                        string[] c = line.Split('\t');
+                        if (c.Length == 2 && c[0].Contains("|") && float.TryParse(c[1], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out float v)) heightOff[c[0]] = v;
+                    }
+            }
+            catch (Exception ex) { Instance.LogWarning("Could not read the building heights: " + ex.Message); }
+        }
+        static void SaveHeights()
+        {
+            try
+            {
+                Directory.CreateDirectory(Instance.SettingsFolder);
+                File.WriteAllLines(HeightPath, heightOff.Select(kv => kv.Key + "\t" + kv.Value.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture)));
+            }
+            catch (Exception ex) { Instance.LogWarning("Could not save the building heights: " + ex.Message); }
+        }
+        // the height of the building registered with this matrix; a building just placed under the ghost takes (and keeps) the ghost's height
+        public static float HeightFor(string item, Matrix4x4 m)
+        {
+            LoadHeights();
+            string key = HeightKey(item, m);
+            Vector4 p = m.GetColumn(3);
+            bool fresh = Time.unscaledTime - ghostSeen < 1.5f && (new Vector2(p.x - ghostPos.x, p.z - ghostPos.z)).sqrMagnitude < 9f;
+            if (fresh)
+            {
+                bool had = heightOff.TryGetValue(key, out float old);
+                if (Mathf.Abs(curHeight) < 0.005f) { if (had) { heightOff.Remove(key); SaveHeights(); } return 0f; }
+                if (!had || Mathf.Abs(old - curHeight) > 0.001f) { heightOff[key] = curHeight; SaveHeights(); Instance.Log($"Height: {item} placed with {curHeight:0.00} m."); }
+                return curHeight;
+            }
+            return heightOff.TryGetValue(key, out float v) ? v : 0f;
+        }
+        // the pavement of the lot (the footprint slab, and the slab of the whole rectangle) is the building's ground: a lowered building keeps it
+        static bool IsPavement(Look look, int i)
+        {
+            return look != null && i >= 0 && i < look.parts.Count && (i == look.slabSrc || look.parts[i].rectFill);
+        }
+        // the placement ghost is a clone of the prefab: its child meshes move by the saved height, so the change shows while placing
+        static FieldInfo fGhosts;
+        static void GhostHeight(PropTool tool, string item, float off)
+        {
+            try
+            {
+                if (fGhosts == null) fGhosts = typeof(PropTool).GetField("ghosts", BindingFlags.NonPublic | BindingFlags.Instance);
+                var list = fGhosts != null ? fGhosts.GetValue(tool) as List<GameObject> : null;
+                if (list == null) return;
+                Look look = Instance.LookFor(item);
+                foreach (var g in list)
+                {
+                    if (g == null) continue;
+                    Transform t = g.transform;
+                    if (g.activeSelf) { ghostPos = t.position; ghostSeen = Time.unscaledTime; }
+                    for (int c = 0; c < t.childCount; c++)
+                    {
+                        Transform ch = t.GetChild(c);
+                        if (!ch.name.StartsWith(ChildPrefix, StringComparison.Ordinal)) continue;
+                        int pi; bool pave = int.TryParse(ch.name.Substring(ChildPrefix.Length + 5), out pi) && IsPavement(look, pi);    // "CS1 Part <i>"
+                        float want = pave ? 0f : off;
+                        Vector3 lp = ch.localPosition;
+                        if (Mathf.Abs(lp.y - want) > 0.001f) { lp.y = want; ch.localPosition = lp; }
+                    }
+                }
+            }
+            catch { }
+        }
+        static void HeightKeys(string item)
+        {
+            bool up = Input.GetKey(KeyCode.PageUp), down = Input.GetKey(KeyCode.PageDown);
+            int dir = (Input.GetKeyDown(KeyCode.PageUp) ? 1 : 0) - (Input.GetKeyDown(KeyCode.PageDown) ? 1 : 0);
+            if (!up && !down) heightHeld = -1f;
+            else if (heightHeld < 0f) { heightHeld = Time.unscaledTime; heightNext = Time.unscaledTime + 0.5f; }
+            else if (dir == 0 && Time.unscaledTime >= heightNext) { dir = up ? 1 : -1; heightNext = Time.unscaledTime + 0.1f; }
+            if (dir != 0)
+            {
+                curHeight = Mathf.Round((curHeight + dir * 0.1f) * 100f) / 100f;
+                SGModAPI.Notify($"Height {curHeight:+0.00;-0.00;0.00} m (End = back to 0). It applies to this building only.", 1.5f);
+            }
+            if (Input.GetKeyDown(KeyCode.End) && curHeight != 0f) { curHeight = 0f; SGModAPI.Notify("Height back to 0.", 1.5f); }
+        }
         public static float lift, liftNote;       // a loose prop: metres above the ground (PageUp / PageDown), kept while it is being placed
 
         public static void OverlapPostfix(Transform prop, Bounds placement, ref bool __result)
@@ -426,7 +536,7 @@ namespace CS1Zoned
             catch { }
         }
 
-        public static bool SnapPrefix(ref Vector3 cursor, int ___propTypeIndex, float ___rotation, ref float ___snapTurn, Bounds ___ghostFootprint)
+        public static bool SnapPrefix(PropTool __instance, ref Vector3 cursor, int ___propTypeIndex, float ___rotation, ref float ___snapTurn, Bounds ___ghostFootprint)
         {
             try
             {
@@ -458,6 +568,8 @@ namespace CS1Zoned
                     if (!TestLots.HasOutline(pid)) SGModAPI.Notify("This building has no footprint outline: its lot is always a rectangle.", 3f);
                     else SGModAPI.Notify(TestLots.ToggleCut(pid) ? "Lot cut to the building's footprint (for this building). Press Ctrl+L again for a plain rectangle." : "Lot is a plain rectangle again (for this building).", 3.5f);
                 }
+                if (force) HeightKeys(pid);
+                GhostHeight(__instance, pid, curHeight);
                 if (Input.GetKey(KeyCode.LeftAlt) || Input.GetKey(KeyCode.RightAlt)) return false;
                 float front = Mathf.Max(0f, ___ghostFootprint.max.z);      // from the building's origin to its front edge
                 Vector3 target = cursor, outward = Vector3.zero;
@@ -481,11 +593,11 @@ namespace CS1Zoned
                     cursor = target; snapSpot = target; snapHeld = true;
                     ___snapTurn = Mathf.Atan2(-outward.x, -outward.z) * Mathf.Rad2Deg - ___rotation;   // +Z toward the road
                 }
-                if (GhostBounds(___propTypeIndex, out Bounds gbb)) EdgeSnap(ref cursor, ___rotation, ref ___snapTurn, gbb);
+                if (!force && GhostBounds(___propTypeIndex, out Bounds gbb)) EdgeSnap(ref cursor, ___rotation, ref ___snapTurn, gbb);
                 if (snapHeld) snapSpot = cursor;          // the spot after any edge snap, at the road's level
                 return false;
             }
-            catch (Exception ex) { Debug.LogWarning("CS1 Zoned: road snapping failed: " + ex.Message); return true; }
+            catch (Exception ex) { Debug.LogWarning("CSMzoned: road snapping failed: " + ex.Message); return true; }
         }
 
         // ---- Ground: a building with floors below ground level digs the terrain down to them.
@@ -1282,7 +1394,7 @@ namespace CS1Zoned
             {
                 string id;
                 try { id = SGModManager.GetPropID(i); } catch { continue; }
-                if (Mine(id) && defs[i]?.prefab != null)
+                if (Mine(id) && defs[i]?.prefab != null && !IsForeignId(id))        // a prop of another mod keeps its own drawing
                     prefabItem[defs[i].prefab] = id;
             }
         }
@@ -1307,6 +1419,9 @@ namespace CS1Zoned
                 RefreshPrefabMap(force);
                 if (!prefabItem.TryGetValue(prefab, out item)) { if (force) notOurs.Add(prefab); return; }
             }
+            float ho = HeightFor(item, matrix);                                              // this asset's own height (Ctrl+X, PageUp / PageDown): only what is drawn moves
+            Matrix4x4 flat = matrix;                                                // the pavement (the footprint slab) always stays at the placed height
+            if (ho != 0f) matrix = Matrix4x4.Translate(new Vector3(0f, ho, 0f)) * matrix;
             var mgr = VPIGPropManager._;
             if (mgr == null) return;
             if (!vps.TryGetValue(item, out Vp vp) || (vp != null && !ReferenceEquals(vp.mgr, mgr)))
@@ -1332,7 +1447,7 @@ namespace CS1Zoned
                 if (look.parts[i].Ordinary) { anyGlass = true; continue; }   // light meshes too: their own emission level needs an ordinary material
                 Mesh rm = look.parts[i].mesh; int rmat = vp.mats[i];
                 if (vp.vmats.TryGetValue(i, out int[] vi) && look.parts[i].vMesh != null) { int k = VariantOf(matrix); rm = look.parts[i].vMesh[k]; rmat = vi[k]; }
-                mRegInst.Invoke(mgr, new object[] { owner, rm, matrix, Math.Max(propSize, 5), owners });   // size class 5+ = the longest draw distance
+                mRegInst.Invoke(mgr, new object[] { owner, rm, IsPavement(look, i) ? flat : matrix, Math.Max(propSize, 5), owners });   // size class 5+ = the longest draw distance
                 EnsureMaterial(mgr, rm, rmat, $"{item} part {i} ({look.parts[i].kind})");
                 LimitRange(mgr, look, rm);
             }
@@ -1348,11 +1463,11 @@ namespace CS1Zoned
                 // Only the front, only the gap, no terrain paint. The rectangle mode is not touched.
                 try
                 {
-                    var fr = FrontStripQuads(matrix, item);
+                    var fr = FrontStripQuads(flat, item);
                     if (fr.Count > 0)
                     {
                         Mesh fm = FrontStripMesh(item, fr, look.slabXa, look.slabZf);
-                        mRegInst.Invoke(mgr, new object[] { owner, fm, matrix, Math.Max(propSize, 5), owners });
+                        mRegInst.Invoke(mgr, new object[] { owner, fm, flat, Math.Max(propSize, 5), owners });
                         EnsureMaterial(mgr, fm, vp.mats[look.slabSrc], $"{item} front strip");
                         if (warned.Add(item + "/frontstrip")) Log($"Ground: {item}: {fr.Count} front strips continue the footprint slab to the sidewalk (lot cut to the footprint).");
                     }
@@ -1361,7 +1476,7 @@ namespace CS1Zoned
             }
             HideSlab(mgr, prefab);
             try { LampsPlaced(owner, item, matrix); } catch (Exception ex) { if (warned.Add("lamps")) LogWarning("Prop lights: " + ex); }
-            if (warned.Add(item + "/placed")) Log($"VPIG: {item} placed at {matrix.GetColumn(3)} (propSize {propSize}, {look.parts.Count} parts).");
+            if (warned.Add(item + "/placed")) Log($"VPIG: {item} placed at {matrix.GetColumn(3)} (propSize {propSize}, {look.parts.Count} parts, height {ho:0.00} m).");
         }
 
         // The toolbar button of each building: the game renders the stand-in box; the CS1 picture (<item>_icon.png) replaces it.
@@ -2238,18 +2353,18 @@ namespace CS1Zoned
         float next;
         void Update()
         {
-            try { CS1ZonedMod.Instance?.DrawGlass(); } catch (Exception ex) { Debug.LogWarning("CS1 Zoned glass: " + ex.Message); }
+            try { CS1ZonedMod.Instance?.DrawGlass(); } catch (Exception ex) { Debug.LogWarning("CSMzoned glass: " + ex.Message); }
             try { var k = CS1ZonedMod.Instance?.panelKey; if (k != null && k.Down) CS1ZonedMod.Instance.TogglePanel(); } catch { }
-            try { CS1ZonedMod.Instance?.GlowTick(); } catch (Exception ex) { Debug.LogWarning("CS1 Zoned glow: " + ex.Message); }
+            try { CS1ZonedMod.Instance?.GlowTick(); } catch (Exception ex) { Debug.LogWarning("CSMzoned glow: " + ex.Message); }
             if (Time.unscaledTime < next) return;
             next = Time.unscaledTime + 1f;
             try { CS1ZonedMod.Instance?.TryPatchPaint(); } catch { }
             try { CS1ZonedMod.Instance?.RepaveTick(); } catch { }
-            try { CS1ZonedMod.Instance?.ApplyIcons(); } catch (Exception ex) { Debug.LogWarning("CS1 Zoned icons: " + ex.Message); }
-            try { CS1ZonedMod.Instance?.RegisterLit(); } catch (Exception ex) { Debug.LogWarning("CS1 Zoned night lights: " + ex.Message); }
-            try { CS1ZonedMod.Instance?.LampTick(); } catch (Exception ex) { Debug.LogWarning("CS1 Zoned prop lights: " + ex.Message); }
-            try { CS1ZonedMod.Instance?.VpRepair(); } catch (Exception ex) { Debug.LogWarning("CS1 Zoned repair: " + ex.Message); }
-            try { CS1ZonedMod.Instance?.ApplyPlaced(); } catch (Exception ex) { Debug.LogWarning("CS1 Zoned: " + ex.Message); enabled = false; }
+            try { CS1ZonedMod.Instance?.ApplyIcons(); } catch (Exception ex) { Debug.LogWarning("CSMzoned icons: " + ex.Message); }
+            try { CS1ZonedMod.Instance?.RegisterLit(); } catch (Exception ex) { Debug.LogWarning("CSMzoned night lights: " + ex.Message); }
+            try { CS1ZonedMod.Instance?.LampTick(); } catch (Exception ex) { Debug.LogWarning("CSMzoned prop lights: " + ex.Message); }
+            try { CS1ZonedMod.Instance?.VpRepair(); } catch (Exception ex) { Debug.LogWarning("CSMzoned repair: " + ex.Message); }
+            try { CS1ZonedMod.Instance?.ApplyPlaced(); } catch (Exception ex) { Debug.LogWarning("CSMzoned: " + ex.Message); enabled = false; }
         }
     }
 }

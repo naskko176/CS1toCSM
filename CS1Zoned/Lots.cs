@@ -66,7 +66,7 @@ namespace CS1Zoned
         {
             if (!loadedEarly) assigned.Clear();
             queue.Clear(); started.Clear(); abandonNoted.Clear(); creating = null; busy = false;
-            var go = new GameObject("CS1 Zoned lots");
+            var go = new GameObject("CSMzoned lots");
             runner = go.AddComponent<LotRunner>();
         }
 
@@ -653,14 +653,14 @@ namespace CS1Zoned
         {
             if (stage != "Loading lots") return;
             try { TestLots.BeforeLotsLoad((string)core?.Invoke(__instance, null)); }
-            catch (Exception ex) { Debug.LogWarning("CS1 Zoned: " + ex); }
+            catch (Exception ex) { Debug.LogWarning("CSMzoned: " + ex); }
         }
     }
 
     [HarmonyPatch(typeof(LotManager), nameof(LotManager.AddLot))]
     static class TLotAdded
     {
-        static void Postfix(LotUnit lu) { try { TestLots.LotAdded(lu); } catch (Exception ex) { Debug.LogWarning("CS1 Zoned: " + ex); } }
+        static void Postfix(LotUnit lu) { try { TestLots.LotAdded(lu); } catch (Exception ex) { Debug.LogWarning("CSMzoned: " + ex); } }
     }
 
     [HarmonyPatch(typeof(LotManager), nameof(LotManager.RemoveProvisionalLot))]

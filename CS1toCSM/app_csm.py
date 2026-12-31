@@ -11,7 +11,7 @@ import convert_csm as cc
 from library_csm import LibraryCSM
 from status import Status, CONVERTED, MISSING, FAILED   # from CS1toCS2
 
-HERE = (os.path.dirname(sys.executable) if getattr(sys, 'frozen', False) else os.path.dirname(os.path.abspath(__file__)))
+HERE = os.path.dirname(os.path.abspath(__file__))
 
 
 class App:
@@ -31,15 +31,16 @@ class App:
         ttk.Button(top, text='Convert .crp files…', command=self.pick_files).pack(side='left', padx=6)
         ttk.Button(top, text='Pictures…', command=self.pictures_dialog).pack(side='left')
         ttk.Button(top, text='Meshes…', command=self.meshes_dialog).pack(side='left', padx=6)
-        # what the buildings become: zoned buildings (CS1 Zoned mod) or props (CS1 Buildings mod), and their category
-        ttk.Label(top, text='Import as').pack(side='left', padx=(14, 0))
-        self.kinds = {'Zoned building (CS1 Zoned)': 'zoned', 'Prop (CS1 Buildings)': 'prop'}
-        if cc.SET.get('import_as') == 'test':          # the Test mode is gone: a saved choice of it becomes Zoned
+        ttk.Button(top, text='New building…', command=self.new_building_dialog).pack(side='left')
+        # what the buildings become: zoned buildings (CSMzoned mod, or your own mod that CSMzoned draws) or props (CS1 Buildings mod), and their category
+        self.kinds = {'Zoned building (CSMzoned)': 'one', 'To be shared on the Workshop': 'own'}
+        if cc.SET.get('import_as') in ('test', 'prop'):          # the Test and Prop choices are gone: a saved choice of them becomes Zoned
             cc.SET['import_as'] = 'zoned'
         self.kind = ttk.Combobox(top, state='readonly', width=28, values=list(self.kinds))
-        self.kind.set(next(k for k, v in self.kinds.items() if v == cc.SET.get('import_as', 'zoned')))
+        self.kind.set('To be shared on the Workshop' if not cc.SET.get('one_folder', True) else 'Zoned building (CSMzoned)')
         self.kind.bind('<<ComboboxSelected>>', lambda e: self.save_kind())
-        self.kind.pack(side='left', padx=(4, 14))
+        ttk.Label(top, text='Import as').pack(side='left', padx=(14, 0))
+        self.kind.pack(side='left', padx=(4, 14))      # either way the buildings go into a mod of yours, never into CSMzoned
         ttk.Label(top, text='Category').pack(side='left')
         self.cats = ['From CS1'] + list(cc.CATEGORIES)
         self.cat = ttk.Combobox(top, state='readonly', width=14, values=self.cats)
@@ -48,15 +49,9 @@ class App:
         self.cat.bind('<<ComboboxSelected>>', lambda e: self.save_kind())
         self.cat.pack(side='left', padx=4)
         self.slab = tk.BooleanVar(value=bool(cc.SET.get('slab', False)))
-        ttk.Checkbutton(top, text='Concrete slab', variable=self.slab, command=self.save_slab).pack(side='left', padx=14)
-        self.footprint = tk.BooleanVar(value=bool(cc.SET.get('footprint', False)))
-        ttk.Checkbutton(top, text='Footprint', variable=self.footprint, command=self.save_footprint).pack(side='left', padx=14)
-        ttk.Label(top, text='Night contrast').pack(side='left', padx=(14, 2))
-        self.contrast = tk.StringVar(value=f"{float(cc.SET.get('night_contrast', 2.0)):g}")
-        sp = ttk.Spinbox(top, from_=0.5, to=4.0, increment=0.25, width=5, textvariable=self.contrast, command=self.save_contrast)
-        sp.bind('<FocusOut>', lambda e: self.save_contrast())
-        sp.bind('<Return>', lambda e: self.save_contrast())
-        sp.pack(side='left')
+        cc.SET['footprint'] = True          # no control any more: the footprint ground layer is always on
+        self.footprint = tk.BooleanVar(value=True)
+        self.contrast = tk.StringVar(value=f"{float(cc.SET.get('night_contrast', 2.0)):g}")      # no control any more: the setting stays as saved (2 by default)
 
         body = ttk.Panedwindow(root, orient='vertical')
         body.pack(fill='both', expand=True, padx=8, pady=4)
@@ -108,20 +103,27 @@ class App:
             if not f:
                 continue
             p = f if os.path.isabs(f) else os.path.join(src, f)
-            if not os.path.isdir(p):
+            if not os.path.isdir(p) and not (cc.own_mod() and not os.path.isabs(f) and any(os.path.isdir(os.path.join(sp, f)) for sp in cc.own_sources())):
                 gone.append(key)
         for key in gone:
             del d[key]
         if gone:
             self.status.save()
         self.status.scan(src)
+        if cc.own_mod():
+            for sp in cc.own_sources():
+                if os.path.abspath(sp) != os.path.abspath(src):
+                    self.status.scan(sp)
         return len(gone)
 
     def make_library(self):
         return LibraryCSM(local_dir=cc.local_assets_dir(), workshop_dir=cc.SET['workshop_dir'])
 
     def save_kind(self):
-        cc.SET['import_as'] = self.kinds[self.kind.get()]
+        k = self.kinds[self.kind.get()]
+        cc.SET['import_as'] = 'zoned'
+        cc.SET['own_mod'] = True
+        cc.SET['one_folder'] = (k == 'one')
         c = self.cat.get()
         cc.SET['zone_category'] = c if c in cc.CATEGORIES else 'auto'
         cc.save_settings(cc.SET)
@@ -178,14 +180,26 @@ class App:
             v.trace_add('write', lambda *a: self.check_folders(vars_, notes))
         self.check_folders(vars_, notes)
 
+        # your own mod: where "To be shared on the Workshop" writes the buildings you want to publish
+        base = len(rows) * 6
+        ttk.Label(win, text='Your own mod (to share your buildings on the Workshop)', font=('', 9, 'bold')).grid(row=base, column=0, columnspan=3, sticky='w', padx=10, pady=(14, 0))
+        ttk.Label(win, text='Used by "Zoned building (CSMzoned)": the one mod folder of your own that holds all the buildings you convert (never the CSMzoned mod itself); the CSMzoned mod draws them. '
+                            'Players subscribe to CSMzoned separately.',
+                  foreground='#666666', wraplength=640).grid(row=base + 1, column=0, columnspan=3, sticky='w', padx=10)
+        own_name = tk.StringVar(value=str(cc.SET.get('own_mod_name') or ''))
+        ttk.Label(win, text='Name of your mod').grid(row=base + 2, column=0, sticky='w', padx=10, pady=(4, 0))
+        ttk.Entry(win, textvariable=own_name, width=40).grid(row=base + 2, column=1, columnspan=2, sticky='ew', padx=(0, 10), pady=(4, 0))
+
         btns = ttk.Frame(win)
-        btns.grid(row=len(rows) * 6, column=0, columnspan=3, sticky='e', padx=10, pady=10)
+        btns.grid(row=base + 3, column=0, columnspan=3, sticky='e', padx=10, pady=10)
 
         def save():
             for key, v in vars_.items():
                 cc.SET[key] = self.fix_folder(key, v.get().strip())
+            cc.SET['own_mod_name'] = own_name.get().strip() or 'My CS1 Buildings'
             cc.save_settings(cc.SET)
             self.apply_folders()
+            self.sync_status()
             win.destroy()
 
         def reset():
@@ -275,7 +289,7 @@ class App:
         name = key.split('.', 1)[-1]
         st = self.status.data.get(key) or {}
         item = st.get('folder') or ''
-        mod = cc.mod_folder()
+        mod = cc.item_mod_folder(item) if item else cc.mod_folder()
         tex, src = os.path.join(mod, 'CS1Textures'), os.path.join(mod, 'Source', item)
         files = []                              # (path, what)
         if st.get('state') == CONVERTED and item:
@@ -461,6 +475,139 @@ class App:
 
         ttk.Button(win, text='Convert this asset now', command=reconvert).grid(row=r, column=0, sticky='w', padx=10, pady=10)
         ttk.Button(win, text='Close', command=win.destroy).grid(row=r, column=4, padx=10, pady=10)
+
+    def new_building_dialog(self):
+        """A building the creator modelled himself (not converted from CS1): written into his own mod, to be a real zoned building.
+        The CS1 rule: a picture is matched to its mesh by name (<mesh>_d diffuse, _a alpha, _s specular, _n normal, _i illumination)."""
+        win = tk.Toplevel(self.root)
+        win.title('New building from my own model')
+        win.transient(self.root)
+        lists = {k: [] for k in ('pictures', 'opaque', 'glass', 'glow', 'anim')}
+        shown = {k: tk.StringVar() for k in lists}
+        text = {k: tk.StringVar() for k in ('name', 'tags', 'icon')}
+        size = {k: tk.StringVar() for k in ('width', 'depth', 'height')}
+        glowv = {'on': tk.StringVar(value='18.5'), 'off': tk.StringVar(value='6')}
+        animv = {'frames': tk.StringVar(value='8'), 'cpm': tk.StringVar(value='60'), 'dir': tk.StringVar(value='across')}
+        kind = tk.StringVar(value='Residential')
+        ttk.Label(win, text='Your own model becomes a real zoned building of the type you choose (residents, jobs, a lot on the road).\n'
+                            'It gets its own mod, named after the building (one Workshop page per building).',
+                  justify='left').grid(row=0, column=0, columnspan=4, sticky='w', padx=10, pady=(10, 6))
+        r = 1
+
+        def refresh(key):
+            files = lists[key]
+            shown[key].set('' if not files else (os.path.basename(files[0]) if len(files) == 1 else f'{len(files)} files: ' + ', '.join(os.path.basename(f) for f in files[:4]) + (' …' if len(files) > 4 else '')))
+
+        def add_many(key, title, types):
+            fs = filedialog.askopenfilenames(parent=win, title=title, filetypes=types)
+            if not fs:
+                return
+            lists[key] = list(fs)
+            refresh(key)
+            if key != 'pictures':
+                got = cc.own_size([f for k in ('opaque', 'glass', 'glow', 'anim') for f in lists[k]])
+                if got:
+                    for k, val in zip(('width', 'depth', 'height'), got):
+                        size[k].set('%.1f' % val)
+            if key in ('opaque', 'glass', 'glow', 'anim') and not text['name'].get():
+                stem = os.path.splitext(os.path.basename(fs[0]))[0]
+                text['name'].set(stem[:-4] if stem.lower().endswith('_lod') else stem)
+
+        def clear(key):
+            lists[key] = []
+            refresh(key)
+
+        pics = [('Pictures', '*.png *.jpg *.jpeg *.tga *.bmp'), ('All files', '*.*')]
+        fbx = [('FBX models', '*.fbx')]
+
+        def row(label, key, types, title):
+            nonlocal r
+            ttk.Label(win, text=label).grid(row=r, column=0, sticky='w', padx=10, pady=3)
+            ttk.Entry(win, textvariable=shown[key], width=62, state='readonly').grid(row=r, column=1, padx=4)
+            ttk.Button(win, text='Browse…', command=lambda: add_many(key, title, types)).grid(row=r, column=2, padx=2)
+            ttk.Button(win, text='Clear', command=lambda: clear(key)).grid(row=r, column=3, padx=(0, 10))
+            r += 1
+
+        row('Pictures (all of them)', 'pictures', pics, 'Pick all the pictures: _d diffuse, _a alpha, _s specular, _n normal, _i illumination')
+        row('Opaque models', 'opaque', fbx, 'Pick the opaque models (.fbx), as many as you want')
+        row('Transparent models (glass)', 'glass', fbx, 'Pick the transparent models (.fbx)')
+        row('Additive shader models (glow)', 'glow', fbx, 'Pick the additive shader models (.fbx): signs, neon, lights')
+        row('Animated models', 'anim', fbx, 'Pick the animated models (.fbx): their picture holds all the frames')
+        o = ttk.Frame(win)
+        o.grid(row=r, column=1, columnspan=3, sticky='w', padx=4, pady=(0, 4))
+        ttk.Label(o, text='Glow: on at').pack(side='left')
+        ttk.Entry(o, textvariable=glowv['on'], width=5).pack(side='left', padx=2)
+        ttk.Label(o, text='off at').pack(side='left')
+        ttk.Entry(o, textvariable=glowv['off'], width=5).pack(side='left', padx=2)
+        ttk.Label(o, text='hours       Animated: frames').pack(side='left')
+        ttk.Entry(o, textvariable=animv['frames'], width=4).pack(side='left', padx=2)
+        ttk.Label(o, text='cycles per minute').pack(side='left')
+        ttk.Entry(o, textvariable=animv['cpm'], width=5).pack(side='left', padx=2)
+        ttk.Combobox(o, state='readonly', values=['across', 'down'], textvariable=animv['dir'], width=7).pack(side='left', padx=4)
+        r += 1
+        ttk.Label(win, text='A picture belongs to the mesh with the same name before the "_": 23.fbx takes 23_d, 23_a, 23_s, 23_n, 23_i. '
+                            'A model named 23_LOD is the far model of 23.\nPictures lying beside the models are found by themselves.',
+                  justify='left').grid(row=r, column=0, columnspan=4, sticky='w', padx=10, pady=(2, 8))
+        r += 1
+        for lab, key in (('Name', 'name'), ('Tags (optional, separated by spaces)', 'tags')):
+            ttk.Label(win, text=lab).grid(row=r, column=0, sticky='w', padx=10, pady=2)
+            ttk.Entry(win, textvariable=text[key], width=62).grid(row=r, column=1, padx=4)
+            r += 1
+        ttk.Label(win, text='What it is').grid(row=r, column=0, sticky='w', padx=10, pady=2)
+        ttk.Combobox(win, state='readonly', values=[c for c in cc.CATEGORIES if c != 'Prop'] + ['Prop'], textvariable=kind, width=20).grid(row=r, column=1, sticky='w', padx=4)
+        r += 1
+        ttk.Label(win, text='Size in metres (read from the models)').grid(row=r, column=0, sticky='w', padx=10, pady=2)
+        sz = ttk.Frame(win)
+        sz.grid(row=r, column=1, sticky='w', padx=4)
+        for k in ('width', 'depth', 'height'):
+            ttk.Label(sz, text=k).pack(side='left')
+            ttk.Entry(sz, textvariable=size[k], width=6).pack(side='left', padx=(2, 10))
+        r += 1
+        ttk.Label(win, text='Toolbar picture (optional)').grid(row=r, column=0, sticky='w', padx=10, pady=2)
+        ttk.Entry(win, textvariable=text['icon'], width=62).grid(row=r, column=1, padx=4)
+        ttk.Button(win, text='Browse…', command=lambda: text['icon'].set(filedialog.askopenfilename(parent=win, filetypes=pics) or text['icon'].get())).grid(row=r, column=2, padx=2)
+        r += 1
+        turn = tk.BooleanVar(value=False)
+        ttk.Checkbutton(win, text='Turn the front to the other side (180°)', variable=turn).grid(row=r, column=1, sticky='w', padx=4, pady=(4, 0))
+        r += 1
+        ttk.Label(win, text='Export the models from your 3D program the way the game wants its own props (front toward +Z, the ground at height 0).\n'
+                            'Glass, cut-out and glowing meshes are seen from the side they face: model both sides if you need both.',
+                  justify='left').grid(row=r, column=0, columnspan=4, sticky='w', padx=10, pady=(4, 0))
+        r += 1
+
+        def go():
+            try:
+                args = dict(meshes={k: list(lists[k]) for k in ('opaque', 'glass', 'glow', 'anim')}, pictures=list(lists['pictures']),
+                            name=text['name'].get().strip(), category=kind.get(), tags=text['tags'].get(), icon=text['icon'].get().strip() or None,
+                            width=float(size['width'].get().replace(',', '.') or 0), depth=float(size['depth'].get().replace(',', '.') or 0),
+                            height=float(size['height'].get().replace(',', '.') or 0),
+                            glow=(float(glowv['on'].get().replace(',', '.')), float(glowv['off'].get().replace(',', '.'))),
+                            anim=(int(animv['frames'].get()), float(animv['cpm'].get().replace(',', '.')), animv['dir'].get()), turn=bool(turn.get()))
+            except ValueError:
+                messagebox.showwarning('New building', 'Size, hours, frames and speed must be numbers.', parent=win)
+                return
+            if not args['name']:
+                messagebox.showwarning('New building', 'Give the building a name.', parent=win)
+                return
+            if not any(args['meshes'].values()):
+                messagebox.showwarning('New building', 'Pick at least one model (.fbx).', parent=win)
+                return
+            win.destroy()
+            threading.Thread(target=self.work_own, args=(args,), daemon=True).start()
+
+        ttk.Button(win, text='Add to my mod', command=go).grid(row=r, column=1, sticky='e', padx=4, pady=10)
+        ttk.Button(win, text='Cancel', command=win.destroy).grid(row=r, column=2, columnspan=2, padx=(0, 10), pady=10)
+
+    def work_own(self, args):
+        try:
+            item = cc.add_own_building(log=self.write, **args)
+            if item:
+                with cc.own_scope():
+                    cc.build(log=self.write)
+                self.write(f'\nAdded "{item}" to your own mod. In the game: Save and Reload City, then open the building panel (its toolbar button).')
+        except Exception as e:
+            self.write(f'  FAILED: {e}')
+        self.q.put(None)
 
     def pick_files(self):
         fs = filedialog.askopenfilenames(filetypes=[('CS1 assets', '*.crp')])

@@ -1,6 +1,5 @@
 """Asset browser (a panel of the main window): Find It 2 tags on the left, the assets of the picked tag (with conversion status) on the right."""
 import os
-import sys
 import threading
 import tkinter as tk
 from tkinter import ttk
@@ -194,7 +193,7 @@ class AssetBrowser(ttk.Frame):
             cat = ''
             try:
                 import convert_csm as cc
-                with open(os.path.join(cc.mod_folder(), 'CS1Textures', item + '_zoned.txt'), encoding='utf-8') as f:
+                with open(os.path.join(cc.item_mod_folder(item), 'CS1Textures', item + '_zoned.txt'), encoding='utf-8') as f:
                     for line in f:
                         if line.startswith('category\t'):
                             cat = line.split('\t', 1)[1].strip()
@@ -332,7 +331,7 @@ class AssetBrowser(ttk.Frame):
             import convert_csm as cc
             from library import crp_header
             wd = cc.SET['workshop_dir']
-            cache_file = os.path.join(os.path.dirname(sys.executable) if getattr(sys, 'frozen', False) else os.path.dirname(os.path.abspath(__file__)), 'workshop_names_csm.json')
+            cache_file = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'workshop_names_csm.json')
             try:
                 with open(cache_file, encoding='utf-8') as f:
                     cache = json.load(f)
