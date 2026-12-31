@@ -672,7 +672,7 @@ namespace CS1Zoned
 
         // After digging, the game regrows flora (trees, rocks) on every changed cell its blocker test does not see; the thin ground
         // shape is not one, so rocks used to appear on the building's floors. No regrowth over a building's ground.
-        static readonly List<MeshCollider> groundColliders = new List<MeshCollider>();
+        internal static readonly List<MeshCollider> groundColliders = new List<MeshCollider>();
         // Footprints of our buildings (the prop's own thin slab). Flora inside is cleared when a building is placed, and the game's
         // regrowth after the terraforming is refused there: its blocker test does not see the slab, so trees came back (or stayed)
         // in the courtyards and on the edges.
@@ -827,7 +827,8 @@ namespace CS1Zoned
             }
             if (fillLogged.Add(item)) Instance?.Log($"Ground: {item}: {rects.Count - before} strips fill the lot rectangle outside the building (rectangle {b.size.x:F1} x {b.size.z:F1} m, ground grid {go.nx} x {go.nz} cells of {c:F2} m).");
         }
-        static List<Vector4> ApronRects(Transform t, Bounds b, string item)
+        // ramps (optional): one entry per rect, (side, footprint edge, rise of the sidewalk above the building's floor); side -1 = flat
+        static List<Vector4> ApronRects(Transform t, Bounds b, string item, List<Vector3> ramps = null)
         {
             var rects = new List<Vector4>();
             try
@@ -845,35 +846,54 @@ namespace CS1Zoned
                     for (float a = a0; a < a1 - 0.01f; a += ApronSlice)
                     {
                         float ae = Mathf.Min(a + ApronSlice, a1), ac = (a + ae) * 0.5f;
-                        float d = -1f;
-                        for (float o = 0f; o <= ApronReach; o += 0.5f)
-                        {
-                            float e = edge + dir * o;
-                            Vector3 w = t.TransformPoint(alongZ ? new Vector3(e, 0f, ac) : new Vector3(ac, 0f, e));
-                            if (RoadSurface(new Vector3(w.x, y0 + 3f, w.z), 8f, mask, out float hy) && Mathf.Abs(hy - y0) < 1.2f) { d = o; break; }
-                        }
+                        float d = -1f, rise = 0f;
+                        // the sidewalk within 1.2 m of the building's height first (as always); on a sloping road, one up to 3.5 m away
+                        for (int pass = 0; pass < 2 && d < 0f; pass++)
+                            for (float o = 0f; o <= ApronReach; o += 0.5f)
+                            {
+                                float e = edge + dir * o;
+                                Vector3 w = t.TransformPoint(alongZ ? new Vector3(e, 0f, ac) : new Vector3(ac, 0f, e));
+                                if (RoadSurface(new Vector3(w.x, y0 + 4f, w.z), 9f, mask, out float hy) && Mathf.Abs(hy - y0) < (pass == 0 ? 1.2f : 3.5f)) { d = o; rise = hy - y0; break; }
+                            }
                         if (d < 0.6f) continue;                      // no road in reach, or the sidewalk already touches the building
                         float from = edge - dir * 1f, to = edge + dir * (d + 0.3f);
                         float lo = Mathf.Min(from, to), hi = Mathf.Max(from, to);
+                        while (ramps != null && ramps.Count < rects.Count) ramps.Add(new Vector3(-1f, 0f, 0f));
                         rects.Add(alongZ ? new Vector4(lo, a, hi, ae) : new Vector4(a, lo, ae, hi));
+                        ramps?.Add(Mathf.Abs(rise) > 0.05f ? new Vector3(side, edge, rise) : new Vector3(-1f, 0f, 0f));
                     }
                 }
             }
             catch (Exception ex) { Instance?.Log("Ground: strips beside the building failed: " + ex.Message); }
+            while (ramps != null && ramps.Count < rects.Count) ramps.Add(new Vector3(-1f, 0f, 0f));
             try { FillRectangle(rects, b, item); } catch (Exception ex) { Instance?.Log("Ground: fill of the lot rectangle failed: " + ex.Message); }
             return rects;
         }
 
-        static Mesh WithApron(Mesh ground, List<Vector4> rects)
+        static Mesh WithApron(Mesh ground, List<Vector4> rects, List<Vector3> ramps = null)
         {
             var v = new List<Vector3>(); var t = new List<int>();
             ground.GetVertices(v); t.AddRange(ground.GetTriangles(0));
             float y = -FloorSink;
-            foreach (var r in rects)
+            void Quad(float x0, float z0, float x1, float z1, float ya, float yb, bool alongX)
             {
+                // heights ya at the low end of the axis, yb at the high end
                 int i = v.Count;
-                v.Add(new Vector3(r.x, y, r.y)); v.Add(new Vector3(r.x, y, r.w)); v.Add(new Vector3(r.z, y, r.w)); v.Add(new Vector3(r.z, y, r.y));
+                float h00 = alongX ? ya : ya, h01 = alongX ? ya : yb, h11 = alongX ? yb : yb, h10 = alongX ? yb : ya;
+                v.Add(new Vector3(x0, h00, z0)); v.Add(new Vector3(x0, h01, z1)); v.Add(new Vector3(x1, h11, z1)); v.Add(new Vector3(x1, h10, z0));
                 t.AddRange(new[] { i, i + 1, i + 2, i, i + 2, i + 3, i, i + 2, i + 1, i, i + 3, i + 2 });
+            }
+            for (int n = 0; n < rects.Count; n++)
+            {
+                var r = rects[n];
+                Vector3 rp = ramps != null && n < ramps.Count ? ramps[n] : new Vector3(-1f, 0f, 0f);
+                if (rp.x < 0f) { Quad(r.x, r.y, r.z, r.w, y, y, true); continue; }
+                int side = (int)rp.x; float e = rp.y, top = y + rp.z;
+                // the part under and up to the building's edge stays flat at its floor; from the edge to the sidewalk it climbs (or falls) to the sidewalk
+                if (side == 0) { Quad(e, r.y, r.z, r.w, y, y, true); Quad(r.x, r.y, e, r.w, top, y, true); }
+                else if (side == 1) { Quad(r.x, r.y, e, r.w, y, y, true); Quad(e, r.y, r.z, r.w, y, top, true); }
+                else if (side == 2) { Quad(r.x, e, r.z, r.w, y, y, false); Quad(r.x, r.y, r.z, e, top, y, false); }
+                else { Quad(r.x, r.y, r.z, e, y, y, false); Quad(r.x, e, r.z, r.w, y, top, false); }
             }
             var m = new Mesh { name = ground.name + " + apron", indexFormat = IndexFormat.UInt32 };
             m.SetVertices(v); m.SetTriangles(t, 0); m.RecalculateBounds();
@@ -968,8 +988,9 @@ namespace CS1Zoned
             try
             {
                 var mfg = go.GetComponent<MeshFilter>();
-                var ap = ApronRects(go.transform, mfg.sharedMesh.bounds, item);
-                if (ap.Count > 0) { mc.sharedMesh = WithApron(mesh, ap); Log($"Ground: {item}: {ap.Count} strips between the building and the sidewalk are levelled flat with it."); }
+                var ramps = new List<Vector3>();
+                var ap = ApronRects(go.transform, mfg.sharedMesh.bounds, item, ramps);
+                if (ap.Count > 0) { mc.sharedMesh = WithApron(mesh, ap, ramps); Log($"Ground: {item}: {ap.Count} strips between the building and the sidewalk are levelled flat with it."); }
             }
             catch (Exception ex) { LogWarning("Apron: " + ex.Message); }
             groundColliders.Add(mc);
@@ -2007,15 +2028,17 @@ namespace CS1Zoned
                 for (int k = 0; k <= n; k++)
                 {
                     Vector2 q = pa + e * (k / (float)n);
-                    float d = -1f;
-                    for (float o = 0f; o <= ApronReach; o += 0.5f)
-                    {
-                        Vector3 w = mtx.MultiplyPoint3x4(new Vector3(q.x, 0f, q.y + o));
-                        if (RoadSurface(new Vector3(w.x, y0 + 3f, w.z), 8f, mask, out float hy) && Mathf.Abs(hy - y0) < 1.2f) { d = o; break; }
-                    }
+                    float d = -1f, rise = 0f;
+                    // within 1.2 m of the building's height first (as always); on a sloping road the sidewalk up to 3.5 m away, and the strip climbs to it
+                    for (int pass = 0; pass < 2 && d < 0f; pass++)
+                        for (float o = 0f; o <= ApronReach; o += 0.5f)
+                        {
+                            Vector3 w = mtx.MultiplyPoint3x4(new Vector3(q.x, 0f, q.y + o));
+                            if (RoadSurface(new Vector3(w.x, y0 + 4f, w.z), 9f, mask, out float hy) && Mathf.Abs(hy - y0) < (pass == 0 ? 1.2f : 3.5f)) { d = o; rise = hy - y0; break; }
+                        }
                     dd[k] = d;
                     bot[k] = new Vector3(q.x - nrm.x * 0.3f, 0f, q.y - nrm.y * 0.3f);
-                    top[k] = new Vector3(q.x, 0f, q.y + Mathf.Max(d, 0f) + 0.3f);
+                    top[k] = new Vector3(q.x, Mathf.Abs(rise) > 0.05f ? rise : 0f, q.y + Mathf.Max(d, 0f) + 0.3f);
                 }
                 for (int k = 0; k < n; k++)
                 {
@@ -2034,7 +2057,7 @@ namespace CS1Zoned
             {
                 int i = V.Count;
                 foreach (var q0 in qd)
-                { var q = new Vector3(q0.x, topY, q0.z); V.Add(q); N.Add(Vector3.up); U.Add(new Vector2((q.x - xa) / tile, (zf - q.z) / tile)); }
+                { var q = new Vector3(q0.x, topY + q0.y, q0.z); V.Add(q); N.Add(Vector3.up); U.Add(new Vector2((q.x - xa) / tile, (zf - q.z) / tile)); }
                 T.AddRange(new[] { i, i + 1, i + 2, i, i + 2, i + 3, i, i + 2, i + 1, i, i + 3, i + 2 });
             }
             var m = new Mesh { name = item + " front strip", indexFormat = IndexFormat.UInt32 };

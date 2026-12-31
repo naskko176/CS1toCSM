@@ -263,6 +263,9 @@ namespace CS1Zoned
                     foreach (float f in new[] { 0.75f, 0.55f, 0.4f, 0.28f })
                         candidates.Add(Shrink(candidates[candidates.Count - 1 - (candidates.Count > 1 ? 0 : 0)], f, candidates[0]));
                 foreach (var c in r.go.GetComponentsInChildren<Collider>(true)) if (c != null && c.enabled) { c.enabled = false; off.Add(c); }
+                // the other buildings' ground shapes (the thin levelling colliders, far wider than the buildings) are out of the way too: the game's
+                // "is this spot free" probe counted them as occupied, so a building beside another was refused its lot
+                foreach (var g in CS1ZonedMod.groundColliders) if (g != null && g.enabled) { g.enabled = false; off.Add(g); }
             }
             catch (Exception ex) { error = "corners: " + ex.Message; }
 
@@ -316,20 +319,36 @@ namespace CS1Zoned
                 {
                     LotTool tool = LotTool._;
                     string why = null;
-                    for (int ci = 0; ci < candidates.Count; ci++)
+                    Func<Vector3[], bool> tryLot = pts =>
                     {
                         LotTool.userPoints.Clear();
-                        foreach (Vector3 p in candidates[ci])
+                        foreach (Vector3 p in pts)
                         {
                             Vector3 q = p;
                             if (Raycaster._.PositionIsFreeHeight(p, out Vector3 hit)) q = hit; else q.y = SGModEdit.GroundHeight(p);
                             LotTool.userPoints.Add(new BezierPoint(q, 3, -1));
                         }
                         mDelimit.Invoke(tool, new object[] { true });
-                        if ((bool)fFeasible.GetValue(tool)) { why = null; if (ci > 0) Log($"{info.label}: the outline lot was refused, the bounding-box lot is used."); break; }
+                        return (bool)fFeasible.GetValue(tool);
+                    };
+                    for (int ci = 0; ci < candidates.Count; ci++)
+                    {
+                        if (tryLot(candidates[ci])) { why = null; if (ci > 0) Log($"{info.label}: the outline lot was refused, the bounding-box lot is used."); break; }
                         why = "the game refused the lot (" + ((string)fRefusal.GetValue(tool) ?? (string)fMissing.GetValue(tool) ?? "no reason given") + ")";
                         if (ci == 0 && candidates.Count > 1) Log($"{info.label}: the footprint lot ({candidates[0].Length} corners) was refused by the game: {why}");      // diagnostic only
                     }
+                    // Snapped edge to edge against another building the lot can come within the game's tolerance of that building's lot or
+                    // colliders ("lot_occupied"): the lot is drawn a little further inside, only on a refusal, until the game accepts it.
+                    bool wasOccupied = why != null && why.Contains("lot_occupied");
+                    if (wasOccupied)
+                        foreach (float extra in new[] { 0.45f, 1.15f, 2.15f })
+                        {
+                            if (!tryLot(InsetMore(candidates[0], extra))) continue;
+                            why = null;
+                            Log($"{info.label}: the lot was refused as occupied; it is accepted {LotInset + extra:0.00} m inside the building's outline.");
+                            break;
+                        }
+                    if (why != null && wasOccupied) WhoBlocks(info.label, candidates[0]);
                     if (why != null) error = why;
                 }
                 catch (Exception ex) { error = "lot corners: " + (ex.InnerException ?? ex).Message; }
@@ -471,6 +490,56 @@ namespace CS1Zoned
         // The lot is drawn a little inside the building's footprint: two buildings placed edge to edge must not have lots that overlap
         // (the game refuses a lot on another lot).
         const float LotInset = 0.35f;
+        // Diagnostic only: what the game's "is this spot free" probe hits along the lot's edges (a ray from high above, straight down).
+        static void WhoBlocks(string label, Vector3[] outline)
+        {
+            try
+            {
+                var mLayers = AccessTools.Method(typeof(Raycaster), "LotPlacementBlockingLayers");
+                int mask = Raycaster._.terrainOnly.value | (mLayers != null ? (int)mLayers.Invoke(Raycaster._, null) : Raycaster._.buildingsRoads.value);
+                var seen = new Dictionary<Collider, int>();
+                int samples = 0;
+                for (int i = 0; i < outline.Length; i++)
+                {
+                    Vector3 a = outline[i], b = outline[(i + 1) % outline.Length];
+                    int n = Mathf.Max(1, Mathf.CeilToInt(Vector3.Distance(a, b) / 2f));
+                    for (int k = 0; k < n; k++)
+                    {
+                        Vector3 p = Vector3.Lerp(a, b, (k + 0.5f) / n);
+                        samples++;
+                        if (!Physics.Raycast(p + Vector3.up * 200f, Vector3.down, out RaycastHit h, 400f, mask, QueryTriggerInteraction.Ignore)) continue;
+                        if (h.collider.gameObject.layer == 3) continue;
+                        seen[h.collider] = (seen.TryGetValue(h.collider, out int c) ? c : 0) + 1;
+                    }
+                }
+                Log($"{label}: lot refused as occupied; {seen.Count} object(s) under {samples} probe points along its edges.");
+                int shown = 0;
+                foreach (var kv in seen.OrderByDescending(x => x.Value))
+                {
+                    if (shown++ >= 8) break;
+                    var col = kv.Key; if (col == null) continue;
+                    string lot = ""; try { var lu = col.GetComponentInParent<LotUnit>(); if (lu != null) lot = " lot " + lu.data.lotIndex; } catch { }
+                    Transform root = col.transform; while (root.parent != null && root.parent.parent != null) root = root.parent;
+                    Log($"  {kv.Value}x {col.GetType().Name} '{col.name}' (root '{root.name}', layer {col.gameObject.layer}{lot}) centre {col.bounds.center:0.0} size {col.bounds.size:0.0}");
+                }
+            }
+            catch (Exception ex) { Log("who blocks: " + ex.Message); }
+        }
+
+        // the same, by a further distance in metres (only used after the game refused a lot as occupied)
+        static Vector3[] InsetMore(Vector3[] pts, float metres)
+        {
+            Vector3 c = Vector3.zero;
+            foreach (var p in pts) c += p;
+            c /= pts.Length;
+            return pts.Select(p =>
+            {
+                Vector3 d = c - p; d.y = 0f;
+                float len = d.magnitude;
+                return len > 3f ? p + d / len * Mathf.Min(metres * 1.41f, len * 0.4f) : p;
+            }).ToArray();
+        }
+
         static Vector3[] Inset(Vector3[] pts)
         {
             Vector3 c = Vector3.zero;
