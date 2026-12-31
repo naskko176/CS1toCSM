@@ -2,7 +2,7 @@
 
 CS1toCSM (the converter) and CSMzoned (the in-game engine).
 
-Turn Cities: Skylines 1 buildings, and your own 3ds Max models, into real, zoned buildings in **Citystate Metropolis** (CSM).
+Turn Cities: Skylines 1 buildings,or your own 3ds Max/Blender models, into real, zoned buildings in **Citystate Metropolis** (CSM).
 
 - **CS1toCSM** is a Windows app (Python). It reads CS1 asset files (`.crp`), converts the model, textures, glass,
   night lights and prop lights, and writes them into a CSM mod folder of your own.
