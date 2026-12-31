@@ -13,6 +13,8 @@ Turn Cities: Skylines 1 buildings, and your own 3ds Max models, into real, zoned
 CSMzoned is only the method. It never holds a building: every converted building lives in a mod of its creator, so the
 engine can be updated or released again without touching anyone's buildings.
 
+**New here? Read the [tutorial with pictures](docs/TUTORIAL.md).**
+
 Only convert and publish buildings you made yourself or have the creator's permission to share. This repository
 contains no CS1 assets. The code is under the MIT license (see `LICENSE`); that license does not cover any building you convert.
 
